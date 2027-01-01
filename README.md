@@ -4,11 +4,11 @@
 
 Players can choose their own theme for `ox_lib` and `ox_target` on the same server. Switch between Dispatch on patrol and Redline in the garage, or pick a favorite in `/ox_lib` and keep it across sessions.
 
-**[Try all eight themes in your browser](https://drsdev.dev/scripts/drs-ox-shift#preview)** · **[Download Community Edition](https://github.com/DrSnyder86/drs-ox-shift/releases)** · [Watch the trailer on YouTube](https://youtu.be/q5bhtbmd4-c)
+**[Try all eight themes in your browser](https://drsdev.dev/scripts/drs-ox-shift#preview)** · **[Download Community Edition](https://github.com/DrSnyder86/drs-ox-shift/releases)** · [Watch the trailer on YouTube](https://youtu.be/7g0fSzphBqM)
 
 [Install](#install) · [Compare the controls](#player-controls) · [Browse the themes](#eight-themes)
 
-[![Watch the DRS Ox Shift Community Edition trailer on YouTube. Compare all eight themes and see keyboard and controller navigation.](docs/trailer.webp)](https://youtu.be/q5bhtbmd4-c)
+[![Watch the DRS Ox Shift Community Edition trailer on YouTube. Compare all eight themes with a keyboard, mouse or controller.](docs/trailer.webp)](https://youtu.be/7g0fSzphBqM)
 
 [Server settings](#server-settings) · [Upgrade](#upgrade) · [Troubleshooting](#troubleshooting)
 
@@ -33,9 +33,22 @@ Select a screenshot to watch the full menu tour, including progress indicators a
 
 These clips use the Community Edition preview with simulated controller input. The sample scenes illustrate menu interactions. Each theme has its own faint emblem behind menus and dialogs. Community Edition does not add server logos.
 
-[![Keyboard, Xbox and PlayStation prompts side by side. The matching controls light up as the menu selection changes.](docs/controls.gif)](#player-controls)
-
 ## Player controls
+
+[![Keys, mouse buttons and controller buttons light up as the selection changes in Redline.](docs/controls.gif)](https://drsdev.dev/scripts/drs-ox-shift#preview)
+
+<details>
+<summary>Watch the mouse wheel and compare controller prompts</summary>
+
+Scroll to **Fit tires** and left-click to open its submenu.
+
+![The mouse wheel moves the selection in Redline. The left button lights up when the tire submenu opens.](docs/mouse.gif)
+
+Compare the same action with the mouse, Xbox **A** and PlayStation **Cross**.
+
+![Mouse, Xbox and PlayStation controls light up together as the same target menu changes.](docs/side-by-side.gif)
+
+</details>
 
 Open `/ox_lib`, choose a theme under **Appearance** and select **Confirm**. Your choice is saved on this client. The target follows your theme by default. Cancel keeps your previous selection.
 
