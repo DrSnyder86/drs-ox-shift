@@ -1,0 +1,110 @@
+:root[data-ox-theme='classic'] {
+  --keyboard-display: #101d17;
+  --keyboard-copy: #e3f5e9;
+  --keyboard-number: #15251f;
+  --keyboard-action: #182f25;
+  --keyboard-accent: var(--key-rim);
+  --keyboard-current: var(--key-rim);
+  --keyboard-current-ink: #101711;
+}
+
+.ox-pad-keyboard {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px 4px;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  font: 650 var(--ox-label-size) / 1.4 var(--ox-ui-font);
+  color: var(--ox-text);
+}
+
+.ox-pad-keyboard label {
+  overflow-wrap: anywhere;
+  margin-bottom: 8px;
+}
+
+.ox-pad-keyboard__value {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 38px;
+  margin-top: 4px;
+  padding: 6px 9px;
+  border: 1px solid var(--ox-blue-border-soft);
+  border-bottom: 2px solid var(--ox-accent);
+  background: var(--keyboard-display);
+  color: var(--keyboard-copy);
+  caret-color: currentColor;
+  border-radius: 2px;
+  font: 600 var(--ox-title-size) / 1.35 var(--ox-ui-font);
+  resize: none;
+}
+
+.ox-pad-keyboard [role='alert'] {
+  font-size: var(--ox-detail-size);
+  color: var(--ox-error);
+}
+
+.ox-pad-keyboard__row {
+  display: flex;
+  gap: 4px;
+}
+
+.ox-pad-keyboard__row button {
+  appearance: none;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 36px;
+  border: 0;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.ox-pad-keyboard__row button > span {
+  min-width: 0;
+  padding-inline: 0;
+}
+
+.ox-pad-keyboard__row button[data-char='Space'] { flex-grow: 2; }
+
+/* Keep numeric and utility rows recognizable without changing the key map. */
+.ox-pad-keyboard__row:first-of-type button > span {
+  background: var(--keyboard-number);
+}
+
+.ox-pad-keyboard__row:has([data-char='Shift'], [data-char='Done']) button > span {
+  color: var(--keyboard-accent);
+  background: var(--keyboard-action);
+}
+
+.ox-pad-keyboard__row button:is([data-char='Done'], [aria-pressed='true']) > span {
+  border-color: var(--keyboard-accent);
+  box-shadow: inset 0 -2px var(--keyboard-accent);
+}
+
+.ox-pad-keyboard__row button:hover > span {
+  border-color: var(--key-lit);
+}
+
+.ox-pad-keyboard__row button:focus-visible {
+  outline: 2px solid var(--ox-key-focus);
+  outline-offset: 1px;
+}
+
+.ox-pad-keyboard__row button:is([data-selected], [data-down]) > span {
+  background: var(--keyboard-current);
+  color: var(--keyboard-current-ink);
+  border-color: currentColor;
+  box-shadow: 0 0 0 1px var(--keyboard-current);
+}
+
+.ox-pad-keyboard__row button[data-down] > span {
+  box-shadow: inset 0 2px 3px var(--key-bed);
+}
+
+.ox-pad-keyboard__row:has([data-char='Return']) button,
+.ox-pad-keyboard__row:has([data-char='Done']) button {
+  font-size: 12px;
+}

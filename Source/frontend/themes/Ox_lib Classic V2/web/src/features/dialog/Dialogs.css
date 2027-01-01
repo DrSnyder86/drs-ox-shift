@@ -1,0 +1,362 @@
+/* The controller editors share this palette. Portal pickers need it separately. */
+:root[data-ox-theme='classic'] :is(.ox-input-dialog, .ox-alert-dialog, .ox-input-dialog__picker) {
+  --classic-control: #0c1612;
+  --ox-blue-text: var(--crt-ink);
+  --ox-blue-muted: var(--crt-muted);
+  --ox-blue-border: var(--crt-edge);
+  --ox-blue-border-soft: #657e72;
+  --ox-border-soft: var(--ox-blue-border-soft);
+  --ox-blue-accent: var(--crt-inverse);
+  --ox-blue-accent-dark: var(--crt-hover);
+  --ox-blue-faint: var(--crt-hover);
+  --ox-glow: none;
+  --ox-blue-hover: var(--crt-hover);
+  --ox-text: var(--crt-ink);
+  --ox-text-muted: var(--crt-muted);
+  --ox-surface: var(--classic-control);
+  --ox-accent: var(--crt-inverse);
+  --ox-hover: var(--crt-hover);
+  --ox-placeholder: var(--crt-muted);
+  --ox-radius-small: 0;
+}
+
+/* The Classic panel sits on a uniform dimmer; only its contents scroll. */
+:root[data-ox-theme='classic'] :is(.ox-input-dialog, .ox-alert-dialog) .mantine-Modal-overlay {
+  background: #000;
+  opacity: .5;
+}
+
+:root[data-ox-theme='classic'] :is(.ox-input-dialog, .ox-alert-dialog) .mantine-Modal-inner {
+  padding: 20px 16px;
+}
+
+:root[data-ox-theme='classic'] .ox-input-dialog .ox-input-dialog__panel,
+:root[data-ox-theme='classic'] .ox-alert-dialog .ox-alert-dialog__panel {
+  max-width: calc(var(--ox-ui-viewport-width) - 32px);
+  padding: 16px;
+  color: var(--ox-blue-text);
+  border: 3px double var(--crt-frame);
+  border-radius: 0;
+  background: var(--crt-screen);
+  box-shadow: var(--crt-shadow);
+}
+
+:root[data-ox-theme='classic'] .ox-input-dialog .ox-input-dialog__panel,
+:root[data-ox-theme='classic'] .ox-alert-dialog[data-ox-overflow='inside'] .ox-alert-dialog__panel {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(var(--ox-ui-viewport-height) - 40px);
+}
+
+:root[data-ox-theme='classic'] .ox-input-dialog .ox-input-dialog__body,
+.ox-input-dialog__form,
+:root[data-ox-theme='classic'] .ox-alert-dialog[data-ox-overflow='inside'] .ox-alert-dialog__body {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  max-height: none;
+  overflow: visible;
+}
+
+:root[data-ox-theme='classic'] .ox-input-dialog .ox-input-dialog__fields,
+:root[data-ox-theme='classic'] .ox-alert-dialog[data-ox-overflow='inside'] .ox-alert-dialog__content {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding: 16px;
+  /* Keep focus rings inside the scrollable area. */
+  margin: -6px -10px 0;
+  padding: 6px 10px;
+  gap: clamp(9px, 1.45vh, 16px);
+}
+
+.ox-input-dialog__fields > *,
+.ox-alert-dialog__content > * {
+  flex-shrink: 0;
+}
+
+.ox-input-dialog__fields::-webkit-scrollbar,
+.ox-alert-dialog__content::-webkit-scrollbar {
+  display: block;
+  width: 5px;
+  background-color: var(--crt-hover);
+}
+
+.ox-input-dialog__fields::-webkit-scrollbar-thumb,
+.ox-alert-dialog__content::-webkit-scrollbar-thumb {
+  background-color: var(--crt-edge);
+}
+
+:root[data-ox-theme='classic'] :is(.ox-input-dialog, .ox-alert-dialog) .mantine-Modal-header {
+  flex: none;
+  max-height: calc(var(--ox-ui-viewport-height) * .22);
+  overflow-y: auto;
+  margin: 0 0 14px;
+  padding: 0 0 8px;
+  border-bottom: 1px solid var(--crt-line);
+  text-shadow: var(--crt-glow);
+  background: transparent;
+}
+
+:root[data-ox-theme='classic'] :is(.ox-input-dialog, .ox-alert-dialog) .mantine-Modal-title {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  text-align: center;
+  color: var(--ox-blue-text);
+  font: 800 clamp(16px, 1.6vh, 24px)/1.3 var(--ox-heading-font);
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+
+.ox-input-dialog__title .mantine-Text-root { font: inherit; color: inherit; }
+
+.ox-input-dialog__title .mantine-Text-root::after {
+  content: '';
+  display: inline-block;
+  margin-left: .4em;
+  width: .52em;
+  height: .85em;
+  vertical-align: -.06em;
+  background: var(--crt-focus);
+}
+
+/* Size by footer width, even on short forms without a scrollbar.
+   Keep each key and action together if longer translations need another line. */
+:is(.ox-input-dialog, .ox-alert-dialog) .ox-dialog-hints {
+  container-type: inline-size;
+  min-height: 32px;
+  flex: none;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+  border-top: 1px solid var(--crt-line);
+  padding: 8px 0 0;
+  color: var(--ox-text-muted);
+  text-shadow: none;
+  white-space: nowrap;
+}
+
+:is(.ox-input-dialog, .ox-alert-dialog) .ox-key-hints {
+  column-gap: 5px;
+}
+
+.ox-dialog-hints > span {
+  min-height: 21px;
+  flex-wrap: nowrap;
+  max-width: 100%;
+  gap: 3px;
+  font-size: clamp(11px, 3.6cqw, 12px);
+}
+
+.ox-dialog-hints.ox-pad-hints > span {
+  font-size: clamp(10px, 3.55cqw, 12px);
+}
+
+.ox-dialog-hints > span > span:not(.ox-pad-key) {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* While a popup is open, Escape dismisses it first. Keep the footer stable. */
+.ox-input-dialog__form:has([data-mantine-stop-propagation='true']) .ox-dialog-key-hints__cancel {
+  visibility: hidden;
+}
+
+:is(.ox-input-dialog, .ox-alert-dialog) .ox-branded-heading__mark .ox-brand-mark {
+  --ox-brand-mark-size: clamp(18px, 2.1vh, 25px);
+}
+
+.ox-input-dialog .ox-input-dialog__actions,
+.ox-alert-dialog .ox-alert-dialog__actions {
+  flex: none;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  padding-top: 10px;
+}
+
+:root :is(.ox-input-dialog__actions, .ox-alert-dialog__actions) > .mantine-Button-root {
+  max-width: 100%;
+  height: auto;
+  min-height: 36px;
+  padding: 6px 16px;
+  border: 1px solid var(--ox-blue-border-soft);
+  border-radius: 0;
+  background: var(--classic-control);
+  color: var(--ox-blue-text);
+  font-family: var(--ox-ui-font);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+
+:is(.ox-input-dialog__actions, .ox-alert-dialog__actions) .mantine-Button-label {
+  line-height: 1.35;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  overflow: visible;
+}
+
+:root :is(.ox-input-dialog__actions, .ox-alert-dialog__actions) > .mantine-Button-root:disabled {
+  color: rgba(245, 247, 251, .42);
+  background: rgba(12, 13, 15, .55);
+  border-color: rgba(255, 255, 255, .18);
+}
+
+:root :is(.ox-input-dialog__actions, .ox-alert-dialog__actions) > .mantine-Button-root:enabled:is(:hover:where(:not([data-controller] *)), :focus-visible, [data-pad-current]) {
+  color: var(--crt-black);
+  background: var(--ox-blue-accent);
+  border-color: var(--ox-blue-border);
+  transform: none;
+  box-shadow: none;
+}
+
+:root :is(.ox-input-dialog, .ox-alert-dialog) :focus-visible:not([role='dialog']) {
+  outline: 2px solid var(--ox-key-focus);
+  outline-offset: 2px;
+}
+
+.ox-input-dialog__fields :is(input, textarea)::placeholder {
+  color: var(--ox-placeholder);
+}
+
+:root .ox-input-dialog__fields :is(label, .ox-range__header) {
+  color: var(--ox-blue-text);
+  font: 700 clamp(13px, 1.2vh, 19px)/1.4 var(--ox-ui-font);
+  letter-spacing: 0;
+}
+
+.ox-input-dialog__fields :is([class*='-description'], [class*='-error']) {
+  font-size: clamp(12px, 1vh, 17px);
+  line-height: 1.45;
+}
+
+.ox-input-dialog__fields :is([class*='-error'], [class*='-required']) {
+  color: var(--ox-error);
+}
+
+:root .ox-input-dialog__fields .mantine-Input-input:not(:disabled, [data-disabled]) {
+  color: var(--ox-blue-text);
+  background: var(--classic-control);
+  border: 1px solid var(--ox-blue-border-soft);
+  border-radius: 0;
+  font-weight: 600;
+  caret-color: var(--crt-focus);
+}
+
+:root .ox-input-dialog__fields .mantine-Input-input:not(:disabled):focus-within {
+  border-color: var(--crt-focus);
+  box-shadow: inset 3px 0 var(--crt-focus);
+}
+
+:root .ox-input-dialog .ox-input-dialog__fields .mantine-Input-input:focus-visible,
+:root .ox-input-dialog .ox-input-dialog__fields .mantine-Input-input input:focus-visible {
+  outline: none;
+}
+
+.ox-input-dialog__fields .mantine-Input-input :is(.mantine-TimeField-timeInput, .mantine-AmPmInput-timeInput) {
+  color: var(--ox-text);
+  border: 0;
+  border-bottom: 1px solid var(--ox-text-muted);
+}
+
+.ox-input-dialog__fields .mantine-Input-input input:focus-visible {
+  box-shadow: inset 0 -2px var(--ox-key-focus);
+}
+
+:root .ox-input-dialog .ox-input-dialog__fields [aria-invalid='true']:not(:disabled) {
+  border-color: var(--ox-error);
+}
+
+.ox-input-dialog__fields :is(.mantine-NumberInput-control, .mantine-MultiSelect-value) {
+  background: var(--ox-blue-faint);
+  color: var(--ox-blue-text);
+  border-color: var(--ox-blue-border-soft);
+}
+
+:root .ox-input-dialog__fields :is(.mantine-Checkbox-input, .mantine-Slider-track, .mantine-Slider-bar,
+  .mantine-Slider-thumb, .mantine-MultiSelect-value) {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.ox-input-dialog__fields .mantine-Checkbox-body {
+  align-items: center;
+  min-height: 28px;
+}
+
+.ox-input-dialog__fields .mantine-Checkbox-inner { flex: none; }
+.ox-input-dialog__fields .mantine-Checkbox-labelWrapper { flex: 1; min-width: 0; }
+.ox-input-dialog__fields .mantine-Checkbox-label { padding-block: 4px; cursor: pointer; }
+.ox-input-dialog__fields .mantine-Checkbox-input:enabled { cursor: pointer; }
+.ox-input-dialog__fields .mantine-Checkbox-label[data-disabled] {
+  color: var(--ox-text-disabled);
+  cursor: not-allowed;
+}
+
+.ox-input-dialog__fields .mantine-Checkbox-input:disabled:checked {
+  background: var(--ox-text-disabled);
+  border-color: var(--ox-text-disabled);
+}
+
+.ox-input-dialog__fields .mantine-Checkbox-input:disabled:not(:checked) {
+  background: var(--ox-surface-disabled);
+  border-color: var(--ox-border-disabled);
+}
+
+.ox-input-dialog__fields .mantine-Checkbox-input:not(:checked, :disabled) {
+  border-color: var(--ox-blue-border-soft);
+  background: var(--classic-control);
+}
+
+.ox-input-dialog__fields .mantine-Checkbox-input:checked {
+  background: var(--ox-blue-accent);
+  border-color: var(--ox-blue-border);
+}
+
+/* Select, calendar and color popovers are mounted outside the modal. */
+:root .ox-input-dialog__picker {
+  color: var(--ox-blue-text);
+  background: var(--crt-screen);
+  border: 1px solid var(--ox-blue-border-soft);
+  border-radius: 0;
+  box-shadow: var(--crt-shadow);
+}
+
+:root .ox-input-dialog__picker :is(.mantine-Select-item, .mantine-MultiSelect-item)[data-hovered] {
+  color: var(--ox-blue-text);
+  background: var(--ox-blue-hover);
+}
+
+:root .ox-input-dialog__picker :is(.mantine-Select-item, .mantine-MultiSelect-item)[data-selected] {
+  color: #070707;
+  background: var(--ox-blue-accent);
+}
+
+.ox-range__header,
+.ox-range__bounds {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ox-range .mantine-Slider-root { margin: 4px 9px; }
+.ox-range .mantine-Slider-track::before {
+  border-radius: 0;
+  background: var(--crt-line);
+}
+
+.ox-range .mantine-Slider-bar { background: var(--crt-inverse); }
+
+:root .ox-range .mantine-Slider-thumb {
+  border: 1px solid var(--crt-black);
+  background: var(--crt-focus);
+}
+
+.ox-range__bounds {
+  font-size: var(--ox-detail-size);
+  color: var(--ox-blue-muted);
+}

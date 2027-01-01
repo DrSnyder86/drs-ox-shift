@@ -1,0 +1,462 @@
+/* Dispatch: a single connected queue, shared by context and keyboard menus. */
+.ox-context-menu,
+.ox-list-menu {
+  --queue-inset: clamp(16px, 2vh, 24px);
+  position: absolute;
+  width: min(clamp(364px, 36vh, 456px), calc(var(--ox-ui-viewport-width) - 48px));
+}
+
+.ox-context-menu {
+  top: 15%;
+  right: clamp(16px, 6%, 7vw);
+  max-width: calc(94% - 16px);
+}
+
+.ox-list-menu {
+  top: var(--queue-inset);
+  left: var(--queue-inset);
+  pointer-events: none;
+  animation: ox-surface-enter var(--ox-motion-enter) var(--ox-ease-enter) both;
+}
+
+.ox-list-menu[data-position^='bottom'] {
+  top: auto;
+  bottom: var(--queue-inset);
+}
+
+.ox-list-menu[data-position$='right'] {
+  left: auto;
+  right: var(--queue-inset);
+}
+
+.ox-list-menu[data-interactive] {
+  pointer-events: auto;
+}
+
+.ox-context-menu > div,
+.ox-list-menu {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(var(--ox-ui-viewport-height) * 0.81);
+  overflow: hidden;
+  color: var(--ox-text);
+  background: var(--ox-panel);
+  border: 1px solid var(--dp-line);
+  border-radius: 11px;
+  box-shadow: var(--ox-shadow);
+}
+
+.ox-context-menu__header,
+.ox-list-menu__header,
+.ox-context-menu__title-shell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.ox-context-menu__header,
+.ox-list-menu__header {
+  flex-shrink: 0;
+  padding: 10px 16px;
+  min-height: 54px;
+  background: var(--dp-blue);
+  border-bottom: 2px solid var(--ox-accent);
+}
+
+.ox-context-menu__header {
+  padding-right: 10px;
+}
+
+.ox-context-menu__title-shell {
+  flex: 1;
+}
+
+:is(.ox-context-menu__header, .ox-list-menu__header) .ox-brand-mark {
+  --ox-brand-mark-size: 30px;
+  flex-shrink: 0;
+}
+
+.ox-context-menu__title,
+.ox-list-menu__heading {
+  min-width: 0;
+  max-height: calc(var(--ox-ui-viewport-height) * 0.17);
+  overflow-y: auto;
+  font: 700 max(20px, var(--ox-title-size)) / 1.15 var(--ox-heading-font);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.ox-menu-index,
+.ox-menu-percentage {
+  flex-shrink: 0;
+  margin-left: auto;
+  white-space: nowrap;
+  font: 600 max(13px, var(--ox-detail-size)) / 1.3 var(--dp-mono);
+}
+
+.ox-menu-index {
+  padding-left: 12px;
+  border-left: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.ox-context-menu__utility {
+  flex: 0 0 34px;
+  height: 34px;
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.ox-context-menu__utility:hover:enabled {
+  background: rgba(6, 23, 37, 0.35);
+}
+
+.ox-context-menu__utility:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.ox-context-menu__options,
+.ox-list-menu__options {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  max-height: calc(var(--ox-ui-viewport-height) * 0.6);
+}
+
+.ox-list-menu__options {
+  --row: max(60px, calc(var(--ox-label-size) * 1.3 + var(--ox-detail-size) * 1.4 + 18px));
+  --available: min(calc(10 * var(--row)), calc(var(--ox-ui-viewport-height) * 0.66));
+  max-height: var(--available);
+  max-height: round(down, var(--available), var(--row));
+  scroll-snap-type: y proximity;
+}
+
+.ox-list-menu .ox-list-menu__stack {
+  padding-block: 0;
+}
+
+.ox-list-menu .ox-list-option {
+  min-height: var(--row);
+  padding-block: 7px;
+  scroll-snap-align: start;
+}
+
+:is(.ox-context-menu, .ox-list-menu) ::-webkit-scrollbar {
+  width: 5px;
+}
+
+:is(.ox-context-menu, .ox-list-menu) ::-webkit-scrollbar-thumb {
+  background: var(--ox-border);
+  border-radius: 4px;
+}
+
+.ox-context-menu__stack,
+.ox-list-menu__stack {
+  display: flex;
+  flex-direction: column;
+  padding-block: 4px;
+}
+
+.ox-context-option,
+.ox-list-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  min-height: 54px;
+  padding: 10px 16px;
+  border: none;
+  color: var(--ox-text);
+  font-family: var(--ox-ui-font);
+  text-align: left;
+  background-color: transparent;
+  cursor: pointer;
+  transition: background-color var(--ox-motion-fast);
+}
+
+/* Keep the route continuous through mixed-height rows and terminate at each endpoint. */
+:is(.ox-context-option, .ox-list-option)::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 31px;
+  width: 2px;
+  background: var(--dp-line);
+}
+
+:is(.ox-context-option, .ox-list-option):first-child::before {
+  top: 50%;
+}
+
+:is(.ox-context-option, .ox-list-option):last-child::before {
+  bottom: 50%;
+}
+
+:is(.ox-context-option, .ox-list-option) + :is(.ox-context-option, .ox-list-option)::after {
+  content: '';
+  position: absolute;
+  inset: 0 16px auto 60px;
+  border-top: 1px solid var(--ox-border-soft);
+}
+
+.ox-context-option__icon,
+.ox-list-option__icon {
+  position: relative;
+  box-sizing: border-box;
+  flex: 0 0 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  color: var(--ox-text-muted);
+  background: var(--ox-panel-muted);
+  border: 1px solid var(--dp-line);
+  border-radius: 50%;
+  font-size: 15px;
+}
+
+.ox-menu-waypoint {
+  width: 10px;
+  height: 10px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+
+:is(.ox-context-option__icon, .ox-list-option__icon) img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.ox-list-option__content,
+.ox-context-option__body {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.ox-list-option__line,
+.ox-context-option__line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ox-list-option__label,
+.ox-context-option__title {
+  min-width: 0;
+  font: 750 max(15px, var(--ox-label-size)) / 1.3 var(--ox-ui-font);
+}
+
+:is(.ox-context-option__body, .ox-context-menu__title) :is(h1, h2, h3, a, code, blockquote) {
+  color: inherit;
+}
+
+.ox-list-option__value,
+.ox-context-option__description {
+  display: block;
+  color: var(--ox-text-muted);
+  font: 550 max(13px, var(--ox-detail-size)) / 1.4 var(--ox-ui-font);
+  margin-top: 3px;
+}
+
+.ox-context-option__arrow {
+  flex-shrink: 0;
+  color: var(--ox-accent);
+  font-size: 13px;
+}
+
+.ox-context-option:enabled[data-active]:not([data-read-only]),
+.ox-list-option[data-active] {
+  background-color: var(--ox-hover);
+  box-shadow: inset 3px 0 var(--ox-accent);
+}
+
+:is(.ox-context-option:enabled:not([data-read-only]), .ox-list-option)[data-active] > :first-child {
+  color: var(--ox-accent);
+  border-color: var(--ox-accent);
+  box-shadow: 0 0 0 3px var(--ox-accent-soft);
+}
+
+.ox-context-option[data-read-only] {
+  cursor: default;
+}
+
+.ox-context-option:disabled {
+  color: var(--ox-text-disabled);
+  cursor: not-allowed;
+}
+
+.ox-context-option:disabled > * {
+  opacity: 0.7;
+}
+
+:is(.ox-context-menu__utility, .ox-context-option, .ox-list-option__stepper > button):focus-visible {
+  outline: 2px solid var(--ox-key-focus);
+  outline-offset: -2px;
+}
+
+.ox-list-option:focus {
+  outline: none;
+}
+
+.ox-list-option:focus-visible {
+  box-shadow: inset 3px 0 var(--ox-key-focus);
+}
+
+.ox-list-option__stepper {
+  display: flex;
+  align-items: center;
+  color: var(--ox-accent);
+  background: var(--dp-well);
+  border-radius: 8px;
+  font: 600 max(13px, var(--ox-detail-size)) / 1 var(--dp-mono);
+}
+
+.ox-list-option__stepper > :not(:nth-child(2)) {
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+  height: 36px;
+  padding: 0;
+  font-size: 13px;
+  background: none;
+  border: 0;
+  border-radius: inherit;
+  color: var(--ox-text);
+  cursor: pointer;
+}
+
+.ox-list-option__stepper > button:hover {
+  background: var(--dp-blue);
+}
+
+.ox-list-option__check {
+  flex: 0 0 22px;
+  display: grid;
+  place-items: center;
+  height: 22px;
+  border: 1px solid var(--ox-border);
+  border-radius: 6px;
+  background: var(--dp-well);
+  font-size: 15px;
+}
+
+.ox-list-option[aria-checked='true'] .ox-list-option__check {
+  color: var(--ox-on-accent);
+  border-color: var(--ox-accent);
+  background: var(--ox-accent);
+}
+
+.ox-list-menu__readout {
+  flex-shrink: 0;
+  padding: 10px 16px;
+  background: var(--dp-well);
+  border-top: 1px solid var(--ox-border-soft);
+  color: var(--ox-text-muted);
+  font: 600 max(13px, var(--ox-detail-size)) / 1.45 var(--ox-ui-font);
+  overflow-wrap: anywhere;
+  max-height: calc(var(--ox-ui-viewport-height) * 0.16);
+  overflow-y: auto;
+}
+
+:is(.ox-context-menu, .ox-list-menu) :is(.ox-key-hints, .ox-pad-hints) {
+  flex: none;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 8px;
+  background: var(--dp-well);
+  border-top: 1px solid var(--ox-border-soft);
+  color: var(--ox-text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-shadow: none;
+}
+
+.ox-context-menu .ox-key-hints {
+  container-type: inline-size;
+}
+
+.ox-context-menu .ox-keycap[data-key='Backspace'] svg {
+  width: 1.45em;
+  height: 1.1em;
+}
+
+:is(.ox-context-menu, .ox-list-menu) :is(.ox-key-hints, .ox-pad-hints) > span {
+  /* Match a full-size key even when the scroll legend scales down. */
+  min-height: 21px;
+  flex: none;
+  flex-wrap: nowrap;
+  gap: 4px;
+}
+
+.ox-list-option .ox-keycap { font-size: 12px; }
+.ox-list-option button:hover .ox-keycap > span { border-color: var(--ox-key-focus); }
+
+.ox-menu-percentage {
+  color: var(--ox-accent);
+}
+
+:root .ox-menu-track {
+  width: 100%;
+  height: 6px;
+  margin: 6px 0 0;
+  border-radius: 3px;
+  background: var(--dp-well);
+}
+
+:root .ox-menu-track > div {
+  border-radius: inherit;
+  transition: none;
+}
+
+:root .ox-menu-fill {
+  background: var(--ox-accent);
+}
+
+:root[data-ox-theme] .ox-context-metadata {
+  min-width: min(192px, calc(var(--ox-ui-viewport-width) - 32px));
+  max-width: min(280px, calc(var(--ox-ui-viewport-width) - 32px));
+  padding: 14px 16px;
+  border: 1px solid var(--dp-line);
+  border-right: 3px solid var(--ox-accent);
+  border-radius: 10px;
+  box-shadow: var(--ox-shadow);
+  background: var(--ox-panel);
+  color: var(--ox-text);
+  font: 600 var(--ox-label-size) / 1.4 var(--ox-ui-font);
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+
+.ox-context-metadata .mantine-Text-root {
+  min-width: 0;
+  color: inherit;
+  font: inherit;
+}
+
+.ox-context-metadata > div > * + * {
+  margin-top: 10px;
+}
+
+.ox-context-metadata img {
+  max-height: 22vh;
+  object-fit: contain !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ox-list-menu {
+    animation: none;
+  }
+  .ox-context-option,
+  .ox-list-option {
+    transition: none;
+  }
+}

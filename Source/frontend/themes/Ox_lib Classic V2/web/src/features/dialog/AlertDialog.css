@@ -1,0 +1,113 @@
+/* Reverse-video title bar and bracketed choices, like a text-mode prompt. */
+:root[data-ox-theme='classic'] .ox-alert-dialog .ox-alert-dialog__panel {
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, .58), var(--crt-shadow);
+}
+
+:root[data-ox-theme='classic'] .ox-alert-dialog .ox-alert-dialog__header {
+  margin: -12px -12px 16px;
+  padding: 7px 12px;
+  background: var(--crt-focus);
+  border: 0;
+  text-shadow: none;
+}
+
+.ox-alert-dialog .ox-alert-dialog__actions > button[data-pad-current] {
+  outline: 2px solid var(--ox-key-focus);
+  outline-offset: 2px;
+}
+
+.ox-alert-dialog__heading,
+.ox-alert-dialog__heading :is(strong, a, code) {
+  color: var(--crt-black);
+}
+
+.ox-alert-dialog__header .ox-brand-mark {
+  background: var(--crt-black);
+  box-shadow: 0 0 0 3px var(--crt-black);
+}
+
+.ox-alert-dialog__prompt {
+  display: flex;
+  min-height: 0;
+  align-items: stretch;
+  gap: 16px;
+  padding: 4px 0 10px;
+}
+
+.ox-alert-dialog__glyph {
+  flex: none;
+  align-self: center;
+  width: clamp(36px, 4vh, 60px);
+  color: var(--crt-focus);
+}
+
+.ox-alert-dialog .ox-alert-dialog__content {
+  flex: 1;
+  justify-content: safe center;
+  color: var(--crt-ink);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.ox-alert-dialog .ox-alert-dialog__actions {
+  justify-content: center;
+  gap: 12px;
+  padding-top: 12px;
+}
+
+:root .ox-alert-dialog .ox-alert-dialog__actions > .mantine-Button-root {
+  position: relative;
+  background: transparent;
+  border: none;
+  padding: 6px 16px;
+  text-align: center;
+}
+
+.ox-alert-dialog__actions .mantine-Button-root::before,
+.ox-alert-dialog__actions .mantine-Button-root::after {
+  content: '';
+  position: absolute;
+  inset: 8px auto 8px 5px;
+  width: 4px;
+  border: 2px solid currentColor;
+  border-right: none;
+}
+
+.ox-alert-dialog__actions .mantine-Button-root::after {
+  left: auto;
+  right: 5px;
+  transform: rotate(180deg);
+}
+
+.ox-alert-dialog__heading,
+.ox-alert-dialog__content {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ox-alert-dialog__heading > *,
+.ox-alert-dialog__content > :is(p, ul, ol, pre, blockquote, h1, h2, h3) {
+  margin-block: 0;
+}
+
+.ox-alert-dialog__content :is(strong, h1, h2, h3) {
+  color: var(--crt-focus);
+}
+
+.ox-alert-dialog__heading img,
+.ox-alert-dialog__content img {
+  max-width: 100%;
+  height: auto;
+}
+
+.ox-alert-dialog__content pre {
+  max-width: 100%;
+  overflow: auto;
+}
+
+.ox-alert-dialog__content table {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  overflow-x: auto;
+}

@@ -1,0 +1,56 @@
+/* The machine panel is local to each menu. The game canvas remains clear. */
+:root[data-ox-theme='workhorse'] {
+  --ox-overlay: rgba(6, 7, 5, 0.54);
+  --wh-dimmer: rgba(8, 9, 7, 0.38);
+  --wh-input-line: #858880;
+  --wh-grille: repeating-linear-gradient(90deg, transparent 0 9px, var(--wh-ink) 9px 11px);
+  --wh-chevron: polygon(0 0, 37% 0, 100% 50%, 37% 100%, 0 100%, 63% 50%);
+}
+
+:is(.ox-context-menu, .ox-context-metadata, .ox-list-menu) {
+  --menu-title: clamp(26px, 2.55vh, 34px);
+  --menu-label: max(15px, var(--ox-label-size));
+  --menu-detail: max(13px, var(--ox-detail-size));
+  --menu-icon: clamp(17px, 1.8vh, 24px);
+  --menu-gap: 10px;
+  --menu-inset: 14px;
+  font-family: var(--ox-ui-font);
+  color: var(--ox-text);
+}
+
+.ox-brand-mark[data-ox-brand-theme='workhorse'] .ox-brand-mark__copy .ox-brand-mark__wordmark--workhorse {
+  color: var(--wh-ivory);
+  font: 800 1.3em / 1 var(--ox-heading-font);
+  letter-spacing: 0;
+}
+
+/* Stamp the title itself so the pair follows wrapped text, not the panel edges. */
+:is(.ox-context-menu__title, .ox-list-menu__heading, .ox-input-dialog__title .mantine-Text-root, .ox-settings-title h1 > span) {
+  position: relative;
+  box-sizing: border-box;
+  width: fit-content;
+  min-width: 0;
+  max-width: 100%;
+  padding-inline: .72em;
+  text-align: center;
+}
+
+:is(.ox-context-menu__title, .ox-list-menu__heading, .ox-input-dialog__title .mantine-Text-root, .ox-settings-title h1 > span)::before,
+:is(.ox-context-menu__title, .ox-list-menu__heading, .ox-input-dialog__title .mantine-Text-root, .ox-settings-title h1 > span)::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: .42em;
+  height: .74em;
+  transform: translateY(-50%) scaleX(-1);
+  background: currentColor;
+  clip-path: var(--wh-chevron);
+  pointer-events: none;
+}
+
+:is(.ox-context-menu__title, .ox-list-menu__heading, .ox-input-dialog__title .mantine-Text-root, .ox-settings-title h1 > span)::after {
+  left: auto;
+  right: 0;
+  transform: translateY(-50%);
+}

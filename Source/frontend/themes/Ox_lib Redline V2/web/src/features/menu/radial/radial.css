@@ -1,0 +1,327 @@
+/* Keep the cursor pivot in sync with radial.lua, reserving a row for hints. */
+.ox-radial-anchor {
+  position: absolute;
+  left: 50%;
+  bottom: calc(82px + clamp(18px, 3vh, 36px));
+  transform: translateX(-50%);
+  width: min(
+    clamp(504px, 53vh, 668px),
+    calc(var(--ox-ui-viewport-width) - 24px),
+    calc(var(--ox-ui-viewport-height) * 0.86)
+  );
+}
+
+.ox-radial-anchor > div {
+  transform-origin: center bottom;
+}
+
+.ox-redline-radial {
+  position: relative;
+  aspect-ratio: 2;
+  color: var(--ox-text);
+  container-type: inline-size;
+}
+
+.ox-redline-radial__fan {
+  position: absolute;
+  inset: 0;
+  filter: var(--ox-radial-shadow);
+}
+
+/* 84-unit square centred on each sector in a 504 x 252 coordinate space.
+   Only the painted path accepts pointer input, even outside the square. */
+.ox-redline-radial__option {
+  position: absolute;
+  width: calc(100% / 6);
+  height: calc(100% / 3);
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  color: inherit;
+  background: transparent;
+  padding: 0;
+  border: 0;
+  outline: none;
+  pointer-events: none;
+  transition: color var(--ox-motion-fast);
+}
+
+/* Override the UI reset's svg:not(:root) clipping for these arcs only. */
+.ox-redline-radial__option svg.ox-redline-radial__segment {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.ox-redline-radial__face {
+  pointer-events: visiblePainted;
+  cursor: pointer;
+  fill: var(--ox-panel);
+  stroke: var(--ox-frame-border);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  transition: fill var(--ox-motion-fast), stroke var(--ox-motion-fast);
+}
+
+.ox-redline-radial__icon,
+.ox-redline-radial__label {
+  position: relative;
+  transition: color var(--ox-motion-fast);
+}
+
+.ox-redline-radial__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  width: clamp(30px, 6.7cqw, 42px);
+  aspect-ratio: 1;
+  color: var(--drs-secondary);
+  font-size: 18px;
+  font-size: clamp(18px, 4.2cqw, 27px);
+}
+
+.ox-redline-radial__icon img {
+  object-fit: contain;
+}
+
+.ox-redline-radial__label {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  font-family: var(--ox-heading-font);
+  font-size: 16px;
+  font-size: clamp(14px, 3.15cqw, 19px);
+  font-weight: 700;
+  line-height: 1.02;
+  max-width: 94%;
+}
+
+.ox-redline-radial__fan[data-count='6']
+  .ox-redline-radial__option:is(:nth-child(3), :nth-child(4))
+  .ox-redline-radial__label {
+  max-width: 83%;
+}
+
+.ox-redline-radial__fan:is([data-count='4'], [data-count='5']) .ox-redline-radial__label {
+  max-width: 108%;
+  width: max-content;
+}
+
+.ox-redline-radial__fan:is([data-count='1'], [data-count='2'], [data-count='3']) .ox-redline-radial__label {
+  max-width: 128%;
+  width: max-content;
+  -webkit-line-clamp: 3;
+}
+
+.ox-redline-radial__rim {
+  stroke: var(--rl-edge);
+  fill: none;
+  stroke-width: 4;
+  pointer-events: none;
+}
+
+.ox-redline-radial__option[data-active] .ox-redline-radial__face {
+  fill: var(--rl-racing);
+  stroke: var(--rl-flag);
+}
+.ox-redline-radial__option[data-active] .ox-redline-radial__rim {
+  stroke: var(--ox-text);
+}
+.ox-redline-radial__option[data-active] .ox-redline-radial__icon {
+  color: var(--ox-text);
+}
+:root[data-ox-theme='redline'] .ox-redline-radial:not([data-controller]) .ox-redline-radial__option[data-highlight]:focus-visible {
+  outline: none;
+}
+.ox-redline-radial:not([data-controller]) .ox-redline-radial__option[data-highlight]:focus-visible::before {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  width: 19px;
+  height: 3px;
+  transform: skewX(-18deg);
+  background-color: var(--ox-key-focus);
+  content: '';
+}
+.ox-redline-radial:not([data-controller]) .ox-redline-radial__option[data-highlight]:focus-visible .ox-redline-radial__face {
+  transition: none;
+  stroke: var(--ox-key-focus);
+  stroke-width: 3;
+}
+
+.ox-redline-radial__dial {
+  position: absolute;
+  width: 44.4444%;
+  left: 27.7778%;
+  top: 55.5556%;
+  pointer-events: none;
+  filter: var(--ox-radial-shadow);
+}
+
+.ox-redline-radial__scale,
+.ox-redline-radial__limit {
+  fill: none;
+  stroke: var(--rl-edge);
+  stroke-width: 6;
+}
+.ox-redline-radial__limit {
+  stroke: var(--ox-accent);
+}
+.ox-redline-radial__needle {
+  transform-origin: 112px 112px;
+  fill: var(--ox-accent);
+  stroke: var(--rl-pit);
+  stroke-width: 1;
+  transition: transform var(--ox-motion-fast) var(--ox-ease-standard);
+}
+
+.ox-redline-radial__utilities {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  grid-template-columns: 50px 56px 50px;
+  align-items: center;
+  justify-items: center;
+  gap: 8px;
+}
+
+.ox-redline-radial__utility,
+.ox-redline-radial__page,
+.ox-redline-radial__readout {
+  color: var(--ox-text);
+  background: var(--ox-panel);
+  border: 1px solid var(--ox-frame-border);
+  box-shadow: var(--ox-shadow);
+}
+
+.ox-redline-radial__utility {
+  position: relative;
+  grid-row: 1;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  font-size: 18px;
+  padding: 0;
+  transition: background-color var(--ox-motion-fast), color var(--ox-motion-fast);
+}
+
+.ox-redline-radial__utility--hub {
+  grid-column: 2;
+  width: 56px;
+  height: 56px;
+  font-size: 20px;
+  border: 4px solid var(--rl-edge);
+  background: var(--rl-instrument);
+}
+.ox-redline-radial__utility--next,
+.ox-redline-radial__page {
+  transform: translateY(min(5cqw, 24px));
+  border-radius: 3px;
+}
+
+.ox-redline-radial__utility--next {
+  grid-column: 3;
+}
+
+.ox-redline-radial:not([data-controller]) .ox-redline-radial__utility[data-highlight] {
+  color: var(--ox-accent);
+  background: var(--ox-surface);
+  border-color: var(--ox-accent);
+}
+
+.ox-redline-radial:not([data-controller]) .ox-redline-radial__utility[data-highlight]:focus-visible {
+  outline: 2px solid var(--ox-key-focus);
+  outline-offset: 2px;
+}
+
+.ox-redline-radial__page {
+  grid-column: 1;
+  grid-row: 1;
+  padding: 6px 9px;
+  border-radius: 3px;
+  font: italic 800 17px var(--ox-heading-font);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ox-redline-radial__readout {
+  position: absolute;
+  top: calc(100% + 54px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 100%;
+  border-radius: 2px;
+  padding: 6px 12px;
+  font-size: var(--ox-label-size);
+  line-height: 1.25;
+  font-weight: 700;
+  text-align: center;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+
+@container (max-width: 439px) {
+  .ox-redline-radial__label {
+    display: none;
+  }
+
+  .ox-redline-radial__readout {
+    top: auto;
+    bottom: calc(100% + 8px);
+    font-size: 13px;
+  }
+
+  .ox-redline-radial__utilities {
+    grid-template-columns: min(44px, 13cqw) min(48px, 16cqw) min(44px, 13cqw);
+    gap: 1.5cqw;
+  }
+
+  .ox-redline-radial__utility {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    font-size: min(18px, 6cqw);
+  }
+
+  .ox-redline-radial__page {
+    padding: 4px min(6px, 1cqw);
+    font-size: min(12px, 4cqw);
+  }
+}
+
+.ox-redline-radial:has(> :is(.ox-key-hints, .ox-pad-hints)) .ox-redline-radial__readout {
+  top: auto;
+  bottom: calc(100% + 8px);
+}
+
+.ox-redline-radial > :is(.ox-key-hints, .ox-pad-hints) {
+  position: absolute;
+  top: calc(100% + 46px);
+  left: 0;
+  right: 0;
+  padding-top: 10px;
+  gap: 7px 10px;
+  font-size: clamp(11px, 2.6cqw, 13px);
+}
+
+.ox-redline-radial :is(.ox-key-hints, .ox-pad-hints) > span {
+  flex-wrap: nowrap;
+  gap: 4px;
+}
+
+.ox-redline-radial button:not([data-highlight]):focus-visible { outline: none; }

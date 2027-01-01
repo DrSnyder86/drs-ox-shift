@@ -1,0 +1,145 @@
+.ox-toast-stage {
+  display: contents;
+}
+
+.ox-toast-stack {
+  position: absolute;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1.25vh, 16px);
+  align-items: center;
+  inset: var(--ox-hud-inset) var(--ox-hud-inset) auto;
+}
+
+.ox-toast-stack[data-position$='left'] {
+  align-items: flex-start;
+}
+
+.ox-toast-stack[data-position='center-left'] {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.ox-toast-stack[data-position^='bottom-'] {
+  top: auto;
+  bottom: var(--ox-hud-inset);
+  flex-direction: column-reverse;
+}
+
+/* Right-side notices share the feedback grid with TextUI and progress. */
+.ox-toast-stack[data-position$='right'] {
+  position: static;
+  grid-area: 1 / 1;
+  align-self: start;
+  align-items: flex-end;
+  padding-bottom: 14px;
+}
+
+.ox-toast-stack[data-position='center-right'] {
+  grid-row: 2;
+}
+
+.ox-toast-stack[data-position='bottom-right'] {
+  grid-row: 4;
+  align-self: end;
+  padding: 14px 0 0;
+}
+
+.ox-toast-item[data-visible='true'] {
+  pointer-events: auto;
+}
+
+/* Community omits the trailing watermark and its 10px group gap. */
+:root[data-ox-edition='unbranded'] .ox-notification {
+  --notice-trim: calc(var(--notice-mark-size) + 10px);
+}
+
+.ox-notification {
+  --notice-mark-size: clamp(30px, 3.2vh, 40px);
+  width: min(clamp(320px, 29.63vh, 430px) - var(--notice-trim, 0px), var(--ox-ui-viewport-width) - 48px);
+  --ox-success: #3eff96;
+  --ox-warning: #ffdf56;
+  --ox-error: #ef333e;
+  padding: max(10px, 1.11vh) max(12px, 1.296vh);
+  border-radius: var(--ox-radius-panel);
+  border: var(--ox-border-width) solid var(--notice-border, var(--ox-border));
+  color: var(--ox-text);
+  font: 600 var(--ox-label-size) / 1.4 var(--ox-ui-font);
+}
+
+.ox-notification:not([data-custom-surface]) {
+  color: var(--crt-ink);
+  --ox-text-muted: var(--crt-muted);
+  border: 1px solid var(--crt-line);
+  border-left: 3px solid var(--notice-border, var(--crt-edge));
+  border-radius: 0;
+  background: var(--crt-screen);
+  box-shadow: var(--crt-shadow);
+}
+
+.ox-notification[data-type='success'] { --notice-border: var(--ox-success); }
+.ox-notification[data-type='warning'] { --notice-border: var(--ox-warning); }
+.ox-notification[data-type='error'] { --notice-border: var(--ox-error); }
+
+.ox-notification__copy {
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.ox-notification__title {
+  font: 700 clamp(14px, 1.25vh, 21px) / 1.25 var(--ox-heading-font);
+  letter-spacing: -0.01em;
+}
+
+.ox-notification .ox-notification__description {
+  color: var(--ox-text-muted);
+}
+
+.ox-notification__title + .ox-notification__description {
+  font-size: var(--ox-detail-size);
+  opacity: 0.94;
+}
+
+.ox-notification__icon {
+  --ox-accent: #ffffff;
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: clamp(38px, 3.52vh, 54px);
+  aspect-ratio: 1;
+  font-size: clamp(18px, 1.8vh, 23px);
+  filter: var(--ox-hud-shadow);
+}
+
+.ox-notification__icon:not([data-timed]) {
+  font-size: clamp(23px, 2.3vh, 28px);
+}
+
+.ox-notification__timer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ox-notification__remaining {
+  animation: ox-notification-countdown linear forwards;
+}
+
+@keyframes ox-notification-countdown {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: 100; }
+}
+
+/* react-hot-toast pauses all stacks together. */
+.ox-toast-stage:hover .ox-notification__remaining {
+  animation-play-state: paused;
+}
+
+.ox-notification__content > .ox-brand-mark {
+  --ox-brand-mark-size: var(--notice-mark-size);
+  flex: none;
+  filter: var(--ox-hud-shadow);
+}

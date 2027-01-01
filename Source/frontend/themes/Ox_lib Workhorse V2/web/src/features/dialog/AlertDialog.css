@@ -1,0 +1,86 @@
+.ox-alert-dialog .ox-alert-dialog__header {
+  background: var(--wh-ink);
+  border-top: 5px solid var(--wh-yellow);
+  border-bottom: 1px solid var(--wh-lip);
+  padding-block: 15px;
+}
+
+.ox-alert-dialog .ox-alert-dialog__title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: start;
+  color: var(--wh-ivory);
+}
+
+.ox-alert-dialog__medallion {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  background: var(--wh-yellow);
+  color: var(--wh-ink);
+  font-size: 22px;
+  border-radius: 3px;
+}
+
+.ox-alert-dialog__medallion .ox-brand-mark {
+  --ox-brand-mark-size: 32px;
+}
+
+.ox-alert-dialog .ox-alert-dialog__actions > button[data-pad-current] {
+  outline: 2px solid var(--ox-key-focus);
+  outline-offset: 2px;
+}
+
+.ox-alert-dialog__heading {
+  min-width: 0;
+}
+
+.ox-alert-dialog .ox-alert-dialog__content {
+  padding: 20px var(--wh-panel-gutter);
+  gap: 10px;
+  color: var(--drs-secondary);
+  font: 500 max(15px, var(--ox-label-size)) / 1.55 var(--ox-ui-font);
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.ox-alert-dialog__heading > *,
+.ox-alert-dialog__content > :is(p, ul, ol, pre, blockquote, h1, h2, h3) {
+  margin-block: 0;
+}
+
+.ox-alert-dialog__heading img,
+.ox-alert-dialog__content img {
+  max-width: 100%;
+  height: auto;
+}
+
+.ox-alert-dialog__content :is(strong, h1, h2, h3) {
+  color: var(--wh-ivory);
+}
+
+.ox-alert-dialog__content pre {
+  max-width: 100%;
+  overflow: auto;
+}
+
+.ox-alert-dialog__content table {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.ox-alert-dialog__actions > .mantine-Button-root {
+  flex: 0 1 auto;
+  min-width: min(116px, 100%);
+}
+
+@media (max-width: 520px) {
+  .ox-alert-dialog__actions > .mantine-Button-root {
+    flex: 1 1 116px;
+  }
+}

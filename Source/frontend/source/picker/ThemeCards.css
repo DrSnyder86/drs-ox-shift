@@ -1,0 +1,348 @@
+/* Hallmark: app screen, DRS Ox Shift appearance picker. */
+/* Show a menu title and the same progress sample without loading another app. */
+@font-face {
+  font-family: SuiteManrope;
+  src: url('/fonts/Manrope-Variable.ttf') format('truetype');
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: SuiteMono;
+  src: url('/fonts/RobotoMono-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: SuiteBarlow;
+  src: url('/fonts/BarlowCondensed-normal.woff2') format('woff2');
+  font-weight: 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: SuiteBarlow;
+  src: url('/fonts/BarlowCondensed-italic.woff2') format('woff2');
+  font-weight: 800;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: SuiteChakra;
+  src: url('/fonts/ChakraPetch-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: SuiteLora;
+  src: url('/fonts/Lora-Variable.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: SuitePlex;
+  src: url('/fonts/IBMPlexSansCondensed-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+.ox-theme-cards {
+  --sample-peak: #fff;
+  --sample-ink: #f5f8fb;
+  --sample-edge: #667684;
+  --sample-track: #50606d;
+  --sample-base: #10151b;
+  --sample-color: #60efb1;
+  --sample-heading: 800 15px/1.1 SuiteManrope, sans-serif;
+  --sample-radius: 5px;
+  --sample-contrast: #0c1015;
+  --sample-weight: 64%;
+}
+
+[data-theme-choice='classic'] {
+  --sample-base: #040707;
+  --sample-edge: #e3f5e9;
+  --sample-ink: #e3f5e9;
+  --sample-track: #3f514a;
+  --sample-color: #f5f7fb;
+  --sample-heading: 700 14px/1.1 SuiteMono, monospace;
+  --sample-radius: 0px;
+}
+
+[data-theme-choice='redline'] {
+  --sample-base: #0a0d11;
+  --sample-header: #cf1734;
+  --sample-track: #657787;
+  --sample-color: #ff4556;
+  --sample-heading: italic 800 18px/1 SuiteBarlow, sans-serif;
+  --sample-radius: 2px;
+}
+
+[data-theme-choice='ironclad'] {
+  --sample-base: #10151b;
+  --sample-header: linear-gradient(100deg, #a0aeba, #d9e2e9 24%, #9dabb8 72%, #c5d0d9);
+  --sample-ink: var(--sample-base);
+  --sample-edge: #92a3b2;
+  --sample-track: #526171;
+  --sample-color: #ff884d;
+  --sample-stud: radial-gradient(circle, var(--sample-base) 20%, var(--sample-edge) 28% 40%, var(--sample-track) 48% 56%, transparent 62%);
+  --sample-heading: 700 15px/1.1 SuiteChakra, sans-serif;
+  --sample-radius: 3px;
+}
+
+[data-theme-choice='heritage'] {
+  --sample-base: #f6ead2;
+  --sample-edge: #b79660;
+  --sample-track: #d7c3a1;
+  --sample-color: #72283c;
+  --sample-ink: var(--sample-color);
+  --sample-heading: 700 15px/1.1 SuiteLora, serif;
+  --sample-contrast: #fff9eb;
+  --sample-radius: 3px;
+}
+
+[data-theme-choice='dispatch'] {
+  --sample-base: #101e30;
+  --sample-header: #115dc1;
+  --sample-track: #63809a;
+  --sample-color: #73d7ff;
+  --sample-heading: 700 16px/1.1 SuitePlex, sans-serif;
+  --sample-radius: 7px;
+}
+
+[data-theme-choice='workhorse'] {
+  --sample-base: #161715;
+  --sample-color: #ffca28;
+  --sample-track: #43453f;
+  --sample-header: var(--sample-color);
+  --sample-ink: #101110;
+  --sample-heading: 800 17px/1 SuiteBarlow, sans-serif;
+  --sample-radius: 3px;
+  --sample-steel: #91958e;
+}
+
+[data-theme-choice='nexus'] {
+  --sample-base: #181329;
+  --sample-color: #54f6ef;
+  --sample-ink: #fff5fe;
+  --sample-edge: #9b629b;
+  --sample-track: #584567;
+  --sample-pink: #ff58b2;
+  --sample-peach: #ffaf87;
+  --sample-heading: italic 700 16px/1.1 SuiteChakra, sans-serif;
+  --sample-radius: 9px;
+}
+
+.ox-input-dialog[data-player-settings] [data-setting='theme'] {
+  padding-block: 7px 10px;
+  scroll-margin-top: 40px;
+  background: none;
+}
+
+.ox-theme-cards {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ox-theme-cards:is([data-count='3'], [data-count='5'], [data-count='6']) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.ox-theme-cards[data-count='2'] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.ox-theme-cards label {
+  position: relative;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  height: clamp(60px, 7.2vh, 78px);
+  background: var(--sample-base);
+  border-radius: var(--sample-radius);
+  text-shadow: none;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.ox-theme-cards input {
+  appearance: none;
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: 1px solid var(--sample-edge);
+  border-radius: inherit;
+  background: none;
+  cursor: pointer;
+  scroll-margin-block: 44px;
+}
+
+.ox-sample-title {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 51%;
+  margin: 1px 1px 0;
+  border-radius: var(--sample-radius) var(--sample-radius) 0 0;
+  background: var(--sample-header, transparent);
+  color: var(--sample-ink);
+  text-shadow: none;
+  letter-spacing: normal;
+  text-transform: none;
+  font: var(--sample-heading);
+}
+
+.ox-sample-rail {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  padding-inline: 10px;
+  gap: 6px;
+  color: var(--sample-color);
+}
+
+.ox-sample-rail > svg {
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  padding: 3px;
+  border-radius: 50%;
+  background: var(--sample-color);
+  color: var(--sample-contrast);
+}
+
+.ox-sample-meter {
+  display: flex;
+  align-items: center;
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 16px;
+}
+
+.ox-sample-meter > svg { width: 100%; height: 100%; }
+.ox-sample-meter > i {
+  display: block;
+  width: 100%;
+  height: 4px;
+  position: relative;
+  background: var(--sample-track);
+}
+.ox-sample-meter > i::before {
+  content: '';
+  display: block;
+  width: var(--sample-weight);
+  height: 100%;
+  background: currentColor;
+  border-radius: inherit;
+}
+
+[data-theme-choice='modern'] .ox-sample-meter { transform: skewX(-10deg); }
+[data-theme-choice='classic'] input { border: 3px double var(--sample-edge); }
+[data-theme-choice='classic'] .ox-sample-title { border-bottom: 1px solid var(--sample-track); margin-inline: 6px; }
+[data-theme-choice='redline'] .ox-sample-meter i {
+  height: 11px;
+  transform: skewX(-18deg);
+  clip-path: polygon(0 65%, 50% 42%, 100% 0, 100% 100%, 0 100%);
+}
+
+[data-theme-choice='ironclad'] .ox-sample-title {
+  margin: 4px 4px 0;
+  border-radius: 2px;
+  background: var(--sample-stud) left 4px center / 7px 7px no-repeat,
+    var(--sample-stud) right 4px center / 7px 7px no-repeat, var(--sample-header);
+  box-shadow: inset 0 1px var(--sample-peak), inset 0 -2px var(--sample-track);
+}
+[data-theme-choice='ironclad'] .ox-sample-meter i {
+  height: 10px;
+  transform: skewX(-14deg);
+  background: repeating-linear-gradient(to right, var(--sample-base) 0 2px, transparent 2px 10%),
+    linear-gradient(to bottom, var(--sample-edge) 1px, transparent 1px),
+    linear-gradient(to right, currentColor 60%, var(--sample-track) 60%);
+}
+[data-theme-choice='ironclad'] .ox-sample-meter i::before { display: none; }
+
+[data-theme-choice='heritage'] .ox-sample-title {
+  border-bottom: 1px solid var(--sample-edge);
+  margin-inline: 6px;
+}
+[data-theme-choice='heritage'] .ox-sample-meter i { border-radius: 3px; }
+[data-theme-choice='heritage'] .ox-sample-meter i::before {
+  background: linear-gradient(to right, var(--sample-color), var(--sample-edge));
+}
+[data-theme-choice='dispatch'] .ox-sample-title { border-bottom: 2px solid var(--sample-color); }
+[data-theme-choice='workhorse'] .ox-sample-title { gap: 6px; }
+[data-theme-choice='workhorse'] .ox-sample-title::before,
+[data-theme-choice='workhorse'] .ox-sample-title::after {
+  content: '';
+  width: 6px;
+  height: 10px;
+  background: currentColor;
+  clip-path: polygon(0 0, 37% 0, 100% 50%, 37% 100%, 0 100%, 63% 50%);
+}
+[data-theme-choice='workhorse'] .ox-sample-title::before { transform: scaleX(-1); }
+[data-theme-choice='workhorse'] .ox-sample-meter i {
+  height: 6px;
+  border-inline: 3px solid var(--sample-steel);
+}
+[data-theme-choice='workhorse'] .ox-sample-meter i::after {
+  content: '';
+  position: absolute;
+  inset: -3px auto -3px var(--sample-weight);
+  width: 6px;
+  background: var(--sample-steel);
+  border-inline: 1px solid var(--sample-base);
+}
+[data-theme-choice='nexus'] .ox-sample-title { color: var(--sample-pink); }
+[data-theme-choice='nexus'] .ox-sample-meter i { border-radius: 3px; }
+[data-theme-choice='nexus'] .ox-sample-meter i::before {
+  background: linear-gradient(90deg, var(--sample-pink), var(--sample-peach), var(--sample-color));
+}
+[data-theme-choice='nexus'] .ox-sample-meter i::after {
+  content: '';
+  position: absolute;
+  left: var(--sample-weight);
+  top: 50%;
+  transform: translate(-50%,-50%);
+  width: 14px;
+  height: 14px;
+  background: var(--sample-peak);
+  clip-path: polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);
+}
+
+.ox-input-dialog:not([data-controller]) .ox-theme-cards input:enabled:hover {
+  border-color: var(--sample-peak);
+  box-shadow: inset 0 0 0 1px var(--sample-peak);
+}
+.ox-theme-cards input:enabled:active { box-shadow: inset 0 0 0 3px var(--sample-color); }
+.ox-theme-cards input:checked {
+  border: 2px solid var(--sample-color);
+  box-shadow: inset 0 0 0 1px var(--sample-contrast);
+}
+.ox-theme-cards input:focus-visible {
+  outline: 2px solid var(--ox-key-focus);
+  outline-offset: 2px;
+}
+.ox-theme-cards input:disabled { cursor: not-allowed; }
+.ox-theme-cards input:disabled ~ * { opacity: .55; }
+
+/* Make the scrollable part of a short settings dialog clear without moving
+   Confirm and Cancel out of reach at the largest interface scale. */
+:root .ox-input-dialog[data-player-settings] .ox-input-dialog__fields {
+  margin-bottom: 8px;
+}
+
+:root:not([data-ox-theme='redline']) .ox-input-dialog[data-player-settings] .ox-input-dialog__fields {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ox-border) transparent;
+}
+
+:root:not([data-ox-theme='redline']) .ox-input-dialog[data-player-settings] .ox-input-dialog__fields::-webkit-scrollbar {
+  display: block;
+  width: 5px;
+}
+
+@container (max-width: 450px) {
+  .ox-input-dialog .ox-theme-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

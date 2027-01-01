@@ -1,0 +1,21 @@
+/* Portaled field choices inherit the stationery palette outside the dialog. */
+:root[data-ox-theme='heritage'] :is(.mantine-Select-dropdown, .mantine-MultiSelect-dropdown, .mantine-Autocomplete-dropdown) {
+  --ox-text: var(--he-ink);
+  --ox-text-muted: var(--he-muted);
+  --ox-text-disabled: var(--he-muted);
+  background: var(--he-paper);
+  color: var(--he-ink);
+  border: 1px solid var(--he-rule);
+  box-shadow: var(--ox-shadow);
+}
+
+:root[data-ox-theme='heritage'] :is(.mantine-Select-item, .mantine-MultiSelect-item, .mantine-Autocomplete-item):is([data-selected], [data-hovered]):not([data-disabled]) {
+  background: var(--he-wine);
+  color: var(--he-pale);
+}
+
+:where(button, a, input, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--ox-key-focus);
+  outline-offset: 2px;
+}
+

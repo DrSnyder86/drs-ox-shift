@@ -1,0 +1,159 @@
+:root[data-ox-theme='nexus'] {
+  --nx-wave-idle: #baabba;
+  --nx-beat-glow: rgba(84, 246, 239, 0.52);
+  --nx-wave-glow: rgba(255, 88, 178, 0.42);
+}
+
+.ox-skill-check {
+  --beat-color: var(--nx-aqua);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(clamp(388px, 41vh, 540px), calc(var(--ox-ui-viewport-width) - 32px));
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  color: var(--nx-white);
+  text-shadow: var(--ox-hud-text-shadow);
+}
+
+.ox-skill-check__caption {
+  display: grid;
+  grid-template-columns: 1fr minmax(24%, auto) 1fr;
+  align-items: center;
+  gap: 8px;
+  padding-inline: 2.6%;
+  margin-bottom: 5px;
+}
+
+.ox-skill-check__title {
+  color: var(--beat-cue, var(--nx-white));
+  font: 700 clamp(20px, 2.2vh, 28px) / 1.2 var(--ox-heading-font);
+}
+
+.ox-skill-check__key {
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  min-width: 48px;
+  text-align: center;
+  text-shadow: none;
+  color: var(--nx-white);
+  font: 600 clamp(27px, 3vh, 36px) / 1.1 var(--nx-mono);
+}
+
+.ox-skill-check__key:not([data-keycap]) {
+  padding: 4px 10px 6px;
+  border-radius: 14px;
+  background: var(--nx-night);
+  border: 2px solid var(--beat-cue, var(--nx-pink));
+  box-shadow: 0 0 0 2px var(--nx-night), 0 0 13px var(--nx-wave-glow);
+}
+
+.ox-skill-check__key[data-keycap] {
+  min-height: clamp(44px, calc(3.3vh + 14px), 54px);
+}
+
+.ox-skill-check__key[data-long] {
+  font-size: max(15px, var(--ox-label-size));
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.ox-skill-check__count {
+  justify-self: end;
+  font: 600 max(14px, var(--ox-detail-size)) / 1 var(--nx-mono);
+  color: var(--nx-white);
+}
+
+.ox-skill-check__gauge {
+  display: block;
+  width: 100%;
+  filter: var(--ox-hud-shadow);
+}
+
+.ox-skill-check__wave {
+  fill: none;
+  stroke-linecap: round;
+  stroke-width: 3;
+}
+
+.ox-skill-check__shadow {
+  stroke: var(--nx-night);
+  stroke-width: 5;
+}
+
+.ox-skill-check__remaining {
+  stroke: var(--nx-wave-idle);
+}
+
+.ox-skill-check__played {
+  stroke: var(--nx-pink);
+}
+
+.ox-skill-check__beat {
+  stroke: var(--beat-color);
+}
+
+.ox-skill-check__target {
+  fill: var(--nx-night);
+  fill-opacity: 0.88;
+  stroke: var(--beat-color);
+  stroke-width: 2.5;
+  filter: drop-shadow(0 0 4px var(--nx-beat-glow));
+}
+
+.ox-skill-check__playhead {
+  fill: var(--nx-white);
+  stroke: var(--nx-night);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.ox-skill-check__dial[data-ready='true'] {
+  --beat-cue: var(--beat-color);
+}
+
+.ox-skill-check__dial[data-ready='true'] .ox-skill-check__key:not([data-keycap]),
+.ox-skill-check[data-result='locked'] .ox-skill-check__key:not([data-keycap]) {
+  color: var(--nx-night);
+  background: var(--beat-color);
+  box-shadow: 0 0 0 2px var(--nx-night), 0 0 16px var(--nx-beat-glow);
+}
+
+.ox-skill-check[data-result] {
+  --beat-cue: var(--ox-error);
+}
+
+.ox-skill-check[data-result='locked'] {
+  --beat-color: var(--ox-success);
+  --beat-cue: var(--beat-color);
+}
+
+/* Keep the instrument stationary while changing input devices. */
+.ox-skill-check > .ox-pad-hints {
+  position: absolute;
+  inset: 100% 0 auto;
+}
+
+.ox-skill-check__key[data-pad-action] {
+  padding: 5px;
+}
+
+.ox-skill-check__key .ox-pad-key {
+  width: 1.1em;
+  height: 1.1em;
+}
+
+.ox-skill-check__key .ox-keycap {
+  --key-lit: var(--beat-cue, var(--nx-pink));
+  font-size: .81em;
+}
+
+.ox-skill-check__key[data-long] .ox-keycap {
+  font-size: 1em;
+}
+
+.ox-skill-check[data-result] .ox-keycap > span {
+  color: var(--key-lit);
+  border-color: currentColor;
+}

@@ -1,0 +1,128 @@
+/* Ironclad V2 · only the precision reticle moves; no ornamental motion. */
+.ox-skill-check {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(clamp(216px, 24vh, 320px), calc(var(--ox-ui-viewport-width) - 32px));
+  transform: translate(-50%, -50%);
+  color: var(--ox-text);
+  text-shadow: var(--ic-hud-text-shadow);
+  font-family: var(--ox-heading-font);
+  pointer-events: none;
+}
+
+.ox-skill-check__dial {
+  --ic-key: var(--ic-lcd);
+  --ic-target: var(--ox-accent);
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+}
+
+.ox-skill-check__dial[data-ready='true'] {
+  --ic-key: var(--ox-accent);
+}
+
+.ox-skill-check[data-result] .ox-skill-check__dial {
+  --ic-key: var(--ox-error);
+  --ic-target: var(--ox-error);
+}
+
+.ox-skill-check[data-result='locked'] .ox-skill-check__dial {
+  --ic-key: var(--ox-success);
+  --ic-target: var(--ox-success);
+}
+
+.ox-skill-check__scope {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: var(--ic-hud-shadow);
+  fill: none;
+}
+
+.ox-skill-check__target {
+  fill: var(--ic-target);
+  fill-opacity: 0.8;
+}
+
+.ox-skill-check__scale {
+  stroke: var(--ox-text-muted);
+  opacity: 0.85;
+}
+
+.ox-skill-check__bracket {
+  stroke: var(--ox-text);
+  stroke-width: 4;
+  stroke-linecap: square;
+}
+
+.ox-skill-check__key {
+  grid-template-columns: minmax(0, 1fr);
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 21%;
+  aspect-ratio: 1;
+  color: var(--ic-key);
+  font: 700 clamp(32px, 3.6vh, 46px) / 1 var(--ox-heading-font);
+}
+
+.ox-skill-check__key[data-long] {
+  width: 26%;
+  font-size: var(--ox-detail-size);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.ox-skill-check__caption {
+  position: absolute;
+  top: calc(100% + 5px);
+  display: flex;
+  width: 100%;
+  align-items: baseline;
+  justify-content: space-between;
+  font: 700 var(--ox-title-size) / 1.2 var(--ox-heading-font);
+}
+
+.ox-skill-check__title {
+  color: var(--ic-key);
+}
+
+.ox-skill-check__count {
+  font-size: var(--ox-label-size);
+  color: var(--ox-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Keep the instrument stationary while changing input devices. */
+.ox-skill-check > .ox-pad-hints {
+  position: absolute;
+  inset: calc(100% + 5px + 1.2 * var(--ox-title-size)) 0 auto;
+}
+
+.ox-skill-check__key .ox-pad-key {
+  width: 1.18em;
+  height: 1.18em;
+}
+
+.ox-skill-check__dial[data-ready='true'] .ox-pad-key {
+  outline: 3px solid var(--ic-key);
+  outline-offset: 1px;
+}
+
+.ox-skill-check__key .ox-keycap {
+  --key-lit: var(--ic-key);
+  font-size: .6em;
+}
+
+.ox-skill-check__key[data-long] .ox-keycap {
+  font-size: clamp(10px, 1.08vh, 14px);
+}
+
+.ox-skill-check[data-result] .ox-keycap > span {
+  color: var(--key-lit);
+  border-color: currentColor;
+}

@@ -1,0 +1,57 @@
+.ox-alert-dialog .ox-alert-dialog__actions > button[data-pad-current] {
+  outline: 2px solid var(--ox-key-focus);
+  outline-offset: 2px;
+}
+
+.ox-alert-dialog__heading {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ox-alert-dialog__heading > * {
+  margin-block: 0;
+}
+
+.ox-alert-dialog__heading :is(a, code, h1, h2, h3) {
+  color: inherit;
+  font: inherit;
+}
+
+.ox-alert-dialog__heading a:focus-visible {
+  outline-color: var(--ic-recess);
+}
+
+.ox-alert-dialog .ox-alert-dialog__content {
+  padding: 19px 10px;
+  gap: 10px;
+  font-size: max(15px, var(--ox-label-size));
+  font-weight: 500;
+  line-height: 1.55;
+  text-wrap: pretty;
+  color: var(--ox-text-muted);
+}
+
+.ox-alert-dialog__content :is(strong, h1, h2, h3) {
+  color: var(--ox-text);
+}
+
+.ox-alert-dialog__content > :is(ul, ol, pre, blockquote, h1, h2, h3) {
+  margin-block: 0;
+}
+
+.ox-alert-dialog img {
+  max-width: 100%;
+  height: auto;
+}
+
+.ox-alert-dialog__content pre {
+  max-width: 100%;
+  overflow: auto;
+}
+
+.ox-alert-dialog__content table {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  overflow-x: auto;
+}

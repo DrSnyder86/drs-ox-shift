@@ -1,0 +1,47 @@
+/* Alert text is authored Markdown. Center short decisions, but preserve
+   ordinary reading alignment and scrolling for structured content. */
+.ox-alert-dialog__heading > * {
+  margin-block: 0;
+  overflow-wrap: anywhere;
+}
+
+.ox-alert-dialog__heading img,
+.ox-alert-dialog__content img {
+  max-width: 100%;
+  height: auto;
+}
+
+.ox-alert-dialog .ox-alert-dialog__content {
+  min-width: 0;
+  gap: 12px;
+  padding: 24px var(--rl-inset);
+  color: var(--drs-secondary);
+  font-size: max(15px, var(--ox-label-size));
+  font-weight: 500;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.ox-alert-dialog__content > p:only-child {
+  text-align: center;
+  text-wrap: balance;
+}
+
+.ox-alert-dialog__content :is(strong, h1, h2, h3) {
+  color: var(--ox-text);
+}
+
+.ox-alert-dialog__content > :is(p, ul, ol, pre, blockquote, h1, h2, h3) {
+  margin-block: 0;
+}
+
+.ox-alert-dialog__content pre,
+.ox-alert-dialog__content table {
+  max-width: 100%;
+  overflow: auto;
+}
+
+.ox-alert-dialog__content table {
+  display: block;
+  width: max-content;
+}

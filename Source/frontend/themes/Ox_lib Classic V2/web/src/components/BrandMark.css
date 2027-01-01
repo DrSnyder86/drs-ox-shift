@@ -1,0 +1,429 @@
+.ox-brand-mark {
+  --ox-brand-mark-size: clamp(16px, 1.8vh, 22px);
+
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: clamp(5px, 0.55vh, 8px);
+  color: var(--ox-accent);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.ox-brand-mark__emblem {
+  display: inline-flex;
+  width: var(--ox-brand-mark-size);
+  height: var(--ox-brand-mark-size);
+  flex: 0 0 var(--ox-brand-mark-size);
+  align-items: center;
+  justify-content: center;
+}
+
+.ox-brand-mark__emblem svg,
+.ox-brand-mark__emblem img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  object-fit: contain;
+}
+
+.ox-brand-mark__emblem svg {
+  fill: currentColor;
+  stroke: none;
+}
+
+.ox-brand-mark__accent {
+  fill: var(--ox-accent-alt);
+  stroke: var(--ox-accent-alt);
+}
+
+.ox-brand-mark__outline,
+.ox-brand-mark__detail {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+
+.ox-brand-mark__signal {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+  stroke-width: 2.25;
+}
+
+.ox-brand-mark__outline {
+  stroke-width: 2.5;
+}
+
+.ox-brand-mark__detail {
+  stroke-width: 1.5;
+  opacity: 0.72;
+}
+
+.ox-brand-mark__copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.2em;
+}
+
+.ox-brand-mark__copy strong,
+.ox-brand-mark__copy small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ox-brand-mark__copy strong {
+  color: var(--ox-text);
+  font-family: var(--ox-heading-font);
+  font-size: clamp(10px, 1vh, 13px);
+  font-weight: 900;
+  letter-spacing: 0.11em;
+  text-transform: var(--ox-heading-transform);
+}
+
+.ox-brand-mark__wordmark {
+  display: inline-flex !important;
+  min-width: 0;
+  align-items: baseline;
+  font-style: inherit;
+}
+
+.ox-brand-mark__word-accent {
+  color: var(--ox-accent);
+}
+
+.ox-brand-mark__word-punctuation {
+  margin-left: 0.24em;
+  color: var(--ox-accent-alt);
+  font-size: 0.78em;
+}
+
+.ox-brand-mark__copy small {
+  color: var(--ox-text-muted);
+  font-family: var(--ox-ui-font);
+  font-size: clamp(8px, 0.72vh, 10px);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.ox-brand-mark--identity {
+  --ox-brand-mark-size: clamp(38px, 4.6vh, 58px);
+
+  gap: clamp(9px, 1vh, 14px);
+}
+
+.ox-brand-mark--identity .ox-brand-mark__copy strong {
+  font-size: clamp(16px, 1.85vh, 24px);
+}
+
+.ox-brand-mark--identity .ox-brand-mark__copy small {
+  margin-top: 2px;
+  font-size: clamp(9px, 0.82vh, 11px);
+}
+
+.ox-brand-mark--header {
+  --ox-brand-mark-size: clamp(20px, 2.35vh, 28px);
+}
+
+.ox-brand-mark--signature {
+  --ox-brand-mark-size: clamp(13px, 1.45vh, 18px);
+}
+
+.ox-brand-mark--signature .ox-brand-mark__copy strong {
+  color: var(--ox-text-muted);
+  font-size: clamp(8px, 0.72vh, 10px);
+  letter-spacing: 0.13em;
+}
+
+.ox-brand-mark--compact {
+  --ox-brand-mark-size: clamp(14px, 1.65vh, 20px);
+}
+
+.ox-brand-mark--watermark {
+  --ox-brand-mark-size: clamp(46px, 6.2vh, 76px);
+
+  opacity: var(--ox-brand-opacity, 0.12);
+}
+
+.ox-brand-mark--ring {
+  --ox-brand-mark-size: clamp(24px, 3.6vh, 42px);
+
+  opacity: var(--ox-brand-opacity, 0.12);
+}
+
+.ox-brand-mark[data-ox-brand-theme='redline'] .ox-brand-mark__emblem {
+  filter: drop-shadow(0 0 0.45vh rgba(0, 216, 247, 0.3));
+  transform: skewX(-4deg);
+}
+
+.ox-brand-mark[data-ox-brand-theme='redline'] .ox-brand-mark__wordmark {
+  font-style: italic;
+  letter-spacing: 0.045em;
+}
+
+.ox-brand-mark[data-ox-brand-theme='ironclad'] .ox-brand-mark__emblem {
+  padding: 7%;
+  background: rgba(151, 162, 111, 0.08);
+  clip-path: polygon(18% 0, 82% 0, 100% 18%, 100% 82%, 82% 100%, 18% 100%, 0 82%, 0 18%);
+}
+
+.ox-brand-mark[data-ox-brand-theme='ironclad'] .ox-brand-mark__wordmark {
+  letter-spacing: 0.075em;
+}
+
+.ox-brand-mark[data-ox-brand-theme='ironclad'] .ox-brand-mark__word-accent {
+  color: var(--ox-accent);
+}
+
+.ox-brand-mark[data-ox-brand-theme='heritage'] .ox-brand-mark__emblem {
+  padding: 4%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(204, 161, 95, 0.1), transparent 68%);
+  filter: drop-shadow(0 0 0.35vh rgba(204, 161, 95, 0.22));
+}
+
+.ox-brand-mark[data-ox-brand-theme='heritage'] .ox-brand-mark__copy strong,
+.ox-brand-mark[data-ox-brand-theme='heritage'] .ox-brand-mark__copy small {
+  font-family: Georgia, 'Times New Roman', serif;
+  letter-spacing: 0.055em;
+  text-transform: none;
+}
+
+.ox-brand-mark[data-ox-brand-theme='heritage'] .ox-brand-mark__wordmark {
+  align-items: center;
+  letter-spacing: 0.025em;
+}
+
+.ox-brand-mark[data-ox-brand-theme='heritage'] .ox-brand-mark__word-punctuation {
+  color: var(--ox-accent-alt);
+  font-size: 0.48em;
+}
+
+.ox-brand-mark[data-ox-brand-theme='dispatch'] .ox-brand-mark__emblem {
+  padding: 3%;
+  color: var(--ox-accent);
+  filter: drop-shadow(0 0 0.35vh rgba(105, 201, 255, 0.28));
+}
+
+.ox-brand-mark[data-ox-brand-theme='dispatch'] .ox-brand-mark__signal {
+  stroke: var(--ox-text);
+}
+
+.ox-brand-mark[data-ox-brand-theme='dispatch'] .ox-brand-mark__accent {
+  fill: var(--ox-accent-alt);
+  stroke: none;
+}
+
+.ox-brand-mark[data-ox-brand-theme='dispatch'] .ox-brand-mark__copy strong,
+.ox-brand-mark[data-ox-brand-theme='dispatch'] .ox-brand-mark__copy small {
+  font-family: 'Roboto Mono', 'Consolas', monospace;
+  text-transform: uppercase;
+}
+
+.ox-brand-mark[data-ox-brand-theme='dispatch'] .ox-brand-mark__wordmark--dispatch {
+  letter-spacing: 0.055em;
+}
+
+.ox-brand-mark[data-ox-brand-theme='dispatch'] .ox-brand-mark__word-accent {
+  color: var(--ox-accent);
+}
+
+.ox-brand-mark[data-ox-brand-theme='dispatch'] .ox-brand-mark__word-punctuation {
+  color: var(--ox-accent-alt);
+  font-size: 0.62em;
+}
+
+.ox-brand-mark[data-ox-brand-theme='workhorse'] .ox-brand-mark__emblem {
+  padding: 2%;
+  color: var(--ox-accent);
+  background: none;
+  clip-path: none;
+  filter: drop-shadow(0 0.25vh 0.35vh rgba(3, 8, 11, 0.3));
+}
+
+.ox-brand-mark[data-ox-brand-theme='workhorse'] .ox-brand-mark__detail {
+  stroke: var(--ox-text);
+  opacity: 0.82;
+}
+
+.ox-brand-mark[data-ox-brand-theme='workhorse'] .ox-brand-mark__copy strong,
+.ox-brand-mark[data-ox-brand-theme='workhorse'] .ox-brand-mark__copy small {
+  font-family: 'Manrope', 'Roboto', sans-serif;
+  text-transform: uppercase;
+}
+
+.ox-brand-mark[data-ox-brand-theme='workhorse'] .ox-brand-mark__wordmark--workhorse {
+  letter-spacing: 0.025em;
+}
+
+.ox-brand-mark[data-ox-brand-theme='workhorse'] .ox-brand-mark__word-accent {
+  color: var(--ox-accent);
+}
+
+.ox-brand-mark[data-ox-brand-theme='workhorse'] .ox-brand-mark__word-punctuation {
+  color: var(--ox-accent-alt);
+  font-size: 0.68em;
+}
+
+.ox-brand-mark[data-ox-brand-theme='nexus'] .ox-brand-mark__emblem {
+  padding: 3%;
+  color: var(--ox-accent);
+  background: none;
+  filter: drop-shadow(0 0.25vh 0.45vh rgba(128, 104, 255, 0.24));
+}
+
+.ox-brand-mark[data-ox-brand-theme='nexus'] .ox-brand-mark__outline,
+.ox-brand-mark[data-ox-brand-theme='nexus'] .ox-brand-mark__detail {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ox-brand-mark[data-ox-brand-theme='nexus'] .ox-brand-mark__detail {
+  stroke: var(--ox-text);
+  stroke-width: 2.25;
+  opacity: 0.9;
+}
+
+.ox-brand-mark[data-ox-brand-theme='nexus'] .ox-brand-mark__accent {
+  fill: var(--ox-accent-alt);
+  stroke: none;
+}
+
+.ox-brand-mark[data-ox-brand-theme='nexus'] .ox-brand-mark__copy strong,
+.ox-brand-mark[data-ox-brand-theme='nexus'] .ox-brand-mark__copy small {
+  font-family: 'Manrope', 'Inter', 'Roboto', sans-serif;
+  text-transform: uppercase;
+}
+
+.ox-brand-mark[data-ox-brand-theme='nexus'] .ox-brand-mark__copy strong {
+  letter-spacing: 0.11em;
+}
+
+.ox-brand-mark[data-ox-brand-theme='nexus'] .ox-brand-mark__copy small {
+  color: #b9b0ff;
+  letter-spacing: 0.12em;
+}
+
+.ox-brand-mark[data-ox-brand-theme='nexus'] .ox-brand-mark__wordmark--nexus {
+  letter-spacing: 0.08em;
+}
+
+.ox-brand-mark[data-ox-brand-theme='nexus'] .ox-brand-mark__word-accent {
+  color: var(--ox-accent);
+}
+
+.ox-brand-mark[data-ox-brand-theme='nexus'] .ox-brand-mark__word-punctuation {
+  margin-left: 0.42em;
+  color: var(--ox-accent-alt);
+  font-size: 0.55em;
+}
+
+.ox-brand-mark[data-ox-brand-theme='classic'] .ox-brand-mark__emblem {
+  padding: 4%;
+  color: var(--ox-text);
+  background: none;
+  filter: none;
+  transform: none;
+}
+
+.ox-brand-mark[data-ox-brand-theme='classic'] .ox-brand-mark__outline {
+  stroke-width: 4;
+  stroke-dasharray: 16 8;
+  stroke-linecap: round;
+  transform: rotate(-9deg);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.ox-brand-mark[data-ox-brand-theme='classic'] .ox-brand-mark__detail {
+  opacity: 1;
+  stroke: var(--ox-accent);
+  stroke-width: 2;
+  stroke-dasharray: 8 7;
+  stroke-linecap: round;
+  transform: rotate(9deg);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.ox-brand-mark[data-ox-brand-theme='classic'] .ox-brand-mark__accent {
+  fill: var(--ox-accent);
+  stroke: none;
+}
+
+.ox-brand-mark[data-ox-brand-theme='classic'] .ox-brand-mark__copy strong,
+.ox-brand-mark[data-ox-brand-theme='classic'] .ox-brand-mark__copy small {
+  font-family: var(--ox-ui-font);
+  text-transform: none;
+}
+
+.ox-brand-mark[data-ox-brand-theme='classic'] .ox-brand-mark__copy strong {
+  color: var(--ox-text);
+  letter-spacing: 0.045em;
+}
+
+.ox-brand-mark[data-ox-brand-theme='classic'] .ox-brand-mark__copy small {
+  color: var(--ox-accent);
+  letter-spacing: 0.08em;
+}
+
+
+.ox-brand-mark[data-ox-builtin-logo='true'] .ox-brand-mark__emblem {
+  padding: 0;
+  background: none;
+  clip-path: none;
+  filter: none;
+  transform: none;
+}
+
+.ox-brand-mark[data-ox-custom-logo='true'] .ox-brand-mark__emblem {
+  padding: 0;
+  background: none;
+  clip-path: none;
+  filter: none;
+  transform: none;
+}
+
+.ox-branded-heading {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+}
+
+.ox-branded-heading--branded {
+  grid-template-columns: clamp(18px, 2.1vh, 25px) minmax(0, 1fr) clamp(18px, 2.1vh, 25px);
+  gap: clamp(5px, 0.55vh, 8px);
+}
+
+.ox-branded-heading__mark,
+.ox-branded-heading__balance {
+  display: flex;
+  width: clamp(18px, 2.1vh, 25px);
+  align-items: center;
+  justify-content: center;
+}
+
+.ox-branded-heading__copy {
+  min-width: 0;
+  text-align: center;
+}
+
+.ox-branded-heading__copy > * {
+  margin: 0;
+}
+
+@media (forced-colors: active) {
+  .ox-brand-mark {
+    color: CanvasText;
+  }
+}

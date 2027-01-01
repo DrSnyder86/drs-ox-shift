@@ -1,0 +1,29 @@
+/* Hallmark · app screen · Ironclad V2 · shared ox_lib and ox_target hardware */
+:root[data-ox-theme='ironclad'],
+:root[data-drs-ui='ironclad'] {
+  --ic-recess: #090d12;
+  --ic-hot: #ff884d;
+  --ic-hot-edge: #ffab70;
+  --ic-steel-edge: #e8f1fa;
+  --ic-edge-light: #e9f5ff4a;
+  --ic-shadow: #0007;
+  --ic-fastener: radial-gradient(circle at 50% 52%, #10151b 0 22%, #575f6a 25% 32%, #a9b5c0 37% 46%, #34404a 51% 58%, #dce4eb 62%, transparent 69%);
+  --ic-plate: linear-gradient(100deg, #a0aeba, #d9e2e9 24%, #b9c6d1 47%, #9dabb8 72%, #c5d0d9);
+  --ic-forge: linear-gradient(var(--ic-hot-edge), var(--ic-hot) 52%, #f6793e);
+  --ic-face: linear-gradient(#34414e, #26313c 35%, #202932);
+  --ic-bevel: inset 0 1px var(--ic-edge-light), inset 0 -2px #04080d66;
+  --key-bed: var(--ic-recess);
+  --key-rim: #99a9b8;
+  --key-top: linear-gradient(#596978, #394754 18%, #25303a 80%, #182028);
+  --key-ink: #f5f8fb;
+  --key-bevel: var(--ic-bevel);
+  --key-depth: inset 0 -2px #536272, 0 0 0 1px var(--key-bed), 0 2px 3px var(--ic-shadow);
+  --key-lit: var(--ic-hot-edge);
+  --key-shine: #ff884d45;
+  --mouse-high: #596978;
+  --mouse-low: #182028;
+  --mouse-rim: var(--ic-steel-edge);
+  --pad-shell: var(--ic-face) padding-box, var(--ic-plate) border-box;
+  --pad-ink: var(--ic-steel-edge);
+  --pad-depth: 0 0 0 1px var(--key-bed), 0 1px 0 1px var(--key-bed), 0 2px 3px var(--ic-shadow);
+}

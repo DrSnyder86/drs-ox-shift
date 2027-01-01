@@ -1,0 +1,379 @@
+@font-face {
+  font-family: 'Roboto Mono';
+  src: url('/fonts/RobotoMono-Regular.ttf') format('truetype');
+  font-display: auto;
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: normal;
+}
+@font-face {
+  font-family: 'Roboto Mono';
+  src: url('/fonts/RobotoMono-Italic.ttf') format('truetype');
+  font-display: auto;
+  font-style: italic;
+  font-weight: 400;
+  font-stretch: normal;
+}
+@font-face {
+  font-family: 'Roboto Mono';
+  src: url('/fonts/RobotoMono-Medium.ttf') format('truetype');
+  font-display: auto;
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: normal;
+}
+@font-face {
+  font-family: 'Roboto Mono';
+  src: url('/fonts/RobotoMono-MediumItalic.ttf') format('truetype');
+  font-display: auto;
+  font-style: italic;
+  font-weight: 500;
+  font-stretch: normal;
+}
+@font-face {
+  font-family: 'Roboto Mono';
+  src: url('/fonts/RobotoMono-SemiBold.ttf') format('truetype');
+  font-display: auto;
+  font-style: normal;
+  font-weight: 600;
+  font-stretch: normal;
+}
+@font-face {
+  font-family: 'Roboto Mono';
+  src: url('/fonts/RobotoMono-SemiBoldItalic.ttf') format('truetype');
+  font-display: auto;
+  font-style: italic;
+  font-weight: 600;
+  font-stretch: normal;
+}
+@font-face {
+  font-family: 'Roboto Mono';
+  src: url('/fonts/RobotoMono-Bold.ttf') format('truetype');
+  font-display: auto;
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: normal;
+}
+@font-face {
+  font-family: 'Roboto Mono';
+  src: url('/fonts/RobotoMono-BoldItalic.ttf') format('truetype');
+  font-display: auto;
+  font-style: italic;
+  font-weight: 700;
+  font-stretch: normal;
+}
+
+/* Include modal portals and controls that specify their own native cursor. */
+html[data-ox-hide-pointer],
+html[data-ox-hide-pointer] * {
+  cursor: none !important;
+}
+
+html {
+  color-scheme: normal !important;
+  width: 100%;
+  height: 100%;
+  overflow: clip;
+}
+
+/* Original drs-ox-classic metal panels and Roboto Mono. Keep V2's scalable
+   type floors so the compact prompt and field labels remain readable at 720p. */
+:root[data-ox-theme='classic'] {
+  --ox-ui-font: 'Roboto Mono', 'Consolas', 'Courier New', monospace;
+  /* Terminal surfaces only. The floating HUD retains Classic's original palette. */
+  --crt-black: #040707;
+  --crt-screen: repeating-linear-gradient(to bottom, transparent 0 2px, rgba(164, 221, 186, .03) 2px 3px) var(--crt-black);
+  --crt-ink: #e3f5e9;
+  --crt-muted: #a2b7ad;
+  --crt-line: #3f514a;
+  --crt-edge: #97ada2;
+  --crt-frame: #fff;
+  --crt-focus: var(--ox-key-focus);
+  --crt-inverse: #d8ebe0;
+  --crt-hover: #17251f;
+  --crt-shadow: 0 6px 18px rgba(0, 0, 0, .58), inset 0 0 18px rgba(91, 153, 115, .04);
+  --crt-glow: 0 0 4px rgba(175, 255, 204, .22);
+
+  --ox-blue-panel: radial-gradient(
+      140.75% 140.75% at 50% 50%,
+      rgba(35, 36, 40, 0.97) 0%,
+      rgba(5, 6, 8, 0.94) 100%
+    ),
+    linear-gradient(156deg, rgba(255, 255, 255, 0) 38.82%, rgba(255, 255, 255, 0.12) 131.78%);
+  --ox-blue-panel-muted: radial-gradient(
+      140.75% 140.75% at 50% 50%,
+      rgba(31, 32, 36, 0.78) 0%,
+      rgba(6, 7, 9, 0.76) 100%
+    ),
+    linear-gradient(156deg, rgba(255, 255, 255, 0) 38.82%, rgba(255, 255, 255, 0.08) 131.78%);
+  --ox-blue-border: rgba(255, 255, 255, 0.86);
+  --ox-blue-border-soft: rgba(255, 255, 255, 0.38);
+  --ox-blue-accent: #f5f7fb;
+  --ox-blue-accent-dark: rgba(255, 255, 255, 0.12);
+  --ox-blue-hover: rgba(54, 56, 61, 0.98);
+  --ox-blue-text: #f8f8f7;
+  --ox-blue-muted: #c4c7cc;
+  --ox-blue-faint: rgba(255, 255, 255, 0.1);
+  --ox-blue-glow: 0 0 1.2vh rgba(255, 255, 255, 0.24);
+  --ox-blue-shadow: 0 0 2vh rgba(0, 0, 0, 0.62), inset 0 0 0.8vh rgba(255, 255, 255, 0.04);
+
+  --ox-key-focus: var(--drs-focus);
+  --ox-detail-size: clamp(12px, 1.05vh, 17px);
+  --ox-label-size: clamp(13px, 1.2vh, 20px);
+  --ox-title-size: clamp(16px, 1.5vh, 24px);
+  --ox-heading-font: var(--ox-ui-font);
+  --ox-panel: var(--ox-blue-panel);
+  --ox-panel-muted: var(--ox-blue-panel-muted);
+  --ox-hud-text-shadow: 0 1px 3px rgba(0,0,0,.7);
+  --ox-hud-shadow: drop-shadow(0 1px 2px rgba(0,0,0,.52));
+  --ox-surface: rgba(13,14,16,.78);
+  --ox-surface-muted: #242529;
+  --ox-surface-disabled: #26272c;
+  --ox-list-surface: var(--ox-panel);
+  --ox-border: var(--ox-blue-border);
+  --ox-frame-border: var(--ox-blue-border);
+  --ox-border-soft: var(--ox-blue-border-soft);
+  --ox-border-disabled: #45464a;
+  --ox-accent: var(--ox-blue-accent);
+  --ox-accent-alt: var(--ox-blue-muted);
+  --ox-on-accent: #101114;
+  --ox-accent-soft: var(--ox-blue-accent-dark);
+  --ox-hover: var(--ox-blue-hover);
+  --ox-text: var(--ox-blue-text);
+  --ox-text-muted: var(--ox-blue-muted);
+  --ox-text-disabled: #a3a5aa;
+  --ox-text-disabled-soft: #989ba0;
+  --ox-placeholder: #a9acb2;
+  --ox-faint: var(--ox-blue-faint);
+  --ox-track: rgba(255,255,255,.16);
+  --ox-glow: var(--ox-blue-glow);
+  --ox-shadow: var(--ox-blue-shadow);
+  --ox-focus-ring: 0 0 0 2px var(--ox-key-focus);
+  --ox-radius-panel: max(2px, .22vh);
+  --ox-radius-control: max(2px, .2vh);
+  --ox-radius-small: max(2px, .16vh);
+  --ox-border-width: max(1px, .0926vh);
+  --ox-body-letter-spacing: 0;
+  --ox-heading-letter-spacing: 0;
+  --ox-heading-transform: none;
+  --ox-motion-fast: 0.12s;
+  --ox-motion-enter: 0.15s;
+  --ox-motion-exit: 0.12s;
+  --ox-motion-slow: 0.16s;
+  --ox-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ox-ease-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ox-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ox-hover-transform: translateY(-1px);
+  --ox-active-transform: translateY(1px);
+  --ox-surface-enter-transform: translateY(6px);
+  --ox-overlay: rgba(5,6,8,.45);
+  --ox-indicator: var(--ox-accent);
+  --ox-indicator-shadow: drop-shadow(0 0 3px rgba(255,255,255,.36));
+  --ox-ring-back: var(--ox-faint);
+  --ox-success: #35d983;
+  --ox-success-border: rgba(53, 217, 131, 0.86);
+  --ox-success-panel: radial-gradient(140.75% 140.75% at 50% 50%, rgba(26, 46, 35, 0.97) 0%, rgba(5, 8, 6, 0.94) 100%), linear-gradient(156deg, rgba(53, 217, 131, 0) 38.82%, rgba(53, 217, 131, 0.18) 131.78%);
+  --ox-success-shadow: 0 0 2vh rgba(53, 217, 131, 0.22), 0 0 1.6vh rgba(0, 0, 0, 0.58);
+  --ox-error: #ff4f64;
+  --ox-error-border: rgba(255, 79, 100, 0.9);
+  --ox-error-panel: radial-gradient(140.75% 140.75% at 50% 50%, rgba(55, 25, 29, 0.97) 0%, rgba(9, 5, 6, 0.94) 100%), linear-gradient(156deg, rgba(255, 79, 100, 0) 38.82%, rgba(255, 79, 100, 0.2) 131.78%);
+  --ox-error-shadow: 0 0 2vh rgba(255, 79, 100, 0.24), 0 0 1.6vh rgba(0, 0, 0, 0.58);
+  --ox-warning: #ffd166;
+  --ox-warning-border: rgba(255, 209, 102, 0.88);
+  --ox-warning-panel: radial-gradient(140.75% 140.75% at 50% 50%, rgba(54, 43, 21, 0.97) 0%, rgba(9, 7, 4, 0.94) 100%), linear-gradient(156deg, rgba(255, 209, 102, 0) 38.82%, rgba(255, 209, 102, 0.18) 131.78%);
+  --ox-warning-shadow: 0 0 2vh rgba(255, 209, 102, 0.22), 0 0 1.6vh rgba(0, 0, 0, 0.58);
+}
+
+:root {
+  --ox-ui-scale: 1;
+  --ox-ui-viewport-width: 100vw;
+  --ox-ui-viewport-height: 100vh;
+  /* Shared selection aliases; individual themes can override these for a distinct active state. */
+  --ox-selection-bg: var(--ox-accent);
+  --ox-selection-text: var(--ox-on-accent);
+  --ox-selection-icon: var(--ox-accent-alt);
+  --ox-icon-token-bg: var(--ox-faint);
+  --ox-icon-token-border: var(--ox-border-soft);
+  --ox-label-panel: var(--ox-surface);
+}
+
+body {
+  background: none !important;
+  margin: 0;
+  font-family: var(--ox-ui-font);
+  letter-spacing: var(--ox-body-letter-spacing);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  width: 100vw;
+  height: 100vh;
+  user-select: none;
+  overflow: hidden !important;
+}
+
+html[data-ox-ui-scaled='true'] body {
+  width: var(--ox-ui-viewport-width);
+  height: var(--ox-ui-viewport-height);
+  transform: scale(var(--ox-ui-scale));
+  transform-origin: top left;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+::selection {
+  color: var(--ox-on-accent);
+  background: var(--ox-accent);
+}
+
+p {
+  margin: 0;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+}
+
+@keyframes progress-bar {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+::-webkit-scrollbar {
+  background-color: transparent;
+  padding: 0;
+  margin: 0;
+  width: 0;
+  height: 0;
+}
+
+.toast-inform {
+  background-color: var(--ox-accent);
+}
+
+@keyframes ox-surface-enter {
+  from {
+    opacity: 0;
+    transform: var(--ox-surface-enter-transform);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+:root[data-ox-reduced-motion='true'] {
+  --ox-motion-fast: 0.01ms;
+  --ox-motion-enter: 0.01ms;
+  --ox-motion-exit: 0.01ms;
+  --ox-motion-slow: 0.01ms;
+  --ox-hover-transform: none;
+  --ox-active-transform: none;
+  --ox-surface-enter-transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-ox-theme] {
+    --ox-motion-fast: 0.01ms;
+    --ox-motion-enter: 0.01ms;
+    --ox-motion-exit: 0.01ms;
+    --ox-motion-slow: 0.01ms;
+    --ox-hover-transform: none;
+    --ox-active-transform: none;
+    --ox-surface-enter-transform: none;
+  }
+}
+
+.toast-success {
+  background-color: var(--ox-success);
+}
+
+.toast-warning {
+  background-color: var(--ox-warning);
+}
+
+.toast-error {
+  background-color: var(--ox-error);
+}
+
+.ox-blue-panel {
+  color: var(--ox-text);
+  border: var(--ox-border-width) solid var(--ox-border);
+  border-radius: var(--ox-radius-panel);
+  background: var(--ox-panel);
+  box-shadow: var(--ox-shadow);
+}
+
+.ox-blue-pill {
+  color: var(--ox-text);
+  border: var(--ox-border-width) solid var(--ox-border-soft);
+  border-radius: var(--ox-radius-control);
+  background: var(--ox-accent-soft);
+  box-shadow: var(--ox-glow);
+}
+
+.progressRoot,
+.progressRoot2 {
+  height: 0.55vh;
+  border-radius: var(--ox-radius-small);
+  background: var(--ox-track);
+}
+
+.progressRoot {
+  width: 19vh;
+  margin-top: 0.463vh;
+  margin-bottom: 0.463vh;
+}
+
+.progressBar,
+.progressBar2 {
+  height: 0.55vh;
+  border-radius: var(--ox-radius-small);
+  background: var(--ox-accent);
+  box-shadow: var(--ox-glow);
+}
+
+.menuText {
+  color: var(--ox-text-muted);
+  font-size: var(--ox-detail-size);
+  font-weight: 600;
+  min-width: 0;
+  line-height: 1.18;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.menuHeader {
+  color: var(--ox-text);
+  font-family: var(--ox-heading-font);
+  letter-spacing: var(--ox-heading-letter-spacing);
+  text-transform: var(--ox-heading-transform);
+  font-size: var(--ox-label-size);
+  font-weight: 800;
+  min-width: 0;
+  line-height: 1.18;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.description {
+  color: var(--ox-text-muted);
+}
+
+.dropdown {
+  z-index: 9999;
+}

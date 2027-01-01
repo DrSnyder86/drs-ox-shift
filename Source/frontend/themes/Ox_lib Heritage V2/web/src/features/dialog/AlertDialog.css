@@ -1,0 +1,120 @@
+/* Use the same paper edge and inset keyline as the input dialog. */
+.ox-alert-dialog .ox-alert-dialog__panel {
+  padding-inline: calc(var(--he-sheet-inset) + 12px);
+}
+
+.ox-alert-dialog .ox-alert-dialog__header {
+  margin-inline: auto;
+  width: 100%;
+  border: 0;
+  padding: 0;
+}
+
+.ox-alert-dialog .ox-alert-dialog__header::after {
+  display: none;
+}
+
+/* A centered seal is independent of the heading's width. Without branding
+   use an information symbol, not a placeholder mark. */
+.ox-alert-dialog__medallion {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0 auto 8px;
+  color: var(--he-wine);
+}
+
+.ox-alert-dialog__medallion::before,
+.ox-alert-dialog__medallion::after {
+  content: '';
+  width: 24%;
+  max-width: 104px;
+  height: 1px;
+  background: var(--he-rule);
+}
+
+.ox-alert-dialog__medallion .ox-brand-mark {
+  --ox-brand-mark-size: 36px;
+}
+
+.ox-alert-dialog__medallion > span {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 1px solid var(--he-rule);
+  border-radius: 50%;
+  color: var(--ox-on-accent);
+  background: var(--he-wine);
+  font-size: 16px;
+}
+
+.ox-alert-dialog .ox-alert-dialog__actions > button[data-pad-current] {
+  outline: 2px solid var(--ox-key-focus);
+  outline-offset: 2px;
+}
+
+.ox-alert-dialog__heading > * {
+  margin-block: 0;
+  overflow-wrap: anywhere;
+}
+
+.ox-alert-dialog__heading :is(h1, h2, h3) {
+  font: inherit;
+  color: inherit;
+}
+
+.ox-alert-dialog .ox-alert-dialog__content {
+  min-width: 0;
+  margin: 0 -8px;
+  padding: 12px 8px 8px;
+  gap: 10px;
+  color: var(--ox-text);
+  font: 500 var(--ox-label-size) / 1.55 var(--ox-ui-font);
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+.ox-alert-dialog__content > p:only-child {
+  text-align: center;
+  text-wrap: balance;
+}
+
+.ox-alert-dialog__content > :is(p, ul, ol, pre, blockquote, h1, h2, h3) {
+  margin-block: 0;
+}
+
+.ox-alert-dialog__content :is(strong, h1, h2, h3) {
+  color: var(--he-wine);
+}
+
+.ox-alert-dialog :is(.ox-alert-dialog__content, .ox-alert-dialog__heading) a {
+  color: var(--he-wine);
+  text-decoration: underline;
+}
+
+.ox-alert-dialog img {
+  max-width: 100%;
+  height: auto;
+}
+
+.ox-alert-dialog__content pre {
+  max-width: 100%;
+  overflow: auto;
+}
+
+.ox-alert-dialog__content table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.ox-alert-dialog .ox-alert-dialog__actions {
+  justify-content: center;
+  padding-inline: 0;
+}
+
+.ox-alert-dialog .ox-alert-dialog__actions .mantine-Button-root {
+  max-width: min(184px, 100%);
+}

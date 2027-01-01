@@ -1,0 +1,445 @@
+/* Redline timing board. Row numbers are display positions, never callback keys. */
+:root[data-ox-theme='redline'] {
+  --rl-list-row: max(56px, calc(var(--ox-label-size) * 4));
+  --rl-menu-edge: clamp(16px, 2vh, 24px);
+  --rl-menu-column: clamp(42px, 4.6vh, 54px);
+  --rl-menu-rule: 1px solid var(--ox-border-soft);
+}
+
+:root :is(.ox-context-menu, .ox-list-menu) {
+  position: absolute;
+  width: min(clamp(340px, 36vh, 446px), calc(var(--ox-ui-viewport-width) - 2 * var(--rl-menu-edge)));
+  color: var(--ox-text);
+  font-family: var(--ox-ui-font);
+}
+
+:root .ox-context-menu {
+  top: 15%;
+  right: clamp(var(--rl-menu-edge), 6%, 7vw);
+  max-width: calc(94% - var(--rl-menu-edge));
+}
+
+:root .ox-list-menu {
+  pointer-events: none;
+  animation: ox-surface-enter var(--ox-motion-enter) var(--ox-ease-enter) both;
+}
+
+.ox-list-menu[data-preview] {
+  pointer-events: auto;
+}
+.ox-list-menu[data-position^='top'] {
+  top: var(--rl-menu-edge);
+}
+.ox-list-menu[data-position^='bottom'] {
+  bottom: var(--rl-menu-edge);
+}
+.ox-list-menu[data-position$='right'] {
+  right: var(--rl-menu-edge);
+}
+.ox-list-menu[data-position$='left'] {
+  left: var(--rl-menu-edge);
+}
+
+.ox-context-menu > div,
+.ox-list-menu {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(var(--ox-ui-viewport-height) * 0.81 - 20px);
+}
+
+:root :is(.ox-context-menu__header, .ox-list-menu__header) {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  max-height: calc(var(--ox-ui-viewport-height) * 0.21);
+  flex: none;
+  gap: 10px;
+  padding: 0 6px 0 14px;
+  background: var(--rl-instrument);
+  border-bottom: 3px solid var(--ox-accent);
+}
+
+.ox-context-menu__title-shell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+}
+
+:is(.ox-context-menu__title-shell, .ox-list-menu__header) .ox-brand-mark {
+  --ox-brand-mark-size: clamp(25px, 2.8vh, 36px);
+  flex-shrink: 0;
+}
+
+:root :is(.ox-context-menu__title, .ox-list-menu__heading) {
+  flex: 1;
+  min-width: 0;
+  max-height: calc(var(--ox-ui-viewport-height) * 0.21 - 4px);
+  padding: 11px 4px 11px 0;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  color: var(--ox-text);
+  font: italic 800 clamp(20px, 2.1vh, 28px) / 1.24 var(--ox-heading-font);
+}
+
+:root .ox-context-menu__utility {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ox-text);
+  box-shadow: none;
+}
+
+:root .ox-context-menu__utility:enabled:hover {
+  background: var(--rl-racing);
+}
+:root .ox-context-menu__utility:disabled {
+  color: var(--ox-text-disabled);
+}
+
+.ox-list-menu__position {
+  flex: none;
+  padding-inline: 6px 12px;
+  color: var(--ox-text-muted);
+  font: italic 700 var(--ox-label-size) / 1 var(--ox-heading-font);
+  font-variant-numeric: tabular-nums;
+}
+
+.ox-list-menu__position b {
+  color: var(--ox-text);
+  font-size: 1.35em;
+}
+
+:root :is(.ox-list-menu__options, .ox-context-menu__options) {
+  max-height: min(62vh, calc(var(--ox-ui-viewport-height) * 0.62));
+  overflow-y: auto;
+  background: var(--ox-panel);
+  box-shadow: var(--ox-shadow);
+}
+
+:root .ox-list-menu__options {
+  --pitch: calc(var(--rl-list-row) + 1px);
+  --available: calc(var(--ox-ui-viewport-height) * 0.65);
+  --ten-rows: calc(10 * var(--pitch) - 1px);
+  max-height: min(var(--ten-rows), var(--available));
+  max-height: min(var(--ten-rows), calc(round(down, var(--available), var(--pitch)) - 1px));
+  scroll-snap-type: y proximity;
+}
+
+.ox-list-option { scroll-snap-align: start; }
+
+.ox-list-option__check {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border: var(--ox-border-width) solid var(--ox-border-soft);
+  border-radius: var(--ox-radius-small);
+  background: var(--ox-surface);
+}
+
+.ox-list-option[aria-checked='true'] .ox-list-option__check {
+  background: var(--ox-accent);
+  border-color: var(--ox-border);
+  color: var(--ox-on-accent);
+  box-shadow: var(--ox-glow);
+}
+
+:root :is(.ox-list-menu__stack, .ox-context-menu__stack) {
+  gap: 1px;
+  background: var(--ox-border-soft);
+}
+
+:root :is(.ox-context-option, .ox-list-option) {
+  display: block;
+  height: auto;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  text-align: left;
+  color: var(--ox-text);
+  background: var(--ox-panel);
+  transform: none;
+}
+
+:root .ox-list-option__content {
+  --rl-option-height: var(--rl-list-row);
+}
+
+:root .ox-context-option .mantine-Button-inner,
+:root .ox-context-option .mantine-Button-label {
+  display: block;
+  height: auto;
+  width: 100%;
+  color: inherit;
+  white-space: pre-wrap;
+  overflow: visible;
+}
+
+:root :is(.ox-list-option__content, .ox-context-option__content) {
+  gap: 10px;
+  min-height: var(--rl-option-height, 48px);
+  padding-right: 14px;
+  align-items: center;
+  flex-wrap: nowrap;
+}
+
+.ox-menu-position {
+  flex: none;
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+  min-width: var(--rl-menu-column);
+  padding: 0 9px 0 5px;
+  font: italic 800 clamp(16px, 1.65vh, 21px) / 1 var(--ox-heading-font);
+  font-variant-numeric: tabular-nums;
+  color: var(--menu-number, var(--ox-text-muted));
+  background: var(--menu-plate, var(--drs-quiet));
+  clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+}
+
+:root :is(.ox-context-option__icon, .ox-list-option__icon, .ox-context-option__arrow) {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 22px;
+  height: 26px;
+  font-size: clamp(16px, 1.65vh, 21px);
+  color: var(--menu-icon, var(--drs-secondary));
+}
+
+:root .ox-context-option__arrow {
+  width: 14px;
+  font-size: 12px;
+}
+
+:is(.ox-context-option__icon, .ox-list-option__icon) svg {
+  font-size: inherit;
+}
+
+:is(.ox-context-option__icon, .ox-list-option__icon) img {
+  max-width: 22px;
+  max-height: 24px;
+  object-fit: contain;
+}
+
+:root
+  :is(
+    .ox-context-option__copy,
+    .ox-list-option__item-content,
+    .ox-list-option__progress-stack,
+    .ox-list-option__content > .ox-list-option__label
+  ) {
+  flex: 1;
+  min-width: 0;
+  gap: 3px;
+  padding-block: 8px;
+}
+
+:root .ox-context-option__main {
+  flex-wrap: nowrap;
+  gap: 6px;
+}
+
+:root :is(.ox-list-option__label, .ox-list-option__text-stack, .ox-context-option__title) {
+  flex: 1;
+  min-width: 0;
+}
+
+:root :is(.ox-list-option__label, .ox-context-option__title) {
+  font: 750 var(--ox-label-size) / 1.35 var(--ox-ui-font);
+  color: inherit;
+  letter-spacing: 0;
+  text-transform: none;
+  overflow-wrap: anywhere;
+}
+
+:root :is(.ox-list-option__value, .ox-context-option__description) {
+  font: 550 max(var(--ox-detail-size), 13px) / 1.35 var(--ox-ui-font);
+  color: var(--menu-note, var(--ox-text-muted));
+  overflow-wrap: anywhere;
+}
+
+.ox-list-menu[data-preview] .ox-list-option {
+  cursor: pointer;
+}
+
+:root .ox-context-option:disabled,
+:root .ox-context-option:disabled .ox-context-option__icon {
+  color: var(--ox-text-disabled);
+  background: var(--ox-panel-muted);
+  cursor: not-allowed;
+}
+
+:root .ox-context-option:disabled .ox-menu-position {
+  color: var(--ox-text-disabled);
+  background: transparent;
+}
+
+:root[data-ox-theme='redline'] .ox-context-menu .ox-context-option[data-read-only]:hover {
+  cursor: default;
+  transform: none;
+  background: var(--ox-panel);
+}
+
+:root[data-ox-theme='redline'] .ox-context-option:focus:enabled:not([data-read-only]),
+:root .ox-list-option[data-selected] {
+  color: var(--ox-text);
+  border-color: transparent;
+  transform: none;
+  --menu-icon: var(--ox-text);
+  --menu-note: var(--ox-text);
+  --menu-fill: var(--ox-text);
+  --ox-accent: var(--ox-text);
+  --ox-on-accent: var(--ox-panel);
+  --menu-track: var(--ox-panel-muted);
+  --menu-plate: var(--ox-text);
+  --menu-number: var(--ox-panel);
+  background: var(--rl-paint);
+}
+
+:is(.ox-list-option[data-selected], .ox-context-option:focus) [data-custom-icon-color] {
+  background: var(--ox-panel);
+  box-shadow: 0 0 0 3px var(--ox-panel);
+}
+
+:root[data-ox-theme='redline']
+  :is(.ox-list-menu, .ox-context-menu)
+  :is(.ox-list-option, .ox-context-option, .ox-context-menu__utility, .ox-list-option__value-button):focus-visible {
+  outline: 2px solid var(--ox-key-focus);
+  outline-offset: -2px;
+}
+
+:root .ox-list-option__value-controls {
+  flex-shrink: 0;
+  flex-wrap: nowrap;
+  gap: 0;
+  color: var(--ox-text);
+  background: var(--ox-panel-muted);
+  border-radius: var(--ox-radius-small);
+}
+
+:root .ox-list-option__value-button {
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+}
+
+:root .ox-list-option__value-button:hover {
+  color: var(--ox-key-focus);
+}
+
+:root .ox-list-option__chevron-icon {
+  width: 12px;
+  height: 15px;
+  margin: 9px 10px;
+}
+
+:root .ox-list-option__scroll-index-value {
+  font: 700 var(--ox-detail-size) / 1 var(--ox-ui-font);
+  font-variant-numeric: tabular-nums;
+}
+
+:is(.ox-context-menu, .ox-list-menu) :is(.ox-key-hints, .ox-pad-hints) {
+  flex: none;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 6px;
+  padding: 8px 4px;
+  background: var(--ox-panel-muted);
+  color: var(--ox-text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-shadow: none;
+}
+
+.ox-context-menu .ox-key-hints {
+  container-type: inline-size;
+}
+
+.ox-context-menu .ox-keycap[data-key='Backspace'] svg {
+  width: 1.45em;
+  height: 1.1em;
+}
+
+:is(.ox-context-menu, .ox-list-menu) :is(.ox-key-hints, .ox-pad-hints) > span {
+  /* Match a full-size key even when the scroll legend scales down. */
+  min-height: 21px;
+  flex: none;
+  flex-wrap: nowrap;
+  gap: 4px;
+}
+
+.ox-list-option .ox-keycap { font-size: 12px; margin: 5px 4px; }
+.ox-list-option button:hover .ox-keycap > span { border-color: var(--ox-key-focus); }
+
+.ox-menu-percentage {
+  margin-left: auto;
+  flex-shrink: 0;
+  font: italic 800 max(15px, var(--ox-label-size)) / 1 var(--ox-heading-font);
+  font-variant-numeric: tabular-nums;
+}
+
+:root .ox-menu-track {
+  width: 100%;
+  height: 5px;
+  margin: 4px 0 1px;
+  background: var(--menu-track, var(--ox-frame-border));
+  border-radius: 0;
+  transform: skewX(-14deg);
+}
+
+:root .ox-menu-fill {
+  background: var(--menu-fill, var(--ox-accent));
+}
+
+:root .ox-menu-track > div {
+  border-radius: 0;
+  transition: none;
+}
+
+:root :is(.ox-context-metadata, .ox-list-menu__detail) {
+  color: var(--ox-text);
+  max-width: min(288px, calc(var(--ox-ui-viewport-width) - 32px));
+  padding: 10px 14px;
+  font: 600 max(13px, var(--ox-detail-size)) / 1.35 var(--ox-ui-font);
+  background: var(--ox-panel-muted);
+  border: var(--rl-menu-rule);
+  border-left: 3px solid var(--ox-accent);
+  border-radius: var(--ox-radius-small);
+  box-shadow: var(--ox-shadow);
+  overflow-wrap: anywhere;
+  white-space: normal;
+  pointer-events: none;
+}
+
+.ox-context-metadata > div > * + * {
+  margin-top: 6px;
+}
+.ox-context-metadata img {
+  max-height: 22vh;
+  object-fit: contain !important;
+}
+
+@media (max-width: 460px) {
+  :root[data-ox-theme='redline'] {
+    --rl-menu-column: 33px;
+  }
+  :root :is(.ox-list-option__content, .ox-context-option__content) {
+    gap: 6px;
+    padding-right: 8px;
+  }
+}

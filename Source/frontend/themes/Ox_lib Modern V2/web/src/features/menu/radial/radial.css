@@ -1,0 +1,295 @@
+/* Keep the cursor pivot in sync with radial.lua, reserving a row for hints. */
+.ox-radial-anchor {
+  position: absolute;
+  left: 50%;
+  bottom: calc(82px + clamp(18px, 3vh, 36px));
+  transform: translateX(-50%);
+  width: min(
+    clamp(480px, 51vh, 656px),
+    calc(var(--ox-ui-viewport-width) - 24px),
+    calc(var(--ox-ui-viewport-height) * 0.86)
+  );
+}
+
+.ox-radial-anchor > div {
+  transform-origin: center bottom;
+}
+
+.ox-modern-radial {
+  position: relative;
+  aspect-ratio: 2;
+  color: var(--ox-text);
+  text-shadow: var(--ox-hud-text-shadow);
+  container-type: inline-size;
+}
+
+.ox-modern-radial__fan {
+  position: absolute;
+  inset: 0;
+}
+
+/* 84-unit square centred on each sector in a 504 x 252 coordinate space.
+   Only the transparent sector accepts input, even outside the square. */
+.ox-modern-radial__option {
+  position: absolute;
+  width: calc(100% / 6);
+  height: calc(100% / 3);
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  color: inherit;
+  text-shadow: inherit;
+  background: transparent;
+  padding: 0;
+  border: 0;
+  pointer-events: none;
+  transition: color var(--ox-motion-fast);
+}
+
+/* Override the UI reset's svg:not(:root) clipping for these arcs only. */
+.ox-modern-radial__option svg.ox-modern-radial__segment {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.ox-modern-radial__hit {
+  pointer-events: fill;
+  cursor: pointer;
+  fill: transparent;
+}
+
+.ox-modern-radial__cue {
+  pointer-events: none;
+  fill: none;
+  stroke: var(--ox-accent);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  filter: var(--ox-hud-shadow);
+  opacity: 0;
+  transition: opacity var(--ox-motion-fast);
+}
+
+.ox-modern-radial__icon,
+.ox-modern-radial__label {
+  position: relative;
+  transition: transform var(--ox-motion-fast) var(--ox-ease-standard);
+}
+
+.ox-modern-radial__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  width: clamp(30px, 6.7cqw, 42px);
+  aspect-ratio: 1;
+  filter: var(--ox-hud-shadow);
+  font-size: clamp(18px, 4.8cqw, 30px);
+}
+
+.ox-modern-radial__icon img {
+  object-fit: contain;
+  max-width: 100%;
+}
+
+.ox-modern-radial__label {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  /* Allow room for the HUD shadow inside the line clamp. */
+  padding-block: 2px;
+  margin-block: -2px;
+  font-size: clamp(13px, 2.85cqw, 17px);
+  font-weight: 750;
+  line-height: 1.22;
+  max-width: 94%;
+}
+
+.ox-modern-radial__fan[data-count='6']
+  .ox-modern-radial__option:is(:nth-child(3), :nth-child(4))
+  .ox-modern-radial__label {
+  max-width: 83%;
+}
+
+.ox-modern-radial__fan:is([data-count='4'], [data-count='5']) .ox-modern-radial__label {
+  max-width: 108%;
+  width: max-content;
+}
+
+.ox-modern-radial__fan:is([data-count='1'], [data-count='2'], [data-count='3']) .ox-modern-radial__label {
+  max-width: 128%;
+  width: max-content;
+  -webkit-line-clamp: 3;
+}
+
+.ox-modern-radial:not([data-controller]) .ox-modern-radial__option[data-highlight],
+.ox-modern-radial__option[data-selected] {
+  color: var(--ox-accent);
+}
+
+.ox-modern-radial:not([data-controller]) .ox-modern-radial__option[data-highlight] .ox-modern-radial__cue,
+.ox-modern-radial__option[data-selected] .ox-modern-radial__cue {
+  opacity: 1;
+}
+
+.ox-modern-radial__option[data-selected] .ox-modern-radial__cue {
+  stroke: var(--ox-key-focus);
+  stroke-width: 5;
+}
+
+.ox-modern-radial:not([data-controller]) .ox-modern-radial__option[data-highlight]:focus-visible {
+  outline: 2px solid var(--ox-key-focus);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-ox-reduced-motion='true']) .ox-modern-radial:not([data-controller]) .ox-modern-radial__option[data-highlight] > span,
+  :root:not([data-ox-reduced-motion='true']) .ox-modern-radial__option[data-selected] > span {
+    transform: translate(var(--fan-shift-x), var(--fan-shift-y));
+  }
+}
+
+.ox-modern-radial__utilities {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  grid-template-columns: 50px 56px 50px;
+  align-items: center;
+  justify-items: center;
+  gap: 8px;
+}
+
+.ox-modern-radial__utility,
+.ox-modern-radial__page,
+.ox-modern-radial__readout {
+  color: var(--ox-text);
+  text-shadow: inherit;
+}
+
+.ox-modern-radial__utility {
+  position: relative;
+  grid-row: 1;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  font-size: 18px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  filter: var(--ox-hud-shadow);
+  transition: color var(--ox-motion-fast);
+}
+
+.ox-modern-radial__utility--aperture {
+  grid-column: 2;
+  width: 56px;
+  height: 56px;
+  font-size: 20px;
+}
+
+.ox-modern-radial__aperture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  color: var(--ox-accent);
+}
+
+.ox-modern-radial__utility--next {
+  grid-column: 3;
+}
+
+.ox-modern-radial:not([data-controller]) .ox-modern-radial__utility[data-highlight] {
+  color: var(--ox-accent);
+}
+
+.ox-modern-radial:not([data-controller]) .ox-modern-radial__utility[data-highlight]:focus-visible {
+  outline: 2px solid var(--ox-key-focus);
+  outline-offset: 2px;
+}
+
+.ox-modern-radial__page {
+  grid-column: 1;
+  grid-row: 1;
+  padding: 6px 9px;
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Keep the caption inside the fan's empty inner arc, above the aperture.
+   The midpoint stays fixed when the highlighted label wraps. */
+.ox-modern-radial__readout {
+  position: absolute;
+  bottom: 13cqw;
+  left: 50%;
+  transform: translate(-50%, 50%);
+  width: 24cqw;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  padding: 2px;
+  color: var(--ox-accent);
+  font-size: clamp(13px, 3.1cqw, 20px);
+  line-height: 1.15;
+  font-weight: 700;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+
+@container (max-width: 439px) {
+  .ox-modern-radial__label {
+    display: none;
+  }
+
+  .ox-modern-radial__utilities {
+    grid-template-columns: min(44px, 13cqw) min(48px, 16cqw) min(44px, 13cqw);
+    gap: 1.5cqw;
+  }
+
+  .ox-modern-radial__utility {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    font-size: min(18px, 6cqw);
+  }
+
+  .ox-modern-radial__page {
+    padding: 4px min(6px, 1cqw);
+    font-size: min(12px, 4cqw);
+  }
+}
+
+.ox-modern-radial > :is(.ox-key-hints, .ox-pad-hints) {
+  position: absolute;
+  top: calc(100% + 40px);
+  left: 0;
+  right: 0;
+  padding-top: 10px;
+  gap: 7px 10px;
+  font-size: clamp(11px, 2.6cqw, 13px);
+}
+
+.ox-modern-radial :is(.ox-key-hints, .ox-pad-hints) > span {
+  flex-wrap: nowrap;
+  gap: 4px;
+}
+
+.ox-modern-radial button:not([data-highlight]):focus-visible { outline: none; }

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en" data-drs-ui="ox-lib">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DRS Ox Shift | ox_lib</title>
+  <link rel="icon" href="data:,">
+  <script>
+    // Capture game messages even while the first JS module is loading.
+    window.suitePending = [];
+    window.suiteCapture = function (event) {
+      if (event.data && typeof event.data.action === 'string') window.suitePending.push(event.data);
+    };
+    window.addEventListener('message', window.suiteCapture);
+  </script>
+  <script type="module" src="./suite.js"></script>
+</head>
+<body>
+  <div id="root" role="main" aria-label="ox_lib"></div>
+</body>
+</html>

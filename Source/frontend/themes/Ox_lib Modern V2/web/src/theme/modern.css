@@ -1,0 +1,13 @@
+/* FiveM renders over the game, not a page backdrop. Keep the canvas clear
+   and use the same local contrast for floating menus as for the HUD. */
+:root[data-ox-theme='modern'] :is(.ox-context-menu, .ox-context-metadata, .ox-list-menu) {
+  --menu-title: clamp(20px, 2vh, 26px);
+  --menu-label: max(15px, var(--ox-label-size));
+  --menu-detail: max(13px, var(--ox-detail-size));
+  --menu-icon: clamp(18px, 1.8vh, 24px);
+  --menu-gap: 12px;
+  --menu-inset: 16px;
+  font-family: var(--ox-ui-font);
+  color: var(--ox-text);
+  text-shadow: var(--ox-hud-text-shadow);
+}

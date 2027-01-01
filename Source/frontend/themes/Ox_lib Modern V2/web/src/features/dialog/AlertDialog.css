@@ -1,0 +1,256 @@
+.ox-alert-dialog__panel {
+  position: relative;
+  max-width: calc(var(--ox-ui-viewport-width) - 32px);
+  isolation: isolate;
+}
+
+.ox-alert-dialog__panel::before,
+.ox-alert-dialog__panel::after {
+  position: absolute;
+  z-index: 0;
+  content: '';
+  pointer-events: none;
+}
+
+.ox-alert-dialog__header,
+.ox-alert-dialog__body {
+  position: relative;
+  z-index: 1;
+}
+
+.ox-alert-dialog .ox-alert-dialog__header {
+  margin-right: 0;
+}
+
+.ox-alert-dialog .ox-alert-dialog__title {
+  width: 100%;
+  min-width: 0;
+  margin-right: 0;
+  overflow-wrap: anywhere;
+}
+
+.ox-alert-dialog[data-ox-overflow='inside'] .ox-alert-dialog__panel {
+  display: flex;
+  max-height: calc(var(--ox-ui-viewport-height) - 96px);
+  flex-direction: column;
+}
+
+.ox-alert-dialog[data-ox-overflow='inside'] .ox-alert-dialog__header {
+  flex: 0 0 auto;
+}
+
+.ox-alert-dialog[data-ox-overflow='inside'] .ox-alert-dialog__body {
+  min-height: 0;
+  max-height: none;
+  overflow-y: auto;
+}
+
+.ox-alert-dialog__content {
+  overflow-wrap: anywhere;
+}
+
+.ox-alert-dialog__content img {
+  max-width: 100%;
+  height: auto;
+}
+
+.ox-alert-dialog__content pre {
+  max-width: 100%;
+  overflow: auto;
+}
+
+.ox-alert-dialog__content table {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.ox-alert-dialog__actions {
+  flex-wrap: wrap;
+}
+
+/* Redline: asymmetric racing telemetry wedge. */
+:root[data-ox-theme='redline'] .ox-alert-dialog .ox-alert-dialog__panel {
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(115deg, var(--ox-accent) 0%, rgba(0, 216, 247, 0.34) 46%, var(--ox-accent-alt) 100%);
+  box-shadow: none;
+  clip-path: polygon(
+    0 12px,
+    12px 0,
+    calc(100% - 34px) 0,
+    100% 22px,
+    100% calc(100% - 10px),
+    calc(100% - 10px) 100%,
+    28px 100%,
+    0 calc(100% - 18px)
+  );
+  filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.72));
+}
+
+:root[data-ox-theme='redline'] .ox-alert-dialog .ox-alert-dialog__panel::before {
+  inset: 1px;
+  background: linear-gradient(135deg, rgba(0, 216, 247, 0.1), transparent 38%), var(--ox-panel);
+  clip-path: inherit;
+}
+
+:root[data-ox-theme='redline'] .ox-alert-dialog .ox-alert-dialog__panel::after {
+  top: 0;
+  left: 12px;
+  width: 38%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--ox-accent-alt) 0 28%, var(--ox-accent) 28% 100%);
+}
+
+:root[data-ox-theme='redline'] .ox-alert-dialog .ox-alert-dialog__content {
+  padding-left: 1vh;
+  border-left: 2px solid rgba(0, 216, 247, 0.42);
+}
+
+/* Ironclad: symmetric, inset armor plate. */
+:root[data-ox-theme='ironclad'] .ox-alert-dialog .ox-alert-dialog__panel {
+  --ox-alert-armor-cut: 13px;
+  border: 0;
+  border-radius: 0;
+  background: rgba(151, 162, 111, 0.76);
+  box-shadow: none;
+  clip-path: polygon(
+    var(--ox-alert-armor-cut) 0,
+    calc(100% - var(--ox-alert-armor-cut)) 0,
+    100% var(--ox-alert-armor-cut),
+    100% calc(100% - var(--ox-alert-armor-cut)),
+    calc(100% - var(--ox-alert-armor-cut)) 100%,
+    var(--ox-alert-armor-cut) 100%,
+    0 calc(100% - var(--ox-alert-armor-cut)),
+    0 var(--ox-alert-armor-cut)
+  );
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.76));
+}
+
+:root[data-ox-theme='ironclad'] .ox-alert-dialog .ox-alert-dialog__panel::before {
+  inset: 2px;
+  background: var(--ox-panel);
+  clip-path: inherit;
+}
+
+:root[data-ox-theme='ironclad'] .ox-alert-dialog .ox-alert-dialog__panel::after {
+  inset: 7px;
+  border: 1px solid rgba(240, 164, 58, 0.22);
+  background: radial-gradient(circle at 6px 6px, rgba(240, 164, 58, 0.72) 0 1.5px, transparent 1.7px),
+    radial-gradient(circle at calc(100% - 6px) 6px, rgba(240, 164, 58, 0.72) 0 1.5px, transparent 1.7px),
+    radial-gradient(circle at 6px calc(100% - 6px), rgba(240, 164, 58, 0.72) 0 1.5px, transparent 1.7px),
+    radial-gradient(circle at calc(100% - 6px) calc(100% - 6px), rgba(240, 164, 58, 0.72) 0 1.5px, transparent 1.7px);
+  clip-path: polygon(
+    8px 0,
+    calc(100% - 8px) 0,
+    100% 8px,
+    100% calc(100% - 8px),
+    calc(100% - 8px) 100%,
+    8px 100%,
+    0 calc(100% - 8px),
+    0 8px
+  );
+}
+
+:root[data-ox-theme='ironclad'] .ox-alert-dialog .ox-alert-dialog__header {
+  padding-bottom: 0.8vh;
+  border-bottom: 2px solid rgba(240, 164, 58, 0.34);
+}
+
+/* Heritage: domed coachbuilder plaque with a double keyline. */
+:root[data-ox-theme='heritage'] .ox-alert-dialog .ox-alert-dialog__panel {
+  border: 1px solid rgba(204, 161, 95, 0.68);
+  border-radius: 42px 42px 14px 14px / 24px 24px 14px 14px;
+  background: var(--ox-panel);
+  box-shadow: var(--ox-shadow), inset 0 0 0 4px rgba(204, 161, 95, 0.06);
+}
+
+:root[data-ox-theme='heritage'] .ox-alert-dialog .ox-alert-dialog__panel::before {
+  inset: 5px;
+  border: 1px solid rgba(204, 161, 95, 0.25);
+  border-radius: 35px 35px 10px 10px / 19px 19px 10px 10px;
+}
+
+:root[data-ox-theme='heritage'] .ox-alert-dialog .ox-alert-dialog__panel::after {
+  top: 7px;
+  left: 50%;
+  width: 58px;
+  height: 10px;
+  background: linear-gradient(90deg, transparent, var(--ox-accent) 22% 78%, transparent);
+  clip-path: polygon(0 45%, 42% 45%, 50% 0, 58% 45%, 100% 45%, 100% 58%, 58% 58%, 50% 100%, 42% 58%, 0 58%);
+  transform: translateX(-50%);
+}
+
+:root[data-ox-theme='heritage'] .ox-alert-dialog .ox-alert-dialog__header {
+  padding-top: 0.65vh;
+  padding-bottom: 0.75vh;
+  border-bottom: 1px solid rgba(204, 161, 95, 0.24);
+}
+
+/* Float the identity mark above the centered heading, clear of the copy. */
+:root[data-ox-theme='modern'] .ox-alert-dialog .ox-alert-dialog__title {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+}
+
+.ox-alert-dialog__medallion {
+  display: grid;
+  place-items: center;
+  color: var(--ox-accent);
+  filter: var(--ox-hud-shadow);
+}
+
+.ox-alert-dialog__medallion .ox-brand-mark {
+  --ox-brand-mark-size: 34px;
+}
+
+.ox-alert-dialog .ox-alert-dialog__actions > button[data-pad-current] {
+  outline: 2px solid var(--ox-key-focus);
+  outline-offset: 2px;
+}
+
+.ox-alert-dialog__heading {
+  min-width: 0;
+}
+
+.ox-alert-dialog__heading > * {
+  margin-block: 0;
+  overflow-wrap: anywhere;
+}
+
+.ox-alert-dialog__heading img {
+  max-width: 100%;
+}
+
+:root[data-ox-theme='modern'] .ox-alert-dialog[data-ox-overflow] .ox-alert-dialog__content {
+  min-width: 0;
+  padding-block: 12px;
+  gap: 10px;
+  color: var(--drs-secondary);
+  font-size: var(--ox-label-size);
+  line-height: 1.55;
+  font-weight: 500;
+  text-align: center;
+  text-wrap: pretty;
+}
+
+.ox-alert-dialog__content :is(strong, h1, h2, h3) {
+  color: var(--ox-text);
+}
+
+.ox-alert-dialog__content > :is(p, ul, ol, pre, blockquote, h1, h2, h3) {
+  margin-block: 0;
+}
+
+.ox-alert-dialog__content :is(ul, ol, pre, blockquote, table) {
+  text-align: start;
+}
+
+@media (max-width: 520px) {
+  .ox-alert-dialog__actions > .mantine-Button-root {
+    min-width: min(132px, 100%);
+    flex: 1 1 120px;
+  }
+}

@@ -1,0 +1,17 @@
+# Local dependencies, rebuilds and editor files
+node_modules/
+/Source/frontend/output/
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Server-local data and secrets
+/ox_lib/created_zones.lua
+server.cfg
+.env
+.env.*
+*.pem
+*.key
+

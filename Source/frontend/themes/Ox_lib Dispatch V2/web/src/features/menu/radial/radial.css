@@ -1,0 +1,203 @@
+/* Keep the cursor pivot in sync with radial.lua, reserving a row for hints. */
+.ox-radial-anchor {
+  position: absolute;
+  left: 50%;
+  bottom: calc(108px + clamp(18px, 3vh, 36px));
+  transform: translateX(-50%);
+  width: min(clamp(560px, 58vh, 752px), calc(var(--ox-ui-viewport-width) - 24px), calc(var(--ox-ui-viewport-height) * .98));
+}
+
+.ox-radial-anchor > div { transform-origin: center bottom; }
+
+.ox-dispatch-radial {
+  position: relative;
+  aspect-ratio: 600 / 250;
+  container-type: inline-size;
+  color: var(--ox-text);
+}
+
+.ox-dispatch-radial__fan, .ox-dispatch-radial__routes {
+  position: absolute;
+  inset: 0;
+}
+
+.ox-dispatch-radial__routes {
+  fill: none;
+  stroke: var(--dp-line);
+  stroke-linejoin: round;
+  stroke-width: 3;
+  overflow: visible !important;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.ox-dispatch-radial__bed { stroke: var(--dp-well); stroke-width: 7; }
+.ox-dispatch-radial__live { stroke: var(--ox-accent); }
+
+.ox-dispatch-radial__option {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: grid;
+  width: 16%;
+  height: 25%;
+  place-items: center;
+  cursor: pointer;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  border-radius: 16px;
+  color: var(--ox-text);
+}
+
+.ox-dispatch-radial__icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 10.2cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  font-size: clamp(17px,4cqw,30px);
+  background-color: var(--ox-panel);
+  color: var(--ox-accent);
+  box-shadow: 0 0 0 3px var(--dp-well), inset 0 0 0 2px var(--dp-line), var(--ox-shadow);
+  transition: color var(--ox-motion-fast), background-color var(--ox-motion-fast);
+}
+
+.ox-dispatch-radial__icon img { object-fit: contain; max-width: 68%; }
+
+.ox-dispatch-radial__label {
+  position: absolute;
+  top: calc(100% + 1cqw);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  max-width: 110%;
+  padding: 3px 9px 2px;
+  font: 600 clamp(14px, 2.7cqw, 20px) / 1.12 var(--ox-heading-font);
+  border-radius: 6px;
+  border: 1px solid var(--dp-line);
+  background: var(--dp-well);
+  text-align: center;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  box-shadow: var(--ox-shadow);
+}
+
+.ox-dispatch-radial__option[data-active] .ox-dispatch-radial__icon {
+  background: var(--ox-accent);
+  color: var(--ox-on-accent);
+  box-shadow: 0 0 0 3px var(--dp-well), 0 0 0 5px var(--ox-accent);
+}
+
+.ox-dispatch-radial__option[data-active] .ox-dispatch-radial__label {
+  background: var(--dp-blue);
+  border-color: var(--ox-accent);
+}
+
+.ox-dispatch-radial:not([data-controller]) .ox-dispatch-radial__option[data-highlight]:focus-visible { outline: none; }
+.ox-dispatch-radial:not([data-controller]) .ox-dispatch-radial__option[data-highlight]:focus-visible .ox-dispatch-radial__icon, .ox-dispatch-radial:not([data-controller]) .ox-dispatch-radial__utility[data-highlight]:focus-visible {
+  outline: 2px solid var(--ox-key-focus);
+  outline-offset: 5px;
+}
+
+.ox-dispatch-radial__utilities {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  grid-template-columns: 10cqw 12cqw 10cqw;
+  align-items: center;
+  justify-items: center;
+  gap: 2.25cqw;
+}
+
+.ox-dispatch-radial__utility, .ox-dispatch-radial__page, .ox-dispatch-radial__readout {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--dp-line);
+  background: var(--dp-well);
+  box-shadow: var(--ox-shadow);
+  color: var(--ox-text);
+  border-radius: 9px;
+}
+
+.ox-dispatch-radial__utility {
+  grid-row: 1;
+  padding: 0;
+  width: 100%;
+  cursor: pointer;
+  font-size: 3.4cqw;
+}
+
+.ox-dispatch-radial__page {
+  grid-column: 1;
+  grid-row: 1;
+  width: 100%;
+  height: 6.4cqw;
+  white-space: nowrap;
+  font: 600 2.45cqw / 1 var(--dp-mono);
+  color: var(--ox-accent);
+}
+
+.ox-dispatch-radial__utility--hub {
+  grid-column: 2;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--dp-blue);
+  border: 4px solid var(--dp-well);
+  box-shadow: 0 0 0 2px var(--ox-accent), var(--ox-shadow);
+  font-size: 4.1cqw;
+}
+
+.ox-dispatch-radial__utility--next { grid-column: 3; height: 6.4cqw; }
+
+.ox-dispatch-radial:not([data-controller]) .ox-dispatch-radial__utility[data-highlight] {
+  color: var(--ox-on-accent);
+  background: var(--ox-accent);
+}
+
+.ox-dispatch-radial__readout {
+  position: absolute;
+  left: 50%;
+  bottom: 105%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 100%;
+  max-height: 62%;
+  padding: 7px 14px;
+  font: 600 var(--ox-title-size) / 1.22 var(--ox-heading-font);
+  overflow-wrap: anywhere;
+  overflow: hidden;
+  text-align: center;
+  pointer-events: none;
+}
+
+@container (min-width: 470px) {
+  .ox-dispatch-radial__readout:not([data-long]) { display: none; }
+}
+
+@container (max-width: 469px) {
+  .ox-dispatch-radial__label { display: none; }
+  .ox-dispatch-radial__icon { width: 12cqw; }
+}
+
+.ox-dispatch-radial > :is(.ox-key-hints, .ox-pad-hints) {
+  position: absolute;
+  /* On a full fan the end stops can extend two lines below the hub. */
+  top: calc(100% + max(65px, 12cqw + 8px));
+  left: 0;
+  right: 0;
+  padding-top: 8px;
+  gap: 7px 10px;
+  font-size: clamp(11px, 2.4cqw, 13px);
+}
+
+.ox-dispatch-radial :is(.ox-key-hints, .ox-pad-hints) > span {
+  flex-wrap: nowrap;
+  gap: 4px;
+}
+
+.ox-dispatch-radial button:not([data-highlight]):focus-visible { outline: none; }

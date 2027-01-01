@@ -1,0 +1,215 @@
+:root[data-ox-theme='redline'] {
+  --rl-gate-track: #647584;
+}
+
+.ox-skill-check {
+  --shift-signal: var(--ox-accent);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(clamp(430px, 49vh, 590px), calc(var(--ox-ui-viewport-width) - 28px));
+  transform: translate(-50%, -50%);
+  text-shadow: var(--rl-hud-text-shadow);
+  color: var(--ox-text);
+  font-family: var(--ox-ui-font);
+  line-height: 1.2;
+  pointer-events: none;
+}
+
+.ox-skill-check[data-style='tachometer'] {
+  width: min(310px, calc(var(--ox-ui-viewport-width) - 28px));
+}
+
+.ox-skill-check[data-result='good'] {
+  --shift-signal: var(--drs-success);
+}
+.ox-skill-check[data-result='perfect'] {
+  --shift-signal: var(--ox-indicator);
+}
+.ox-skill-check[data-result='near'] {
+  --shift-signal: var(--ox-warning);
+}
+.ox-skill-check[data-result='failed'] {
+  --shift-signal: var(--rl-flag);
+}
+
+.ox-skill-check__caption,
+.ox-skill-check__dial {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ox-skill-check__caption {
+  margin-bottom: 5px;
+}
+
+.ox-skill-check__title {
+  font: italic 800 max(21px, var(--ox-title-size)) / 1.2 var(--ox-heading-font);
+}
+
+.ox-skill-check__count {
+  font-size: var(--ox-label-size);
+  color: var(--ox-text-muted);
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ox-skill-check__result {
+  margin-left: auto;
+  color: var(--shift-signal);
+  font-weight: 800;
+  font-size: var(--ox-label-size);
+}
+.ox-skill-check__lane,
+.ox-tach__face,
+.ox-skill-check__stages {
+  filter: var(--rl-hud-shadow);
+}
+.ox-skill-check__lane {
+  flex: 1;
+  min-width: 0;
+  height: clamp(58px, 6.7vh, 80px);
+}
+.ox-skill-check__track,
+.ox-skill-check__travel {
+  stroke: var(--rl-gate-track);
+  stroke-width: 9;
+}
+.ox-skill-check__travel {
+  stroke: var(--rl-racing);
+}
+.ox-skill-check__trail {
+  stroke: var(--ox-indicator);
+  stroke-width: 7;
+  opacity: 0.45;
+}
+.ox-skill-check__bed {
+  fill: var(--rl-gate-track);
+}
+.ox-skill-check__build {
+  fill: var(--rl-racing);
+}
+.ox-skill-check__rev[data-band='warm'] .ox-skill-check__build {
+  fill: var(--ox-key-focus);
+}
+.ox-skill-check__rev[data-band='shift'] .ox-skill-check__build {
+  fill: var(--rl-meter-mid);
+}
+.ox-skill-check__rev[data-band='limit'] .ox-skill-check__build {
+  fill: var(--ox-accent);
+}
+
+.ox-skill-check__target {
+  fill: var(--rl-ice);
+}
+.ox-skill-check__perfect {
+  fill: var(--ox-indicator);
+}
+.ox-skill-check__bracket {
+  stroke: var(--rl-ice);
+  stroke-width: 2;
+  fill: none;
+}
+.ox-skill-check__needle {
+  fill: var(--ox-text);
+  stroke: var(--rl-pit);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+.ox-skill-check__key {
+  display: grid;
+  place-items: center;
+  min-width: 1em;
+  color: var(--rl-flag);
+  font: italic 800 clamp(32px, 3.6vh, 44px) / 1 var(--ox-heading-font);
+}
+.ox-skill-check__key[data-long] {
+  max-width: 30%;
+  font-size: var(--ox-label-size);
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+.ox-skill-check__dial[data-ready='true'] .ox-skill-check__key,
+.ox-skill-check[data-result] .ox-skill-check__key {
+  color: var(--shift-signal);
+}
+.ox-skill-check__dial[data-ready='true'] {
+  --shift-signal: var(--drs-success);
+}
+.ox-skill-check__dial:is([data-ready='true'], [data-result='good'], [data-result='perfect']) .ox-skill-check__target {
+  fill: var(--drs-success);
+}
+.ox-skill-check__stages {
+  display: flex;
+  gap: 4px;
+  margin-top: 8px;
+}
+.ox-skill-check__stages span {
+  flex: 1;
+  height: 3px;
+  background: var(--rl-gate-track);
+}
+.ox-skill-check__stages [data-stage='current'] {
+  background: var(--shift-signal);
+}
+.ox-skill-check__stages [data-stage='done'] {
+  background: var(--drs-success);
+}
+
+@keyframes ox-shift-down {
+  to {
+    transform: scaleX(0.2);
+  }
+}
+@keyframes ox-over-rev {
+  40% {
+    text-shadow: var(--rl-hud-text-shadow), 0 0 10px var(--ox-accent);
+  }
+}
+@keyframes ox-perfect-click {
+  30% {
+    text-shadow: var(--rl-hud-text-shadow), 0 0 10px var(--ox-indicator);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ox-skill-check:not([data-reduced])[data-shifting] .ox-skill-check__revs {
+    animation: ox-shift-down 190ms 180ms var(--ox-ease-standard) forwards;
+  }
+  .ox-skill-check:not([data-reduced])[data-result='failed'] .ox-skill-check__key {
+    animation: ox-over-rev 260ms ease-out;
+  }
+  .ox-skill-check:not([data-reduced])[data-result='perfect'] .ox-skill-check__key {
+    animation: ox-perfect-click 240ms ease-out;
+  }
+}
+
+/* Keep the instrument stationary while changing input devices. */
+.ox-skill-check > .ox-pad-hints {
+  position: absolute;
+  inset: 100% 0 auto;
+}
+
+.ox-skill-check__key .ox-pad-key {
+  width: 1.18em;
+  height: 1.18em;
+}
+
+.ox-skill-check__dial[data-ready='true'] .ox-pad-key {
+  outline: 3px solid var(--shift-signal);
+  outline-offset: 1px;
+}
+
+.ox-skill-check__key .ox-keycap {
+  --key-lit: var(--shift-signal);
+  font-size: .59em;
+}
+
+.ox-skill-check__key[data-long] .ox-keycap {
+  font-size: var(--ox-detail-size);
+}
+
+.ox-skill-check[data-result] .ox-keycap > span {
+  color: var(--key-lit);
+  border-color: currentColor;
+}

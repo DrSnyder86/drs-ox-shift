@@ -1,0 +1,227 @@
+/* Player preferences use the same form, focus owner and return order as ordinary dialogs. */
+:root[data-ox-theme='heritage'] .ox-input-dialog[data-player-settings] {
+  --setting-width: min(clamp(548px, 53vh, 720px), calc(var(--ox-ui-viewport-width) - 32px));
+  --setting-row: clamp(39px, 4.8vh, 66px);
+  --setting-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+}
+
+:root[data-ox-theme='heritage'] .ox-input-dialog[data-player-settings] .ox-input-dialog__panel {
+  width: var(--setting-width);
+  container-type: inline-size;
+}
+
+.ox-settings-title,
+.ox-settings-title h1,
+.ox-settings-label,
+.ox-settings-level,
+.ox-settings-toggle {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 12px;
+}
+
+.ox-settings-title,
+.ox-settings-toggle {
+  justify-content: space-between;
+}
+
+.ox-settings-title h1 {
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.ox-settings-title h1 svg { color: var(--he-wine); }
+.ox-settings-title .ox-brand-mark {
+  --ox-brand-mark-size: 21px;
+  max-width: 40%;
+  font-style: normal;
+}
+
+.ox-settings-title .ox-brand-mark { --ox-accent-alt: var(--he-wine); }
+
+:root[data-ox-theme='heritage'] .ox-input-dialog[data-player-settings] .ox-input-dialog__fields {
+  gap: 0;
+  margin: 0;
+  padding: 6px 4px;
+}
+
+[data-setting] {
+  display: grid;
+  align-items: center;
+  grid-template-columns: var(--setting-columns);
+  gap: 3px 14px;
+  padding: 3px 9px;
+  min-height: var(--setting-row);
+  color: var(--ox-text);
+  border-bottom: 1px solid var(--ox-border-soft);
+}
+
+[data-setting]:last-child { border-bottom: 0; }
+
+[data-setting] > * { min-width: 0; }
+[data-setting] small {
+  grid-column: 1 / -1;
+  padding-inline-start: 32px;
+  font-size: var(--ox-detail-size);
+  color: var(--ox-text-muted);
+}
+
+:root .ox-input-dialog__fields [data-setting] label {
+  display: flex;
+  margin: 0;
+  cursor: pointer;
+}
+
+.ox-settings-label {
+  font: 600 clamp(13px, 1.3vh, 18px)/1.4 var(--ox-ui-font);
+  color: var(--ox-text);
+}
+
+/* Keep the full targeting group in view when navigating into it from either direction. */
+[data-setting='target_compact'],
+[data-setting='target_compact'] input {
+  scroll-margin-block: 40px calc(2 * var(--setting-row));
+}
+
+.ox-settings-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 12px 9px 6px;
+  color: var(--ox-text);
+  font: 700 clamp(15px, 1.5vh, 20px)/1.4 var(--ox-ui-font);
+}
+
+.ox-settings-section > svg {
+  color: var(--ox-accent);
+  font-size: 16px;
+}
+
+.ox-settings-label > svg {
+  flex: none;
+  font-size: 16px;
+  color: var(--ox-text-muted);
+}
+
+.ox-input-dialog:not([data-controller]) [data-setting]:hover,
+[data-setting]:is(:focus-within, [data-pad-current]) {
+  background: var(--ox-hover);
+}
+
+[data-setting]:is(:focus-within, [data-pad-current]) .ox-settings-label > svg {
+  color: var(--ox-accent);
+}
+
+:root[data-ox-theme='heritage'] .ox-input-dialog[data-player-settings] [data-setting][data-pad-current] {
+  outline-offset: -2px;
+}
+
+.ox-settings-toggle {
+  grid-column: 1 / -1;
+  min-height: calc(var(--setting-row) - 7px);
+}
+
+.ox-settings-switch {
+  flex: none;
+  position: relative;
+  height: 23px;
+  width: 46px;
+}
+
+.ox-settings-switch input {
+  appearance: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  background: var(--ox-surface);
+  border: 1px solid var(--ox-border);
+  border-radius: var(--ox-radius-small);
+  margin: 0;
+}
+
+.ox-settings-switch > span {
+  position: absolute;
+  inset: 3px auto 3px 3px;
+  width: 18px;
+  border-radius: 2px;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  pointer-events: none;
+  background: var(--ox-text-muted);
+  color: var(--ox-surface);
+}
+
+.ox-settings-switch input:focus-visible {
+  outline: 2px solid var(--ox-key-focus);
+  outline-offset: 2px;
+}
+
+.ox-settings-switch input:checked { border-color: var(--ox-accent); }
+.ox-settings-switch input:checked + span {
+  left: auto;
+  right: 3px;
+  background: var(--ox-accent);
+  color: var(--ox-on-accent);
+}
+
+[data-setting] .mantine-Select-icon { color: var(--ox-text); }
+.ox-settings-position { width: 21px; color: var(--ox-accent); }
+:root .ox-input-dialog [data-setting] .mantine-Input-input {
+  font: 600 var(--ox-label-size)/1.35 var(--ox-ui-font);
+  height: 32px;
+  min-height: 32px;
+  padding-inline-start: 38px;
+}
+
+.ox-settings-level {
+  gap: 6px;
+  font: 700 var(--ox-label-size)/1.3 var(--ox-ui-font);
+  font-variant-numeric: tabular-nums;
+}
+
+.ox-settings-level > span {
+  min-width: 4ch;
+  text-align: end;
+  color: var(--ox-accent);
+}
+
+.ox-settings-level .mantine-Slider-root {
+  flex: 1;
+  min-width: 0;
+}
+
+[data-player-settings] .mantine-Button-label { gap: 8px; }
+
+.ox-settings-picker [role='option'],
+[data-player-settings] .ox-pad-editor__choices button > span:first-child {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font: 600 var(--ox-label-size)/1.35 var(--ox-ui-font);
+}
+
+.ox-settings-picker [role='option'] {
+  min-height: 32px;
+  padding-block: 6px;
+}
+
+.ox-settings-picker [role='option'] > svg,
+[data-player-settings] .ox-pad-editor__choices svg {
+  flex: none;
+  color: inherit;
+}
+
+.ox-settings-picker [role='option'] > svg:last-child { margin-left: auto; }
+.ox-settings-picker [data-hovered] { box-shadow: inset 3px 0 var(--ox-accent); }
+
+@container (max-width: 420px) {
+  [data-setting] { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1,0 +1,102 @@
+:root[data-ox-theme='modern'] {
+  --key-bed: #0d161a;
+  --key-rim: #70928a;
+  --key-top: #19252b;
+  --key-ink: #f5f8fb;
+  --key-radius: 4px;
+  --key-bevel: inset 0 1px #ffffff10;
+  --key-depth: inset 0 -2px #306053, 0 0 0 1px #0d161a, 0 2px 3px #0008;
+  --key-lit: #60efb1;
+  --key-shine: #60efb13d;
+}
+
+.ox-keycap,
+.ox-key-button {
+  display: inline-grid;
+  box-sizing: border-box;
+  flex: none;
+  min-width: 2em;
+  height: 1.75em;
+  padding: 0 1px 2px;
+  vertical-align: middle;
+  background: var(--key-bed);
+  box-shadow: var(--key-depth);
+  border-radius: var(--key-radius);
+  font: 700 1em/1 var(--ox-ui-font);
+  text-shadow: none;
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--ox-text);
+  white-space: nowrap;
+}
+
+.ox-keycap { pointer-events: none; }
+
+.ox-keycap[data-key='Space'] {
+  min-width: 5em;
+}
+
+:is(.ox-keycap, .ox-key-button) > span {
+  display: grid;
+  place-items: center;
+  padding-inline: 0.43em;
+  color: var(--key-ink);
+  background: var(--key-top);
+  border: 1px solid var(--key-rim);
+  border-radius: var(--key-radius);
+  box-shadow: var(--key-bevel);
+  transition: transform 70ms ease-out;
+}
+
+.ox-keycap svg {
+  display: block;
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+:is(.ox-keycap, .ox-key-button)[data-down] > span,
+.ox-key-button[data-selected] > span,
+.ox-skill-check__dial[data-ready='true'] .ox-keycap > span {
+  background: var(--key-bed);
+  color: var(--key-lit);
+  border-color: currentColor;
+  box-shadow: var(--key-bevel), 0 0 0.55em var(--key-shine);
+}
+
+:is(.ox-keycap, .ox-key-button)[data-down] > span {
+  transform: translateY(2px);
+}
+
+:root[data-ox-reduced-motion='true'] :is(.ox-keycap, .ox-key-button) > span {
+  transition: none;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.ox-keycap, .ox-key-button)[data-down] > span {
+    transition: none;
+    transform: none;
+  }
+}
+
+.ox-key-hints,
+.ox-key-hints > span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ox-key-hints {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 12px;
+  font: 700 var(--ox-detail-size)/1.25 var(--ox-ui-font);
+  color: var(--ox-text);
+  text-shadow: var(--ox-hud-text-shadow);
+  pointer-events: none;
+}

@@ -1,0 +1,307 @@
+/* Match radialCursorX in the client. Percentage anchors use the scaled canvas,
+   and the width cap leaves room for the outer glow at either edge. */
+.ox-radial-anchor {
+  position: absolute;
+  left: 79%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(clamp(368px, 41vh, 500px), calc(42% - 40px), calc(var(--ox-ui-viewport-height) - 40px));
+}
+
+.ox-radial-anchor[data-position='left'] {
+  left: 21%;
+}
+
+.ox-radial-anchor[data-position='center'] {
+  left: 50%;
+}
+
+/* Keep the buttons usable in narrow, portrait browser previews. */
+@media (max-aspect-ratio: 1/1) {
+  :root[data-ox-preview] .ox-radial-anchor[data-position] {
+    left: 50%;
+    width: min(clamp(368px, 41vh, 500px), calc(100% - 36px));
+  }
+}
+
+.ox-nexus-radial {
+  --dial-shadow: rgba(9, 3, 24, 0.58);
+  --dial-hot: rgba(255, 53, 159, 0.6);
+  --dial-cool: rgba(45, 226, 234, 0.42);
+  --dial-haze: rgba(11, 7, 35, 0.42);
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  aspect-ratio: 1;
+  font-family: var(--ox-ui-font);
+  color: var(--nx-white);
+}
+
+.ox-nexus-radial::before,
+.ox-nexus-radial::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 50%;
+}
+
+/* The outer light passes behind the dial centers (184 / 520 from the hub). */
+.ox-nexus-radial::before {
+  inset: 14.6154%;
+  background: var(--dial-haze);
+  border: 1px solid var(--nx-aqua);
+  box-shadow: 0 0 5px var(--dial-cool);
+}
+
+.ox-nexus-radial[data-count='1']::before,
+.ox-nexus-radial[data-count='0']::before {
+  display: none;
+}
+
+.ox-nexus-radial::after {
+  inset: 29.23%;
+  background: var(--nx-night);
+  box-shadow: 0 4px 18px var(--dial-shadow);
+}
+
+.ox-nexus-radial__stations {
+  position: absolute;
+  inset: 0;
+}
+
+.ox-nexus-radial__option {
+  position: absolute;
+  width: calc(100% * 136 / 520);
+  height: calc(100% * 136 / 520);
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2cqw;
+  color: inherit;
+  background: transparent;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.ox-nexus-radial__option svg.ox-nexus-radial__segment {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.ox-nexus-radial__hit {
+  pointer-events: fill;
+  cursor: pointer;
+  fill: transparent;
+}
+
+.ox-nexus-radial__arc {
+  opacity: 0;
+  fill: none;
+  stroke-linecap: round;
+  stroke-width: 4;
+  stroke: var(--nx-pink);
+  filter: drop-shadow(0 0 4px var(--nx-pink));
+}
+
+.ox-nexus-radial__face {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--nx-plum);
+  box-shadow: 0 5px 14px var(--dial-shadow);
+}
+
+.ox-nexus-radial__option[data-active] {
+  color: var(--nx-night);
+}
+
+.ox-nexus-radial__option[data-active] .ox-nexus-radial__arc {
+  opacity: 1;
+}
+
+.ox-nexus-radial__option[data-active] .ox-nexus-radial__face {
+  background: var(--nx-pink);
+  box-shadow: 0 0 14px var(--dial-hot);
+}
+
+.ox-nexus-radial:not([data-controller]) .ox-nexus-radial__option[data-highlight]:focus-visible {
+  outline: 3px solid var(--ox-key-focus);
+  outline-offset: 3px;
+}
+
+.ox-nexus-radial__icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(26px, 6.5cqw, 42px);
+  aspect-ratio: 1;
+  font-size: clamp(20px, 5.5cqw, 35px);
+}
+
+.ox-nexus-radial__option:not([data-active]) .ox-nexus-radial__icon {
+  color: var(--nx-aqua);
+  filter: drop-shadow(0 0 3px var(--dial-cool));
+}
+
+.ox-nexus-radial__icon img {
+  object-fit: contain;
+  max-width: 100%;
+}
+
+.ox-nexus-radial__label,
+.ox-nexus-radial__readout {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  text-align: center;
+  font-weight: 750;
+  line-height: 1.22;
+}
+
+.ox-nexus-radial__label {
+  position: relative;
+  -webkit-line-clamp: 2;
+  max-width: 78%;
+  font-size: clamp(12px, 3.3cqw, 17px);
+}
+
+.ox-nexus-radial__readout,
+.ox-nexus-radial__brand {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.ox-nexus-radial__brand {
+  --ox-brand-mark-size: clamp(24px, 8.5cqw, 48px);
+}
+
+.ox-nexus-radial__readout {
+  width: 30%;
+  -webkit-line-clamp: 3;
+  font-size: clamp(11px, 3.75cqw, 18px);
+  line-height: 1.12;
+  color: var(--nx-white);
+}
+
+.ox-nexus-radial__readout[data-long] {
+  font-size: min(15px, 3.05cqw);
+}
+
+.ox-nexus-radial__utilities {
+  position: absolute;
+  left: 50%;
+  /* Keep the hub still when a caption replaces the logo or empty space. */
+  top: 55%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  grid-template-columns: repeat(3, 10cqw);
+  align-items: center;
+  justify-items: center;
+}
+
+.ox-nexus-radial__utility,
+.ox-nexus-radial__page {
+  grid-row: 1;
+  color: var(--nx-white);
+}
+
+.ox-nexus-radial__utility {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  border-radius: 50%;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-size: clamp(17px, 4cqw, 24px);
+}
+
+.ox-nexus-radial__utility--hub {
+  grid-column: 2;
+  color: var(--nx-pink);
+}
+
+.ox-nexus-radial__utility--next {
+  grid-column: 3;
+}
+
+.ox-nexus-radial:not([data-controller]) .ox-nexus-radial__utility[data-highlight] {
+  color: var(--nx-night);
+  background: var(--nx-aqua);
+  box-shadow: 0 0 10px var(--dial-cool);
+}
+
+.ox-nexus-radial:not([data-controller]) .ox-nexus-radial__utility[data-highlight]:focus-visible {
+  outline: 2px solid var(--ox-key-focus);
+  outline-offset: 1px;
+}
+
+.ox-nexus-radial__page {
+  grid-column: 1;
+  color: var(--nx-aqua);
+  font: 600 clamp(12px, 2.7cqw, 16px) / 1 var(--nx-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-ox-reduced-motion='true'])
+    :is(.ox-nexus-radial__face, .ox-nexus-radial__icon, .ox-nexus-radial__utility) {
+    transition: transform var(--ox-motion-fast) var(--ox-ease-standard);
+  }
+
+  :root:not([data-ox-reduced-motion='true']) .ox-nexus-radial__arc {
+    transition: opacity var(--ox-motion-fast) var(--ox-ease-standard);
+  }
+
+  :root:not([data-ox-reduced-motion='true']) .ox-nexus-radial__option[data-active] .ox-nexus-radial__icon {
+    transform: translateY(-2px) scale(1.08);
+  }
+
+  :root:not([data-ox-reduced-motion='true']) .ox-nexus-radial__option:active .ox-nexus-radial__face,
+  :root:not([data-ox-reduced-motion='true']) .ox-nexus-radial__utility:active {
+    transform: scale(0.96);
+  }
+}
+
+@container (max-width: 299px) {
+  .ox-nexus-radial__label {
+    display: none;
+  }
+
+  .ox-nexus-radial__page {
+    font-size: 2.9cqw;
+  }
+}
+
+.ox-nexus-radial > :is(.ox-key-hints, .ox-pad-hints) {
+  position: absolute;
+  top: 100%;
+  left: -14px;
+  right: -14px;
+  padding-top: 10px;
+  gap: 7px;
+  font-size: clamp(11px, 2.8cqw, 12px);
+}
+
+.ox-nexus-radial :is(.ox-key-hints, .ox-pad-hints) > span {
+  flex-wrap: nowrap;
+  gap: 3px;
+}
+
+.ox-nexus-radial button:not([data-highlight]):focus-visible { outline: none; }

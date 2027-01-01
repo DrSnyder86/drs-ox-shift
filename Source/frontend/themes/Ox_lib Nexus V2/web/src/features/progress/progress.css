@@ -1,0 +1,288 @@
+:root[data-ox-theme='nexus'] {
+  --nx-meter-step: 50ms;
+  --nx-meter-track: #574469;
+  --nx-meter-flare: rgba(255, 88, 178, 0.48);
+  --nx-meter-wake: rgba(84, 246, 239, 0.5);
+  --nx-hud-inset: clamp(20px, 2.6vh, 38px);
+  --nx-hud-width: calc(var(--ox-ui-viewport-width) - 2 * var(--nx-hud-inset));
+  --nx-meter-width: min(clamp(212px, 22vh, 290px), var(--nx-hud-width));
+  --nx-bottom-ring: clamp(96px, 9.5vh, 124px);
+  --nx-bottom-offset: max(var(--nx-hud-inset), calc(15% - 60px));
+}
+
+/* Equal space above and below the prompts until a stack of notices needs more. */
+.ox-feedback-layer {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: 1fr auto auto 1fr;
+  grid-template-columns: minmax(0, 1fr);
+  padding: var(--nx-hud-inset);
+  pointer-events: none;
+  overflow: clip;
+}
+
+.ox-feedback-stack {
+  grid-area: 3 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: clamp(14px, 1.7vh, 24px);
+}
+
+/* Only active ScaleFade children take space in the stack. */
+.ox-progress-linear-stage,
+.ox-progress-circle-stage {
+  display: contents;
+  color: var(--nx-white);
+  font-family: var(--ox-ui-font);
+  text-shadow: var(--ox-hud-text-shadow);
+}
+
+.ox-progress-circle-stage--bottom {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  inset: auto 0 var(--nx-bottom-offset);
+}
+
+/* Leave the bottom meter at its original anchor, with bottom prompts just above. */
+.ox-feedback-stack:has(.ox-progress-circle-stage--bottom > div) .ox-text-ui-stage[data-position='bottom-center'] {
+  bottom: calc(var(--nx-bottom-offset) + var(--nx-bottom-ring) + 6.5em);
+}
+
+.ox-progress-linear {
+  width: var(--nx-meter-width);
+  padding-block: 4px 6px;
+}
+
+.ox-progress-linear__header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  align-items: end;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.ox-progress-linear .ox-progress-linear__signature,
+.ox-progress-circle .ox-progress-circle__signature {
+  --ox-brand-mark-size: clamp(17px, 1.7vh, 22px);
+  display: flex;
+  max-width: 100%;
+  gap: 5px;
+  margin-bottom: 3px;
+}
+
+.ox-progress-linear__signature .ox-brand-mark__emblem,
+.ox-progress-circle__signature .ox-brand-mark__emblem {
+  padding: 0;
+  filter: var(--ox-hud-shadow);
+}
+
+.ox-progress-linear__signature .ox-brand-mark__copy strong,
+.ox-progress-circle__signature .ox-brand-mark__copy strong {
+  color: var(--nx-white);
+  font-size: var(--ox-detail-size);
+  line-height: 1.2;
+}
+
+.ox-progress-linear__label,
+.ox-progress-circle__label {
+  display: -webkit-box;
+  min-width: 0;
+  overflow: hidden;
+  padding: 4px 5px 5px;
+  margin: -4px -5px -5px;
+  font: 700 clamp(15px, 1.5vh, 20px) / 1.22 var(--ox-heading-font);
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.ox-progress-linear__percent,
+.ox-progress-circle__percent {
+  font: 600 clamp(16px, 1.6vh, 21px) / 1.15 var(--nx-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--nx-aqua);
+}
+
+.ox-progress-linear__percent small,
+.ox-progress-circle__percent small {
+  color: var(--nx-white);
+  font-size: 0.75em;
+  margin-left: 1px;
+}
+
+.ox-progress-linear__track {
+  position: relative;
+  height: clamp(4px, 0.42vh, 6px);
+  border-radius: 99px;
+  background: var(--nx-meter-track);
+  box-shadow: 0 0 0 1px var(--nx-night), 0 1px 4px var(--nx-depth);
+}
+
+.ox-progress-linear__trail,
+.ox-progress-linear__tip {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  transition: transform var(--nx-meter-step) linear;
+}
+
+.ox-progress-linear__trail {
+  border-radius: inherit;
+  background: var(--nx-tube);
+  box-shadow: 0 0 6px var(--nx-meter-flare);
+}
+
+.ox-progress-linear__spark {
+  position: absolute;
+  top: 50%;
+  height: 14px;
+  width: 14px;
+  transform: translate(-50%, -50%);
+  fill: var(--nx-white);
+  stroke: var(--nx-aqua);
+  stroke-width: 1;
+  filter: drop-shadow(0 0 3px var(--nx-meter-wake));
+}
+
+.ox-progress-circle {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 8px;
+  max-width: min(calc(var(--nx-meter-width) + 24px), var(--nx-hud-width));
+  text-wrap: balance;
+  text-align: right;
+}
+
+.ox-progress-circle__frame {
+  position: relative;
+  flex: none;
+  width: clamp(68px, 6.8vh, 90px);
+  aspect-ratio: 1;
+  container-type: inline-size;
+}
+
+.ox-progress-circle-stage--bottom .ox-progress-circle {
+  flex-direction: column;
+  gap: 2px;
+  text-align: center;
+}
+
+.ox-progress-circle-stage--bottom .ox-progress-circle__frame {
+  width: var(--nx-bottom-ring);
+}
+
+.ox-progress-circle__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  filter: var(--ox-hud-shadow);
+}
+
+.ox-progress-circle__track {
+  stroke: var(--nx-meter-track);
+  stroke-width: 9;
+}
+
+.ox-progress-circle__arc {
+  stroke-width: 8;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 4px var(--nx-meter-flare));
+  transition: stroke-dashoffset var(--nx-meter-step) linear;
+}
+
+.ox-progress-circle__spark {
+  fill: var(--nx-white);
+  stroke: var(--nx-night);
+  stroke-width: 1.25;
+  filter: drop-shadow(0 0 4px var(--nx-meter-wake));
+  transform-box: view-box;
+  transform-origin: center;
+  transition: transform var(--nx-meter-step) linear;
+}
+
+.ox-progress-circle__sun {
+  filter: drop-shadow(0 1px 6px var(--nx-meter-flare));
+}
+
+.ox-progress-circle__horizon,
+.ox-progress-circle__meter-mark {
+  fill: none;
+  stroke: var(--nx-aqua);
+  stroke-linecap: round;
+  stroke-width: 3.5;
+  filter: drop-shadow(0 0 4px var(--nx-meter-wake));
+}
+
+.ox-progress-circle__value {
+  position: absolute;
+  inset: 44% 0 20%;
+  display: grid;
+  place-items: center;
+}
+
+.ox-progress-circle__percent {
+  color: var(--nx-white);
+  font-size: 20cqw;
+}
+
+.ox-progress-circle__percent small {
+  color: var(--nx-aqua);
+}
+
+.ox-progress-circle__percent strong {
+  font-weight: inherit;
+}
+
+.ox-progress-circle__caption {
+  min-width: 0;
+}
+
+.ox-progress-circle__caption .ox-progress-circle__signature {
+  justify-content: flex-end;
+}
+
+.ox-progress-circle-stage--bottom .ox-progress-circle__caption {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+}
+
+.ox-progress-circle-stage--bottom .ox-progress-circle__signature {
+  margin-bottom: 0;
+  flex: none;
+}
+
+.ox-progress-circle__frame .ox-progress-circle__brand {
+  --ox-brand-mark-size: 24cqw;
+  opacity: 1;
+}
+
+.ox-progress-circle__meter-mark {
+  width: 32%;
+}
+
+:root[data-ox-reduced-motion='true'] {
+  --nx-meter-step: 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-ox-theme='nexus'] {
+    --nx-meter-step: 0s;
+  }
+}
+
+.ox-progress-cancel {
+  padding-top: 8px;
+}
+
+.ox-progress-linear-stage .ox-progress-cancel,
+.ox-progress-circle-stage--middle .ox-progress-cancel {
+  justify-content: flex-end;
+}

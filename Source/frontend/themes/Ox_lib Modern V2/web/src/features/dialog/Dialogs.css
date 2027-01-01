@@ -1,0 +1,356 @@
+/* Keep the screen dimmer independent of the dialog's bounds and NUI scale. */
+:root[data-ox-theme='modern'] :is(.ox-input-dialog, .ox-alert-dialog) .mantine-Modal-overlay {
+  background: radial-gradient(
+    ellipse 65% 95% at center,
+    rgba(9, 13, 18, 0.8) 0%,
+    rgba(9, 13, 18, 0.62) 44%,
+    rgba(9, 13, 18, 0.24) 100%
+  );
+  opacity: 1;
+}
+
+:root[data-ox-theme='modern'] :is(.ox-input-dialog, .ox-alert-dialog) .mantine-Modal-inner {
+  padding: 20px 16px;
+}
+
+:root[data-ox-theme='modern'] .ox-input-dialog .ox-input-dialog__panel,
+:root[data-ox-theme='modern'] .ox-alert-dialog .ox-alert-dialog__panel {
+  max-width: calc(var(--ox-ui-viewport-width) - 32px);
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  text-shadow: var(--ox-hud-text-shadow);
+}
+
+:root[data-ox-theme='modern'] .ox-input-dialog .ox-input-dialog__panel,
+:root[data-ox-theme='modern'] .ox-alert-dialog[data-ox-overflow='inside'] .ox-alert-dialog__panel {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(var(--ox-ui-viewport-height) - 40px);
+}
+
+:root[data-ox-theme='modern'] .ox-input-dialog .ox-input-dialog__body,
+.ox-input-dialog__form,
+:root[data-ox-theme='modern'] .ox-alert-dialog[data-ox-overflow='inside'] .ox-alert-dialog__body {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: visible;
+}
+
+:root[data-ox-theme='modern'] .ox-input-dialog .ox-input-dialog__fields,
+:root[data-ox-theme='modern'] .ox-alert-dialog[data-ox-overflow='inside'] .ox-alert-dialog__content {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding: 16px;
+  /* Keep focus rings inside the scrollable area. */
+  margin: 0 -12px;
+  padding: 16px 12px;
+  gap: 16px;
+}
+
+.ox-input-dialog__fields > *,
+.ox-alert-dialog__content > * {
+  flex-shrink: 0;
+}
+
+.ox-input-dialog__fields::-webkit-scrollbar,
+.ox-alert-dialog__content::-webkit-scrollbar {
+  display: block;
+  width: 4px;
+}
+
+.ox-input-dialog__fields::-webkit-scrollbar-thumb,
+.ox-alert-dialog__content::-webkit-scrollbar-thumb {
+  border-radius: 3px;
+  background: var(--ox-border);
+}
+
+:root[data-ox-theme='modern'] :is(.ox-input-dialog, .ox-alert-dialog) .mantine-Modal-header {
+  flex: none;
+  margin: 0;
+  padding: 0 0 6px;
+}
+
+:root[data-ox-theme='modern'] :is(.ox-input-dialog, .ox-alert-dialog) .mantine-Modal-title {
+  width: 100%;
+  margin: 0;
+  text-align: center;
+  font-size: max(21px, calc(var(--ox-title-size) * 1.2));
+  font-weight: 750;
+  letter-spacing: 0;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.ox-input-dialog__title .mantine-Text-root {
+  font: inherit;
+}
+
+.ox-input-dialog__title .ox-branded-heading__mark .ox-brand-mark {
+  --ox-brand-mark-size: 24px;
+  filter: var(--ox-hud-shadow);
+}
+
+.ox-input-dialog .ox-input-dialog__actions,
+.ox-alert-dialog .ox-alert-dialog__actions {
+  flex: none;
+  justify-content: center;
+  padding-top: 6px;
+}
+
+:root[data-ox-theme='modern'] :is(.ox-input-dialog__actions, .ox-alert-dialog__actions) > .mantine-Button-root {
+  min-width: min(96px, 100%);
+  max-width: 100%;
+  height: auto;
+  min-height: 42px;
+  padding: 8px 16px;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  color: var(--drs-secondary);
+  font-size: var(--ox-label-size);
+  font-weight: 650;
+  text-shadow: inherit;
+}
+
+:root[data-ox-theme='modern'] :is(.ox-input-dialog__actions, .ox-alert-dialog__actions) .mantine-Button-label {
+  line-height: 1.45;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  overflow: visible;
+}
+
+:root[data-ox-theme='modern'] :is(.ox-input-dialog__actions, .ox-alert-dialog__actions) > .mantine-Button-root:last-child {
+  color: var(--ox-accent);
+  font-weight: 800;
+}
+
+:root[data-ox-theme='modern'] :is(.ox-input-dialog__actions, .ox-alert-dialog__actions) > .mantine-Button-root:disabled {
+  color: var(--ox-text-disabled);
+}
+
+:root[data-ox-theme='modern'] :is(.ox-input-dialog__actions, .ox-alert-dialog__actions) > .mantine-Button-root:enabled:hover:where(:not([data-controller] *)) {
+  color: var(--ox-text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--ox-accent);
+}
+
+:root[data-ox-theme='modern'] :is(.ox-input-dialog, .ox-alert-dialog) :focus-visible:not([role='dialog']) {
+  outline: 2px solid var(--ox-key-focus);
+  outline-offset: 2px;
+}
+
+:root[data-ox-theme='modern'] .ox-input-dialog__fields :is(input, textarea)::placeholder {
+  color: var(--ox-text-muted);
+}
+
+:root[data-ox-theme='modern'] .ox-input-dialog__fields :is(label, .ox-range__header) {
+  color: var(--ox-text);
+  font-size: var(--ox-label-size);
+  line-height: 1.4;
+  font-weight: 650;
+}
+
+.ox-input-dialog__fields :is([class*='-description'], [class*='-error']) {
+  font-size: var(--ox-detail-size);
+  line-height: 1.45;
+}
+
+.ox-input-dialog__fields :is([class*='-error'], [class*='-required']) {
+  color: var(--ox-error);
+}
+
+:root[data-ox-theme='modern'] .ox-input-dialog__fields .mantine-Input-input {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--ox-text-muted);
+  box-shadow: 0 1px var(--drs-base);
+  font-size: var(--ox-label-size);
+  font-weight: 500;
+}
+
+.ox-input-dialog__fields :is(input, textarea, .mantine-Input-input) {
+  text-shadow: inherit;
+  caret-color: var(--ox-accent);
+}
+
+:root[data-ox-theme='modern'] .ox-input-dialog__fields .mantine-Input-input:where(:not(.mantine-Input-disabled)):hover {
+  border-bottom-color: var(--ox-accent);
+}
+
+/* One focus indicator for the whole field, including composite inputs. */
+:root[data-ox-theme='modern'] .ox-input-dialog__fields .mantine-Input-input:focus-within {
+  border-bottom-color: var(--ox-key-focus);
+  box-shadow: 0 1px var(--ox-key-focus), 0 2px var(--drs-base);
+}
+
+:root[data-ox-theme='modern'] .ox-input-dialog__fields .mantine-Input-input:focus-visible,
+:root[data-ox-theme='modern'] .ox-input-dialog__fields .mantine-Input-input input:focus-visible {
+  outline: none;
+}
+
+/* Mark the focused part of a composite field, too. */
+:root[data-ox-theme='modern'] .ox-input-dialog__fields .mantine-Input-input input:focus-visible {
+  box-shadow: inset 0 -2px var(--ox-key-focus);
+}
+
+:root[data-ox-theme='modern'] .ox-input-dialog__fields .mantine-Input-input[aria-invalid='true'] {
+  border-bottom-color: var(--ox-error);
+}
+
+:root[data-ox-theme='modern'] .ox-input-dialog__fields
+  :is(.mantine-ActionIcon-root, .mantine-NumberInput-control, .mantine-MultiSelect-value) {
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ox-text);
+}
+
+:root[data-ox-theme='modern'] .ox-input-dialog__fields :is(.mantine-ActionIcon-root, .mantine-NumberInput-control):enabled:hover,
+:root[data-ox-theme='modern'] .ox-input-dialog__fields .mantine-Input-icon {
+  color: var(--ox-accent);
+}
+
+.ox-input-dialog__fields :is(.mantine-Input-icon, .mantine-Input-rightSection, .mantine-Checkbox-inner) {
+  filter: var(--ox-hud-shadow);
+}
+
+.ox-input-dialog__fields .mantine-Checkbox-body {
+  align-items: center;
+  min-height: 28px;
+}
+
+.ox-input-dialog__fields .mantine-Checkbox-inner { flex: none; }
+.ox-input-dialog__fields .mantine-Checkbox-labelWrapper { flex: 1; min-width: 0; }
+.ox-input-dialog__fields .mantine-Checkbox-label { padding-block: 4px; cursor: pointer; }
+.ox-input-dialog__fields .mantine-Checkbox-input:enabled { cursor: pointer; }
+:root[data-ox-theme='modern'] .ox-input-dialog__fields .mantine-Checkbox-label[data-disabled] {
+  color: var(--ox-text-disabled);
+  cursor: not-allowed;
+}
+
+.ox-input-dialog__fields .mantine-Checkbox-input:disabled:checked {
+  background: var(--ox-text-disabled);
+  border-color: var(--ox-text-disabled);
+}
+
+:root[data-ox-theme='modern'] .ox-input-dialog__fields .mantine-Checkbox-input:not(:checked) {
+  border-color: var(--ox-text-muted);
+  background: transparent;
+}
+
+:root[data-ox-theme='modern'] .ox-input-dialog__fields .mantine-Checkbox-input:disabled:not(:checked) {
+  border-color: var(--ox-text-disabled);
+  background: var(--ox-surface-disabled);
+}
+
+:root[data-ox-theme='modern'] .ox-input-dialog__fields .mantine-Checkbox-input[aria-invalid='true'] {
+  border-color: var(--ox-error);
+}
+
+/* These pickers render in a portal above other text, so keep a solid reading surface. */
+:root[data-ox-theme='modern'] .ox-input-dialog__picker {
+  background: var(--ox-panel);
+  border: 0;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+:root[data-ox-theme='modern'] .ox-input-dialog__picker :is(.mantine-Select-item, .mantine-MultiSelect-item)[data-selected] {
+  color: var(--ox-accent);
+  background: transparent;
+  font-weight: 700;
+}
+
+:root[data-ox-theme='modern'] .ox-input-dialog__picker :is(.mantine-Select-item, .mantine-MultiSelect-item)[data-hovered] {
+  color: var(--ox-key-focus);
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ox-range__header,
+.ox-range__bounds {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ox-range__header > :last-child {
+  color: var(--ox-accent);
+  font-weight: 700;
+}
+
+.ox-range .mantine-Slider-root {
+  margin: 4px 9px;
+  filter: var(--ox-hud-shadow);
+}
+
+.ox-range .mantine-Slider-track {
+  height: 4px;
+  background: transparent;
+}
+
+.ox-range .mantine-Slider-track::before {
+  background: rgba(245, 248, 251, 0.44);
+}
+
+.ox-range :is(.mantine-Slider-bar, .mantine-Slider-thumb) {
+  border: none;
+  box-shadow: none;
+}
+
+.ox-range__bounds {
+  font-size: var(--ox-detail-size);
+  color: var(--ox-text-muted);
+}
+
+/* Size by footer width, even on short forms without a scrollbar.
+   Keep each key and action together if longer translations need another line. */
+:is(.ox-input-dialog, .ox-alert-dialog) .ox-dialog-hints {
+  container-type: inline-size;
+  min-height: 32px;
+  flex: none;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+  padding: 4px 0;
+  color: var(--ox-text);
+  text-shadow: var(--ox-hud-text-shadow);
+  white-space: nowrap;
+}
+
+:is(.ox-input-dialog, .ox-alert-dialog) .ox-key-hints {
+  column-gap: 5px;
+}
+
+.ox-dialog-hints > span {
+  min-height: 21px;
+  flex-wrap: nowrap;
+  max-width: 100%;
+  gap: 3px;
+  font-size: clamp(11px, 3.6cqw, 12px);
+}
+
+.ox-dialog-hints.ox-pad-hints > span {
+  font-size: clamp(10px, 3.55cqw, 12px);
+}
+
+.ox-dialog-hints > span > span:not(.ox-pad-key) {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* While a popup is open, Escape dismisses it first. Keep the footer stable. */
+.ox-input-dialog__form:has([data-mantine-stop-propagation='true']) .ox-dialog-key-hints__cancel {
+  visibility: hidden;
+}

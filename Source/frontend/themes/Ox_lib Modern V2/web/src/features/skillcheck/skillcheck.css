@@ -1,0 +1,140 @@
+:root[data-ox-theme='modern'] {
+  --ox-dial-shadow: 0 2px 4px var(--ox-panel-muted);
+  --ox-dial-idle: #586875;
+}
+
+.ox-skill-check {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: clamp(150px, 16.5vh, 218px);
+  transform: translate(-50%, -50%);
+  display: grid;
+  gap: 6px;
+  color: var(--ox-text);
+  font-family: var(--ox-ui-font);
+  line-height: 1.35;
+  text-shadow: var(--ox-hud-text-shadow);
+  pointer-events: none;
+}
+
+.ox-skill-check__dial {
+  display: grid;
+  place-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  position: relative;
+  aspect-ratio: 1;
+}
+
+.ox-skill-check__ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  filter: var(--ox-hud-shadow);
+}
+
+.ox-skill-check__track {
+  stroke: var(--ox-dial-idle);
+  stroke-width: 7;
+}
+
+.ox-skill-check__target {
+  stroke: var(--ox-accent);
+  stroke-width: 13;
+}
+
+.ox-skill-check__gate {
+  stroke: var(--ox-accent);
+  stroke-width: 2;
+}
+
+.ox-skill-check__needle {
+  fill: var(--ox-text);
+  filter: drop-shadow(0 1px 1px var(--ox-panel-muted));
+}
+
+.ox-skill-check__key {
+  grid-template-columns: minmax(0, 1fr);
+  position: relative;
+  display: grid;
+  place-items: center;
+  color: var(--ox-text);
+  font: 800 clamp(29px, 3.25vh, 44px) / 1 var(--ox-ui-font);
+}
+
+.ox-skill-check__key[data-long] {
+  max-width: 47%;
+  font-size: var(--ox-detail-size);
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.ox-skill-check__dial[data-ready='true'] .ox-skill-check__key {
+  color: var(--ox-accent);
+}
+
+.ox-skill-check__caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-weight: 750;
+  font-size: var(--ox-label-size);
+  padding-inline: 2px;
+}
+
+.ox-skill-check__count {
+  font-size: max(13px, var(--ox-detail-size));
+  color: var(--ox-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.ox-skill-check__stages {
+  display: flex;
+  gap: 4px;
+}
+
+.ox-skill-check__stages span {
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--ox-dial-idle);
+  box-shadow: var(--ox-dial-shadow);
+}
+
+.ox-skill-check__stages [data-stage='current'] {
+  background: var(--ox-text);
+}
+
+.ox-skill-check__stages [data-stage='done'] {
+  background: var(--ox-accent);
+}
+
+/* Keep the dial stationary as the device changes. */
+.ox-skill-check > .ox-pad-hints {
+  position: absolute;
+  inset: 100% 0 auto;
+}
+
+.ox-skill-check__key[data-pad-action] {
+  font-size: clamp(36px, 4vh, 52px);
+}
+
+.ox-skill-check__key .ox-pad-key {
+  font-size: 0.8em;
+}
+
+.ox-skill-check__dial[data-ready='true'] .ox-pad-key {
+  outline: 3px solid var(--ox-accent);
+  outline-offset: 1px;
+}
+
+.ox-skill-check__key .ox-keycap {
+  --key-lit: var(--ox-accent);
+  font-size: .74em;
+}
+
+.ox-skill-check__key[data-long] .ox-keycap {
+  font-size: 1em;
+}

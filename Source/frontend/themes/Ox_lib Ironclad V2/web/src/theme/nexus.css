@@ -1,0 +1,894 @@
+/* Nexus: a single connected-device ecosystem built from ceramic hardware and OLED screens. */
+
+:root[data-ox-theme='nexus'] .mantine-Button-root,
+:root[data-ox-theme='nexus'] .mantine-ActionIcon-root {
+  box-shadow: none;
+}
+
+:root[data-ox-theme='nexus'] .mantine-Button-root:hover:not(:disabled):not([data-disabled]),
+:root[data-ox-theme='nexus'] .mantine-ActionIcon-root:hover:not(:disabled):not([data-disabled]) {
+  color: var(--ox-selection-text);
+  border-color: rgba(183, 170, 255, 0.72);
+  background: var(--ox-selection-bg);
+  box-shadow: 0 0 0 2px rgba(128, 104, 255, 0.18);
+}
+
+:root[data-ox-theme='nexus'] .mantine-Modal-modal,
+:root[data-ox-theme='nexus'] .mantine-Drawer-drawer {
+  position: relative;
+  border: 6px solid #e4e6ef;
+  border-radius: 30px;
+  background: linear-gradient(180deg, #10121e 0%, #080a12 100%);
+  box-shadow: 0 2.2vh 5.2vh rgba(0, 0, 0, 0.48), inset 0 0 0 1px rgba(255, 255, 255, 0.045);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+:root[data-ox-theme='nexus'] .mantine-Modal-header {
+  position: relative;
+  padding-top: 0.8vh;
+  padding-bottom: 0.9vh;
+  border-bottom: 1px solid rgba(222, 224, 239, 0.1);
+}
+
+:root[data-ox-theme='nexus'] .mantine-Modal-header::before {
+  position: absolute;
+  top: -0.25vh;
+  left: 50%;
+  width: 3.4vh;
+  height: 0.34vh;
+  border-radius: 999px;
+  content: '';
+  background: rgba(232, 233, 242, 0.34);
+  transform: translateX(-50%);
+}
+
+:root[data-ox-theme='nexus'] .mantine-Modal-title,
+:root[data-ox-theme='nexus'] .ox-branded-heading__copy {
+  text-align: center;
+}
+
+:root[data-ox-theme='nexus'] .mantine-Input-input,
+:root[data-ox-theme='nexus'] .mantine-Select-input,
+:root[data-ox-theme='nexus'] .mantine-MultiSelect-input,
+:root[data-ox-theme='nexus'] .mantine-Textarea-input {
+  min-height: 4.2vh;
+  color: var(--ox-text);
+  border-color: rgba(221, 223, 238, 0.14);
+  border-radius: 13px;
+  background: #151827;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.035);
+}
+
+:root[data-ox-theme='nexus'] .mantine-Input-input:focus,
+:root[data-ox-theme='nexus'] .mantine-Input-input:focus-within,
+:root[data-ox-theme='nexus'] .mantine-Select-input:focus,
+:root[data-ox-theme='nexus'] .mantine-MultiSelect-input:focus-within,
+:root[data-ox-theme='nexus'] .mantine-Textarea-input:focus {
+  border-color: var(--ox-accent);
+  box-shadow: inset 0 0 0 1px rgba(128, 104, 255, 0.22), 0 0 0 2px rgba(128, 104, 255, 0.14);
+}
+
+:root[data-ox-theme='nexus'] .mantine-Select-dropdown,
+:root[data-ox-theme='nexus'] .mantine-MultiSelect-dropdown,
+:root[data-ox-theme='nexus'] .mantine-Popover-dropdown,
+:root[data-ox-theme='nexus'] .mantine-DatePicker-dropdown {
+  border: 1px solid rgba(219, 221, 237, 0.16);
+  border-radius: 16px;
+  background: #10131f;
+  box-shadow: 0 1.2vh 2.6vh rgba(0, 0, 0, 0.38);
+}
+
+:root[data-ox-theme='nexus'] .mantine-Select-item,
+:root[data-ox-theme='nexus'] .mantine-MultiSelect-item {
+  min-height: 3.8vh;
+  margin: 2px 0;
+  border-radius: 10px;
+}
+
+:root[data-ox-theme='nexus'] .mantine-Select-item[data-selected],
+:root[data-ox-theme='nexus'] .mantine-Select-item[data-hovered],
+:root[data-ox-theme='nexus'] .mantine-MultiSelect-item[data-selected],
+:root[data-ox-theme='nexus'] .mantine-MultiSelect-item[data-hovered] {
+  color: #fff;
+  background: var(--ox-accent);
+}
+
+:root[data-ox-theme='nexus'] .ox-input-dialog__fields {
+  gap: 1.15vh;
+}
+
+:root[data-ox-theme='nexus'] .ox-input-dialog__actions,
+:root[data-ox-theme='nexus'] .ox-alert-dialog__actions {
+  width: 100%;
+  gap: 0.8vh;
+}
+
+:root[data-ox-theme='nexus'] .ox-input-dialog__actions > .mantine-Button-root,
+:root[data-ox-theme='nexus'] .ox-alert-dialog__actions > .mantine-Button-root {
+  min-height: 4.1vh;
+  flex: 1 1 0;
+  border-radius: 13px;
+}
+
+:root[data-ox-theme='nexus'] .ox-input-dialog__actions > .mantine-Button-root:last-child,
+:root[data-ox-theme='nexus'] .ox-alert-dialog__actions > .mantine-Button-root:last-child {
+  color: #fff;
+  border-color: rgba(180, 168, 255, 0.8);
+  background: var(--ox-accent);
+}
+
+/* Smart-home confirmation pod: a softer, asymmetric device shape than the tablet. */
+:root[data-ox-theme='nexus'] .ox-alert-dialog .ox-alert-dialog__panel {
+  border: 6px solid #e5e7ef;
+  border-radius: 36px 16px 36px 16px;
+  background: linear-gradient(155deg, #131625 0%, #080a12 72%);
+  box-shadow: 0 2vh 4.6vh rgba(0, 0, 0, 0.48), inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+  clip-path: none;
+  filter: none;
+}
+
+:root[data-ox-theme='nexus'] .ox-alert-dialog .ox-alert-dialog__panel::before {
+  top: 1.3vh;
+  left: 1.3vh;
+  width: 0.62vh;
+  height: 0.62vh;
+  border-radius: 50%;
+  background: var(--ox-accent-alt);
+  box-shadow: 0 0 0 3px rgba(255, 111, 125, 0.12);
+}
+
+:root[data-ox-theme='nexus'] .ox-alert-dialog .ox-alert-dialog__panel::after {
+  right: auto;
+  bottom: 0.65vh;
+  left: 50%;
+  width: 3.6vh;
+  height: 0.3vh;
+  border-radius: 999px;
+  background: rgba(230, 232, 242, 0.34);
+  transform: translateX(-50%);
+}
+
+:root[data-ox-theme='nexus'] .ox-alert-dialog .ox-alert-dialog__header::before {
+  display: none;
+}
+
+:root[data-ox-theme='nexus'] .ox-alert-dialog .ox-alert-dialog__content {
+  padding: 0.2vh 0 0.65vh;
+}
+
+/* Phone-style context menu. The visible header and option body form one continuous device shell. */
+:root[data-ox-theme='nexus'] .ox-context-menu {
+  top: 13%;
+  right: 7vw;
+  width: min(36vh, 390px);
+}
+
+:root[data-ox-theme='nexus'] .ox-context-menu__header {
+  position: relative;
+  gap: 0.6vh;
+  margin: 0;
+  padding: 1.55vh 0.8vh 0.75vh;
+  border: 6px solid #e4e6ee;
+  border-bottom: 0;
+  border-radius: 28px 28px 0 0;
+  background: #e4e6ee;
+  box-shadow: 0 -0.7vh 2.4vh rgba(0, 0, 0, 0.18);
+}
+
+:root[data-ox-theme='nexus'] .ox-context-menu__header::before {
+  position: absolute;
+  top: 0.55vh;
+  left: 50%;
+  width: 3.2vh;
+  height: 0.32vh;
+  border-radius: 999px;
+  content: '';
+  background: #8f93a1;
+  transform: translateX(-50%);
+}
+
+:root[data-ox-theme='nexus'] .ox-context-menu__header::after {
+  position: absolute;
+  top: 0.48vh;
+  left: calc(50% + 2.3vh);
+  width: 0.48vh;
+  height: 0.48vh;
+  border-radius: 50%;
+  content: '';
+  background: var(--ox-accent-alt);
+}
+
+:root[data-ox-theme='nexus'] .ox-context-menu__title-shell {
+  min-height: 4vh;
+  padding: 0.4vh 3.7vh;
+  border: 1px solid rgba(230, 232, 242, 0.13);
+  border-radius: 13px;
+  background: #0c0e17;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.04);
+}
+
+:root[data-ox-theme='nexus'] .ox-context-menu__title {
+  font-size: 1.24vh;
+  font-weight: 750;
+  letter-spacing: -0.012em;
+}
+
+:root[data-ox-theme='nexus'] .ox-context-menu__utility {
+  width: 4vh;
+  min-width: 4vh;
+  height: 4vh;
+  flex: 0 0 4vh;
+  align-self: center;
+  color: var(--ox-text);
+  border: 1px solid rgba(230, 232, 242, 0.13);
+  border-radius: 13px;
+  background: #0c0e17;
+  box-shadow: none;
+}
+
+:root[data-ox-theme='nexus'] .ox-context-menu__options {
+  max-height: 53vh;
+  padding: 0 0.8vh 1vh;
+  overflow-y: auto;
+  border: 6px solid #e4e6ee;
+  border-top: 0;
+  border-radius: 0 0 28px 28px;
+  background: #090b13;
+  box-shadow: 0 1.8vh 3.6vh rgba(0, 0, 0, 0.42);
+}
+
+:root[data-ox-theme='nexus'] .ox-context-menu__stack {
+  gap: 0;
+}
+
+:root[data-ox-theme='nexus'] .ox-context-option {
+  min-height: 4.7vh;
+  padding: 0.75vh 0.75vh;
+  border: 0;
+  border-bottom: 1px solid rgba(220, 223, 239, 0.09);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+:root[data-ox-theme='nexus'] .ox-context-option:first-child {
+  border-radius: 13px 13px 0 0;
+}
+
+:root[data-ox-theme='nexus'] .ox-context-option:last-child {
+  border-bottom: 0;
+  border-radius: 0 0 13px 13px;
+}
+
+:root[data-ox-theme='nexus'] .ox-context-option__icon,
+:root[data-ox-theme='nexus'] .ox-list-option__icon {
+  display: grid;
+  width: 3.2vh;
+  height: 3.2vh;
+  flex: 0 0 3.2vh;
+  place-items: center;
+  margin-right: 0.35vh;
+  color: #b9b0ff;
+  border: 1px solid rgba(158, 141, 255, 0.35);
+  border-radius: 10px;
+  background: rgba(128, 104, 255, 0.12);
+}
+
+:root[data-ox-theme='nexus'] .ox-context-option__icon:not([data-custom-icon-color='true']) .svg-inline--fa,
+:root[data-ox-theme='nexus'] .ox-list-option__icon:not([data-custom-icon-color='true']) .svg-inline--fa {
+  color: #b9b0ff !important;
+}
+
+:root[data-ox-theme='nexus'] .ox-option-marker {
+  width: 0.52vh;
+  height: 0.52vh;
+  border-radius: 3px;
+  background: var(--ox-accent-alt);
+}
+
+:root[data-ox-theme='nexus'] .ox-context-option__title {
+  font-size: 1.12vh;
+  font-weight: 720;
+  letter-spacing: -0.008em;
+}
+
+:root[data-ox-theme='nexus'] .ox-context-option__description {
+  font-size: 0.96vh;
+  font-weight: 520;
+}
+
+:root[data-ox-theme='nexus'] .ox-context-option__arrow {
+  width: 2.7vh;
+  height: 2.7vh;
+  color: #b9b0ff;
+  border: 0;
+  border-radius: 9px;
+  background: rgba(128, 104, 255, 0.1);
+}
+
+:root[data-ox-theme='nexus'] .ox-context-option:hover:not([data-disabled]):not([data-read-only]),
+:root[data-ox-theme='nexus'] .ox-context-option:focus-visible:not([data-disabled]):not([data-read-only]) {
+  color: #fff;
+  border-color: transparent;
+  border-radius: 13px;
+  background: var(--ox-accent);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  transform: scale(0.992);
+  outline: none;
+}
+
+:root[data-ox-theme='nexus']
+  .ox-context-option:hover:not([data-disabled]):not([data-read-only])
+  .ox-context-option__title,
+:root[data-ox-theme='nexus']
+  .ox-context-option:hover:not([data-disabled]):not([data-read-only])
+  .ox-context-option__description,
+:root[data-ox-theme='nexus']
+  .ox-context-option:focus-visible:not([data-disabled]):not([data-read-only])
+  .ox-context-option__title,
+:root[data-ox-theme='nexus']
+  .ox-context-option:focus-visible:not([data-disabled]):not([data-read-only])
+  .ox-context-option__description {
+  color: #fff;
+}
+
+:root[data-ox-theme='nexus']
+  .ox-context-option:hover:not([data-disabled]):not([data-read-only])
+  .ox-context-option__icon,
+:root[data-ox-theme='nexus']
+  .ox-context-option:focus-visible:not([data-disabled]):not([data-read-only])
+  .ox-context-option__icon {
+  color: var(--ox-accent-alt);
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(9, 10, 18, 0.34);
+}
+
+/* Vehicle-infotainment list display. */
+:root[data-ox-theme='nexus'] .ox-list-menu {
+  position: absolute;
+  width: min(42vh, 440px);
+  padding: 0.7vh;
+  box-sizing: border-box;
+  border: 6px solid #dde0e9;
+  border-radius: 19px;
+  background: #080a12;
+  box-shadow: 0 1.8vh 4vh rgba(0, 0, 0, 0.48), inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+:root[data-ox-theme='nexus'] .ox-list-menu::before {
+  position: absolute;
+  top: 0.55vh;
+  right: 0.55vh;
+  width: 0.55vh;
+  height: 0.55vh;
+  border-radius: 50%;
+  content: '';
+  background: var(--ox-accent-alt);
+  box-shadow: 0 0 0 3px rgba(255, 111, 125, 0.1);
+}
+
+:root[data-ox-theme='nexus'] .ox-list-menu__header {
+  min-height: 4.8vh;
+  width: 100%;
+  padding: 0.65vh 1vh;
+  border: 0;
+  border-radius: 11px 11px 7px 7px;
+  background: linear-gradient(180deg, #181b2b, #11131f);
+  box-shadow: inset 0 -1px rgba(222, 224, 238, 0.09);
+}
+
+:root[data-ox-theme='nexus'] .ox-list-menu__heading {
+  font-size: 1.35vh;
+  font-weight: 760;
+  letter-spacing: -0.015em;
+}
+
+:root[data-ox-theme='nexus'] .ox-list-menu__options {
+  max-height: 42vh;
+  border: 0;
+  border-radius: 7px 7px 11px 11px;
+  background: #0b0d16;
+  box-shadow: none;
+}
+
+:root[data-ox-theme='nexus'] .ox-list-menu__stack {
+  gap: 0.35vh;
+  padding: 0.65vh !important;
+}
+
+:root[data-ox-theme='nexus'] .ox-list-option {
+  min-height: 4.7vh;
+  padding: 0.62vh 0.7vh;
+  border: 1px solid rgba(220, 223, 239, 0.09);
+  border-radius: 11px;
+  background: #121522;
+  box-shadow: none;
+}
+
+:root[data-ox-theme='nexus'] .ox-list-option__content {
+  min-height: 3.05vh;
+  padding: 0;
+  gap: 0.8vh;
+  align-items: center;
+}
+
+:root[data-ox-theme='nexus'] .ox-list-option__icon {
+  margin: 0;
+}
+
+:root[data-ox-theme='nexus'] .ox-list-option__label {
+  font-size: 1.08vh;
+  font-weight: 720;
+  letter-spacing: -0.008em;
+}
+
+:root[data-ox-theme='nexus'] .ox-list-option__value {
+  color: var(--ox-text-muted);
+  font-size: 0.95vh;
+}
+
+:root[data-ox-theme='nexus'] .ox-list-option:hover,
+:root[data-ox-theme='nexus'] .ox-list-option:focus {
+  --ox-text: #fff;
+  --ox-text-muted: rgba(255, 255, 255, 0.72);
+  --ox-faint: rgba(7, 8, 15, 0.22);
+
+  color: #fff;
+  border-color: rgba(184, 172, 255, 0.72);
+  background: var(--ox-accent);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  transform: scale(0.99);
+  outline: none;
+}
+
+:root[data-ox-theme='nexus'] .ox-list-option:hover .ox-list-option__label,
+:root[data-ox-theme='nexus'] .ox-list-option:hover .ox-list-option__value,
+:root[data-ox-theme='nexus'] .ox-list-option:focus .ox-list-option__label,
+:root[data-ox-theme='nexus'] .ox-list-option:focus .ox-list-option__value {
+  color: #fff;
+}
+
+:root[data-ox-theme='nexus'] .ox-list-option:hover .ox-list-option__icon,
+:root[data-ox-theme='nexus'] .ox-list-option:focus .ox-list-option__icon {
+  color: var(--ox-accent-alt);
+  border-color: rgba(255, 255, 255, 0.24);
+  background: rgba(7, 8, 15, 0.3);
+}
+
+:root[data-ox-theme='nexus'] .ox-list-menu__scroll-cue {
+  height: 2vh;
+  margin-top: 0.35vh;
+  color: #b9b0ff;
+  border: 0;
+  border-radius: 9px;
+  background: #151827;
+}
+
+/* Six-app touchscreen controller used by the radial menu. */
+:root[data-ox-theme='nexus'] .ox-nexus-radial {
+  width: min(420px, calc(var(--ox-ui-viewport-width) - 28px));
+  color: var(--ox-text);
+  font-family: var(--ox-ui-font);
+}
+
+:root[data-ox-theme='nexus'] .ox-nexus-radial__hardware {
+  position: relative;
+  padding: 10px;
+  border: 6px solid #e3e5ed;
+  border-radius: 34px;
+  background: #e3e5ed;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.46);
+}
+
+:root[data-ox-theme='nexus'] .ox-nexus-radial__speaker {
+  position: absolute;
+  z-index: 2;
+  top: 5px;
+  left: 50%;
+  width: 34px;
+  height: 3px;
+  border-radius: 999px;
+  background: #9296a4;
+  transform: translateX(-50%);
+}
+
+:root[data-ox-theme='nexus'] .ox-nexus-radial__camera {
+  position: absolute;
+  z-index: 2;
+  top: 4px;
+  left: calc(50% + 25px);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ox-accent-alt);
+}
+
+:root[data-ox-theme='nexus'] .ox-nexus-radial__crown {
+  position: absolute;
+  top: 32%;
+  right: -12px;
+  width: 7px;
+  height: 48px;
+  border: 2px solid #c9ccd6;
+  border-left: 0;
+  border-radius: 0 8px 8px 0;
+  background: #eef0f5;
+}
+
+:root[data-ox-theme='nexus'] .ox-nexus-radial__screen {
+  padding: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 23px;
+  background: linear-gradient(155deg, #151827 0%, #090b13 72%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.025);
+}
+
+:root[data-ox-theme='nexus'] .ox-nexus-radial__status {
+  display: flex;
+  min-height: 24px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 3px 9px;
+  color: var(--ox-text-muted);
+  border-bottom: 1px solid rgba(220, 223, 239, 0.09);
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 0.13em;
+}
+
+:root[data-ox-theme='nexus'] .ox-nexus-radial__connection {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+
+:root[data-ox-theme='nexus'] .ox-nexus-radial__connection i {
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ox-success);
+  box-shadow: 0 0 0 3px rgba(103, 231, 173, 0.09);
+}
+
+:root[data-ox-theme='nexus'] .ox-nexus-radial__apps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 11px 0;
+}
+
+:root[data-ox-theme='nexus'] .ox-nexus-radial__option {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  min-height: 62px;
+  grid-template-columns: 36px minmax(0, 1fr) 6px;
+  gap: 9px;
+  align-items: center;
+  padding: 9px 10px;
+  color: var(--ox-text);
+  border: 1px solid rgba(220, 223, 239, 0.11);
+  border-radius: 15px;
+  background: #171a29;
+  font: inherit;
+  cursor: pointer;
+  opacity: 0;
+  transform: scale(0.97) translateY(4px);
+  animation: ox-nexus-touch-enter 0.16s var(--ox-ease-enter) forwards;
+  animation-delay: calc(var(--ox-item-index) * 18ms);
+  transition: color 0.12s var(--ox-ease-standard), background 0.12s var(--ox-ease-standard),
+    border-color 0.12s var(--ox-ease-standard), transform 0.12s var(--ox-ease-standard);
+}
+
+:root[data-ox-theme='nexus'] .ox-nexus-radial__option:hover,
+:root[data-ox-theme='nexus'] .ox-nexus-radial__option:focus-visible {
+  color: #fff;
+  border-color: rgba(193, 183, 255, 0.72);
+  background: var(--ox-accent);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  transform: scale(0.985);
+  outline: none;
+}
+
+:root[data-ox-theme='nexus'] .ox-nexus-radial__icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  overflow: hidden;
+  color: #b9b0ff;
+  border: 1px solid rgba(155, 137, 255, 0.35);
+  border-radius: 11px;
+  background: rgba(128, 104, 255, 0.13);
+}
+
+:root[data-ox-theme='nexus'] .ox-nexus-radial__option:hover .ox-nexus-radial__icon,
+:root[data-ox-theme='nexus'] .ox-nexus-radial__option:focus-visible .ox-nexus-radial__icon {
+  color: var(--ox-accent-alt);
+  border-color: rgba(255, 255, 255, 0.24);
+  background: rgba(7, 8, 15, 0.28);
+}
+
+:root[data-ox-theme='nexus'] .ox-nexus-radial__icon img {
+  max-width: 24px;
+  max-height: 24px;
+  object-fit: contain;
+}
+
+:root[data-ox-theme='nexus'] .ox-nexus-radial__label {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 11px;
+  font-weight: 720;
+  line-height: 1.15;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:root[data-ox-theme='nexus'] .ox-nexus-radial__touch {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ox-accent-alt);
+  opacity: 0.65;
+}
+
+:root[data-ox-theme='nexus'] .ox-nexus-radial__dock {
+  display: grid;
+  min-height: 38px;
+  grid-template-columns: 38px minmax(0, 1fr) 38px;
+  gap: 10px;
+  align-items: center;
+  padding-top: 9px;
+  border-top: 1px solid rgba(220, 223, 239, 0.09);
+}
+
+:root[data-ox-theme='nexus'] .ox-nexus-radial__utility,
+:root[data-ox-theme='nexus'] .ox-nexus-radial__dock-balance {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  padding: 0;
+  color: var(--ox-text);
+  border: 1px solid rgba(220, 223, 239, 0.13);
+  border-radius: 12px;
+  background: #171a29;
+}
+
+:root[data-ox-theme='nexus'] .ox-nexus-radial__utility {
+  cursor: pointer;
+  transition: color 0.12s var(--ox-ease-standard), background 0.12s var(--ox-ease-standard),
+    transform 0.12s var(--ox-ease-standard);
+}
+
+:root[data-ox-theme='nexus'] .ox-nexus-radial__utility:hover,
+:root[data-ox-theme='nexus'] .ox-nexus-radial__utility:focus-visible {
+  color: #fff;
+  background: var(--ox-accent);
+  transform: scale(0.96);
+  outline: none;
+}
+
+:root[data-ox-theme='nexus'] .ox-nexus-radial__utility--next {
+  color: var(--ox-accent-alt);
+}
+
+:root[data-ox-theme='nexus'] .ox-nexus-radial__home {
+  width: 48px;
+  height: 4px;
+  justify-self: center;
+  border-radius: 999px;
+  background: rgba(231, 233, 243, 0.42);
+}
+
+/* Wearable prompt capsule. */
+:root[data-ox-theme='nexus'] .ox-text-ui {
+  padding: 0.55vh 0.9vh;
+  color: var(--ox-text);
+  border: 3px solid #e4e6ee;
+  border-radius: 18px;
+  background: #0c0e17;
+  box-shadow: 0 0.8vh 1.8vh rgba(0, 0, 0, 0.34), inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+  text-shadow: none;
+}
+
+:root[data-ox-theme='nexus'] .ox-text-ui__icon {
+  width: 2.5vh;
+  height: 2.5vh;
+  min-width: 2.5vh;
+  color: #b9b0ff;
+  border: 1px solid rgba(157, 140, 255, 0.42);
+  border-radius: 8px;
+  background: rgba(128, 104, 255, 0.14);
+  box-shadow: none;
+}
+
+:root[data-ox-theme='nexus'] .ox-text-ui__tick {
+  width: 0.58vh;
+  height: 0.58vh;
+  flex: 0 0 0.58vh;
+  border-radius: 50%;
+  background: var(--ox-accent-alt);
+  box-shadow: 0 0 0 3px rgba(255, 111, 125, 0.1);
+}
+
+/* Compact wearable lock-screen notification. */
+:root[data-ox-theme='nexus'] .ox-notification {
+  --ox-nexus-notification-tone: var(--ox-accent);
+
+  position: relative;
+  isolation: isolate;
+  width: 312px;
+  padding: 11px 13px;
+  overflow: hidden;
+  color: var(--ox-text);
+  border: 4px solid #e3e5ed;
+  border-radius: 20px;
+  background: linear-gradient(155deg, #151827, #090b13);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38);
+}
+
+:root[data-ox-theme='nexus'] .ox-notification[data-type='success'] {
+  --ox-nexus-notification-tone: var(--ox-success);
+}
+
+:root[data-ox-theme='nexus'] .ox-notification[data-type='warning'] {
+  --ox-nexus-notification-tone: var(--ox-warning);
+}
+
+:root[data-ox-theme='nexus'] .ox-notification[data-type='error'] {
+  --ox-nexus-notification-tone: var(--ox-error);
+}
+
+:root[data-ox-theme='nexus'] .ox-notification::before {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  right: 22px;
+  left: 22px;
+  height: 3px;
+  border-radius: 0 0 999px 999px;
+  content: '';
+  background: var(--ox-nexus-notification-tone);
+}
+
+:root[data-ox-theme='nexus'] .ox-notification__content {
+  position: relative;
+  z-index: 1;
+  gap: 10px;
+}
+
+:root[data-ox-theme='nexus'] .ox-notification__icon {
+  color: var(--ox-nexus-notification-tone);
+  border-radius: 10px;
+}
+
+:root[data-ox-theme='nexus'] .ox-notification__title {
+  font-weight: 760;
+  letter-spacing: -0.012em;
+}
+
+:root[data-ox-theme='nexus'] .ox-notification__copy {
+  min-width: 0;
+}
+
+/* Capacitive touch dial. */
+:root[data-ox-theme='nexus'] .ox-skill-check {
+  width: 38vh;
+  height: 12.8vh;
+  border: 5px solid #e3e5ed;
+  border-radius: 28px;
+  background: linear-gradient(155deg, #151827, #090b13);
+  box-shadow: 0 1.4vh 3.2vh rgba(0, 0, 0, 0.42), inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+:root[data-ox-theme='nexus'] .ox-skill-check::before {
+  position: absolute;
+  top: 1.1vh;
+  right: 1.2vh;
+  width: 0.55vh;
+  height: 0.55vh;
+  border-radius: 50%;
+  content: '';
+  background: var(--ox-accent-alt);
+}
+
+:root[data-ox-theme='nexus'] .ox-skill-check__ring-back {
+  background: radial-gradient(circle, rgba(128, 104, 255, 0.12), rgba(128, 104, 255, 0.02) 62%, transparent 64%);
+}
+
+:root[data-ox-theme='nexus'] .ox-skill-check__ring circle:nth-child(1) {
+  stroke: rgba(220, 223, 239, 0.12);
+  stroke-width: 7px;
+}
+
+:root[data-ox-theme='nexus'] .ox-skill-check__ring circle:nth-child(2) {
+  stroke: var(--ox-accent);
+  stroke-width: 8px;
+}
+
+:root[data-ox-theme='nexus'] .ox-skill-check__ring circle:nth-child(3) {
+  stroke: var(--ox-text);
+  stroke-width: 12px;
+  filter: var(--ox-indicator-shadow);
+}
+
+:root[data-ox-theme='nexus'] .ox-skill-check__key {
+  color: #fff;
+  border: 1px solid rgba(255, 150, 160, 0.56);
+  border-radius: 10px;
+  background: var(--ox-accent-alt);
+  box-shadow: 0 0 0 3px rgba(255, 111, 125, 0.1);
+}
+
+:root[data-ox-theme='nexus'] .ox-skill-check__title {
+  font-weight: 760;
+  letter-spacing: -0.015em;
+}
+
+:root[data-ox-theme='nexus'] .ox-skill-check__count {
+  color: #c2baff;
+  border-color: rgba(157, 140, 255, 0.3);
+  border-radius: 999px;
+  background: rgba(128, 104, 255, 0.11);
+}
+
+@keyframes ox-nexus-touch-enter {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+:root[data-ox-reduced-motion='true'][data-ox-theme='nexus'] .ox-nexus-radial__option {
+  opacity: 1;
+  transform: none;
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-ox-theme='nexus'] .ox-nexus-radial__option {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}
+
+@media (max-width: 800px), (max-height: 650px) {
+  :root[data-ox-theme='nexus'] .ox-context-menu {
+    width: min(330px, calc(var(--ox-ui-viewport-width) - 24px));
+  }
+
+  :root[data-ox-theme='nexus'] .ox-list-menu {
+    width: min(380px, calc(var(--ox-ui-viewport-width) - 24px));
+  }
+
+  :root[data-ox-theme='nexus'] .ox-nexus-radial {
+    width: min(380px, calc(var(--ox-ui-viewport-width) - 24px));
+  }
+
+  :root[data-ox-theme='nexus'] .ox-nexus-radial__screen {
+    padding: 11px;
+  }
+
+  :root[data-ox-theme='nexus'] .ox-nexus-radial__apps {
+    gap: 6px;
+    padding: 8px 0;
+  }
+
+  :root[data-ox-theme='nexus'] .ox-nexus-radial__option {
+    min-height: 54px;
+    grid-template-columns: 32px minmax(0, 1fr) 5px;
+    padding: 7px 8px;
+  }
+
+  :root[data-ox-theme='nexus'] .ox-nexus-radial__icon {
+    width: 32px;
+    height: 32px;
+  }
+}

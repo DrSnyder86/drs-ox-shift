@@ -1,0 +1,331 @@
+/* Workhorse V2 · hydraulic stroke and diesel instrument. */
+:root[data-ox-theme='workhorse'] {
+  --wh-meter-step: 50ms;
+  --wh-meter-shadow: #070807;
+  --wh-meter-body: #363935;
+  --wh-meter-highlight: #d1d4c9;
+  --wh-meter-cast: #585b54;
+  --wh-meter-limit: #a64223;
+  --wh-meter-glint: #ffe68b;
+  --wh-meter-brass: #bf7b07;
+}
+
+.ox-progress-linear-stage,
+.ox-progress-circle-stage {
+  color: var(--wh-ivory);
+  font-family: var(--ox-ui-font);
+  text-shadow: var(--ox-hud-text-shadow);
+}
+
+.ox-progress-linear {
+  width: var(--ox-meter-width);
+  padding-block: 4px;
+}
+
+.ox-progress-linear__header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  align-items: end;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.ox-progress-linear .ox-progress-linear__signature {
+  --ox-brand-mark-size: clamp(17px, 1.7vh, 22px);
+  display: flex;
+  max-width: 100%;
+  gap: 5px;
+  margin-bottom: 3px;
+}
+
+.ox-progress-linear .ox-progress-linear__signature .ox-brand-mark__emblem {
+  padding: 0;
+  filter: var(--ox-hud-shadow);
+}
+
+.ox-progress-linear .ox-progress-linear__signature .ox-brand-mark__copy strong {
+  color: var(--ox-text);
+  font-size: max(13px, var(--ox-detail-size));
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: 0;
+}
+
+.ox-progress-linear__label,
+.ox-progress-circle__label {
+  display: -webkit-box;
+  min-width: 0;
+  overflow: hidden;
+  padding: 3px 5px 5px;
+  margin: -3px -5px -5px;
+  font: 800 clamp(15px, 1.5vh, 20px) / 1.22 var(--ox-heading-font);
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.ox-progress-linear__percent,
+.ox-progress-circle__percent {
+  font: 600 clamp(16px, 1.6vh, 21px) / 1.15 var(--wh-number-font);
+  font-variant-numeric: tabular-nums;
+  color: var(--wh-yellow);
+}
+
+.ox-progress-linear__percent small,
+.ox-progress-circle__percent small {
+  color: var(--wh-ivory);
+  font-size: 0.75em;
+  margin-left: 1px;
+}
+
+.ox-progress-linear__ram {
+  --collar: clamp(7px, 0.72vh, 10px);
+  display: flex;
+  align-items: center;
+  height: clamp(17px, 1.75vh, 22px);
+  overflow: hidden;
+  filter: var(--ox-hud-shadow);
+}
+
+.ox-progress-linear__mount {
+  position: relative;
+  flex: none;
+  height: 100%;
+  aspect-ratio: 1.15;
+  box-sizing: border-box;
+  border-radius: 50% 3px 3px 50%;
+  background: var(--wh-meter-body);
+  border: 1px solid var(--wh-ink);
+  box-shadow: inset 0 2px var(--wh-meter-cast), inset 0 -2px var(--wh-iron);
+}
+
+.ox-progress-linear__mount::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 42%;
+  width: 44%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--wh-steel);
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: var(--wh-ink);
+  box-shadow: 0 0 0 1px var(--wh-meter-shadow);
+}
+
+.ox-progress-linear__mount:last-child {
+  transform: scaleX(-1);
+}
+
+.ox-progress-linear__cylinder {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  height: 80%;
+  padding-inline: var(--collar);
+  background: var(--wh-meter-shadow);
+  box-shadow:
+    inset 0 1px var(--wh-steel), inset 0 -1px var(--wh-meter-cast),
+    inset 0 4px var(--wh-meter-body), inset 0 -4px var(--wh-iron);
+}
+
+.ox-progress-linear__stroke {
+  position: relative;
+  width: 100%;
+  height: 54%;
+  background: var(--wh-meter-body);
+  box-shadow: inset 0 2px var(--wh-meter-cast), inset 0 -2px var(--wh-iron);
+}
+
+.ox-progress-linear__rod,
+.ox-progress-linear__carriage {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  transition: transform var(--wh-meter-step) linear;
+}
+
+.ox-progress-linear__rod {
+  background: linear-gradient(
+    var(--wh-meter-brass),
+    var(--wh-meter-glint) 18%,
+    var(--wh-yellow) 38% 65%,
+    var(--wh-meter-brass)
+  );
+}
+
+/* The piston and rod use the same travel; the piston itself never stretches. */
+.ox-progress-linear__piston {
+  position: absolute;
+  top: 50%;
+  width: calc(1.5 * var(--collar));
+  height: 208%;
+  transform: translate(-50%, -50%);
+  box-sizing: border-box;
+  background: var(--wh-steel);
+  border: 1px solid var(--wh-ink);
+  border-radius: 2px;
+  box-shadow: inset 2px 0 var(--wh-iron), inset -2px 0 var(--wh-iron), inset 0 2px var(--wh-meter-highlight);
+}
+
+.ox-progress-circle {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 8px;
+  max-width: min(calc(var(--ox-meter-width) + 24px), var(--ox-hud-width));
+  text-wrap: balance;
+  text-align: right;
+}
+
+.ox-progress-circle-stage--bottom .ox-progress-circle {
+  flex-direction: column;
+  gap: 4px;
+  text-align: center;
+}
+
+.ox-progress-circle-stage--bottom .ox-progress-circle__frame {
+  width: var(--ox-bottom-ring);
+}
+
+.ox-progress-circle__frame {
+  position: relative;
+  flex: none;
+  width: clamp(76px, 7.6vh, 98px);
+  container-type: inline-size;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--wh-ink);
+  box-shadow: inset 0 1px var(--wh-steel), inset 0 0 0 2px var(--wh-iron);
+  filter: var(--ox-hud-shadow);
+}
+
+.ox-progress-circle__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+}
+
+.ox-progress-circle__track,
+.ox-progress-circle__arc,
+.ox-progress-circle__limit {
+  stroke-width: 7;
+}
+
+.ox-progress-circle__track {
+  stroke: var(--wh-meter-cast);
+}
+
+.ox-progress-circle__limit,
+.ox-progress-circle__tick[data-hot] {
+  stroke: var(--wh-meter-limit);
+}
+
+.ox-progress-circle__tick {
+  stroke: var(--wh-steel);
+}
+
+.ox-progress-circle__tick[data-lit='true'] {
+  stroke: var(--wh-yellow);
+}
+
+.ox-progress-circle__tick[data-hot][data-lit='true'] {
+  stroke: var(--wh-hot);
+}
+
+.ox-progress-circle__arc {
+  transition: stroke-dashoffset var(--wh-meter-step) linear;
+}
+
+.ox-progress-circle__needle {
+  fill: var(--wh-ivory);
+  stroke: var(--wh-meter-shadow);
+  stroke-width: 1;
+  /* The pivot is measured inside the hand, independent of the SVG viewport. */
+  transform-box: fill-box;
+  transform-origin: 8px 4px;
+  transition: transform var(--wh-meter-step) linear;
+}
+
+.ox-progress-circle__hub {
+  stroke: var(--wh-meter-cast);
+  stroke-width: 1.5;
+  fill: var(--wh-meter-shadow);
+}
+
+.ox-progress-circle__pin {
+  fill: var(--wh-yellow);
+}
+
+.ox-progress-circle__value {
+  position: absolute;
+  inset: 64% 0 auto;
+  height: 20%;
+  display: grid;
+  place-items: center;
+}
+
+.ox-progress-circle__percent {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  font-size: 18cqw;
+  text-shadow: none;
+}
+
+.ox-progress-circle__percent strong {
+  font-weight: inherit;
+}
+
+.ox-progress-circle__caption {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  min-width: 0;
+  gap: 3px;
+}
+
+.ox-progress-circle-stage--bottom .ox-progress-circle__caption {
+  flex-direction: row;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+}
+
+.ox-progress-circle__caption .ox-progress-circle__signature {
+  --ox-brand-mark-size: clamp(17px, 1.7vh, 22px);
+  flex: none;
+  filter: var(--ox-hud-shadow);
+}
+
+.ox-progress-circle__frame .ox-progress-circle__brand {
+  --ox-brand-mark-size: 24cqw;
+  opacity: 1;
+}
+
+.ox-progress-circle__meter-mark {
+  color: var(--wh-yellow);
+  font-size: 20cqw;
+}
+
+:root[data-ox-reduced-motion='true'] {
+  --wh-meter-step: 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-ox-theme='workhorse'] {
+    --wh-meter-step: 0s;
+  }
+}
+
+.ox-progress-cancel {
+  padding-top: 8px;
+}
+
+.ox-progress-linear-stage .ox-progress-cancel,
+.ox-progress-circle-stage--middle .ox-progress-cancel {
+  justify-content: flex-end;
+}

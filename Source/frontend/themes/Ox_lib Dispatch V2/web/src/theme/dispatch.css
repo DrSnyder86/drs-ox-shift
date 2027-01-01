@@ -1,0 +1,17 @@
+:root[data-ox-theme='dispatch'] :is(.mantine-Select-item, .mantine-MultiSelect-item, .mantine-Autocomplete-item):is([data-selected], [data-hovered]):not([data-disabled]) {
+  background: var(--ox-selection-bg);
+  color: var(--ox-selection-text);
+}
+
+:root[data-ox-theme='dispatch'] :is(.mantine-Select-dropdown, .mantine-MultiSelect-dropdown, .mantine-Autocomplete-dropdown) {
+  color: var(--ox-text);
+  background: var(--ox-panel-muted);
+  border-color: var(--ox-frame-border);
+  box-shadow: var(--ox-shadow);
+}
+
+:where(button, a, input, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--ox-key-focus);
+  outline-offset: 2px;
+}
+

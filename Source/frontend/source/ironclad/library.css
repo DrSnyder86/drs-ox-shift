@@ -1,0 +1,244 @@
+/* Hallmark · app screen · Ironclad · DRS Ox Shift */
+/* The standalone layouts still own dimensions, hit areas, animation and focus. */
+@import './hardware.css';
+
+:root[data-ox-theme='ironclad'] {
+  --ic-rim: #586879;
+  --ic-lcd: var(--ic-steel-edge);
+  --ic-menu-ink: var(--drs-base);
+  --ic-menu-screen-edge: #667787;
+  --ic-menu-key-edge: #445364;
+  --ic-menu-selected-detail: #202b36;
+  --ic-key-light: var(--ic-edge-light);
+  --ic-key-shade: #04080d66;
+  --ic-key-highlight: var(--ic-hot-edge);
+  --ic-grip: #435261;
+  --ic-meter-track: #526171;
+  --ic-hud-text-shadow: 0 1px 1px var(--ic-recess), 0 -1px 1px var(--ic-recess),
+    1px 0 1px var(--ic-recess), -1px 0 1px var(--ic-recess), 0 2px 3px var(--ic-recess);
+  --ic-hud-shadow: drop-shadow(0 0 1px var(--ic-recess)) drop-shadow(0 1px 1px var(--ic-recess));
+  --ic-shell: linear-gradient(#2c3844, var(--drs-raised) 72px, var(--drs-panel));
+  --ic-frame: inset 0 1px var(--key-rim), inset 0 -2px var(--ic-recess), 0 0 0 1px var(--ic-recess), 0 5px 12px var(--ic-shadow);
+  --ic-casting: var(--ic-fastener) left 6px center / 11px 11px no-repeat,
+    var(--ic-fastener) right 6px center / 11px 11px no-repeat, var(--ic-plate);
+  --ic-lip: inset 0 1px var(--ic-steel-edge), inset 0 -2px var(--ic-rim), 0 1px 2px var(--ic-recess);
+  --ic-stamp: 0 1px #ffffff70;
+  --ox-panel: var(--drs-panel);
+  --ox-panel-muted: var(--drs-base);
+  --ox-surface: #26313c;
+  --ox-surface-muted: var(--drs-raised);
+  --ox-border: var(--drs-field-line);
+  --ox-border-soft: var(--drs-line);
+  --ox-accent: var(--ic-hot);
+  --ox-on-accent: var(--ic-recess);
+  --ox-accent-soft: #ff884d24;
+  --ox-selection-icon: var(--ic-recess);
+  --ox-hover: var(--drs-hover);
+  --ox-text: var(--drs-text);
+  --ox-text-muted: #c2ced9;
+  --ox-track: var(--ic-menu-key-edge);
+  --ox-heading-letter-spacing: normal;
+  --ox-overlay: #060b1180;
+  --ox-indicator-shadow: drop-shadow(0 0 2px var(--ic-shadow));
+  --keyboard-display: var(--ic-steel-edge);
+  --keyboard-copy: var(--ic-recess);
+  --keyboard-number: var(--ic-grip);
+  --keyboard-action: var(--drs-base);
+  --keyboard-accent: var(--ic-hot-edge);
+  --keyboard-current: var(--ox-accent);
+  --keyboard-current-ink: var(--ox-on-accent);
+}
+
+/* A single pressed frame. No backdrop filters over the transparent game. */
+.ox-context-menu > div,
+.ox-list-menu {
+  background: var(--ic-shell);
+  border: 1px solid var(--ic-rim);
+  padding: 9px;
+  border-radius: 6px;
+  box-shadow: var(--ic-frame);
+}
+
+:root[data-ox-theme='ironclad'] :is(.ox-input-dialog, .ox-alert-dialog) .mantine-Modal-modal {
+  background: var(--ic-shell);
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1px var(--ic-rim), var(--ic-frame);
+}
+
+:is(.ox-input-dialog__panel, .ox-alert-dialog__panel)::before {
+  inset: 7px;
+  border-radius: 3px;
+  box-shadow: 0 1px var(--ic-grip), inset 0 2px var(--ic-recess);
+}
+
+:root[data-ox-theme='ironclad'] :is(.ox-input-dialog, .ox-alert-dialog) .mantine-Modal-header {
+  padding: 2px;
+  box-shadow: none;
+}
+
+:root[data-ox-theme='ironclad'] :is(.ox-input-dialog, .ox-alert-dialog) .mantine-Modal-title,
+.ox-context-menu__title-shell,
+.ox-list-menu__header {
+  padding-inline: 24px;
+  background: var(--ic-casting);
+  box-shadow: var(--ic-lip);
+  color: var(--ic-menu-ink);
+  text-shadow: var(--ic-stamp);
+  border-radius: 3px;
+}
+
+.ox-list-menu__index {
+  background: var(--ic-recess);
+  color: var(--ic-hot-edge);
+  text-shadow: none;
+  padding: 3px 7px;
+  box-shadow: 0 1px var(--ic-steel-edge);
+  border: 0;
+  border-radius: 2px;
+}
+
+:is(.ox-input-dialog .ox-branded-heading__mark, .ox-alert-dialog .ox-alert-dialog__medallion),
+.ox-context-option__icon, .ox-list-option__icon {
+  clip-path: none;
+  border-radius: 3px;
+  background: var(--ic-recess);
+  box-shadow: 0 1px var(--ic-edge-light), inset 0 2px 3px var(--ic-shadow);
+  text-shadow: none;
+}
+.ox-alert-dialog__medallion svg:not(.ox-brand-mark *) { color: var(--ic-hot-edge); }
+
+/* Steel selection, with an orange latch and a black icon pocket. */
+.ox-context-menu__utility:enabled, .ox-context-option:enabled, .ox-list-option {
+  background: var(--ic-face);
+  box-shadow: var(--ic-bevel);
+}
+
+.ox-context-menu__utility:enabled:hover,
+.ox-context-option:enabled[data-active]:not([data-read-only]),
+.ox-list-option[data-active] {
+  --menu-detail: var(--ic-menu-selected-detail);
+  --menu-track: var(--ic-grip);
+  --menu-fill: var(--ic-menu-ink);
+  background: var(--ic-plate);
+  color: var(--ic-menu-ink);
+  border-color: var(--ic-steel-edge) var(--key-rim) var(--ic-rim);
+  box-shadow: inset 4px 0 var(--ic-hot), var(--ic-lip);
+}
+
+:is(.ox-context-option:enabled:not([data-read-only]), .ox-list-option)[data-active]
+:is(.ox-context-option__icon, .ox-list-option__icon, .ox-list-option__check) {
+  color: var(--ic-hot-edge);
+  box-shadow: inset 0 2px 3px var(--ic-shadow), 0 1px var(--ic-steel-edge);
+}
+
+.ox-list-option__check { color: var(--ic-hot-edge); }
+.ox-list-menu__readout { box-shadow: inset 3px 0 var(--ic-hot); }
+
+:root .ox-menu-fill { background: var(--menu-fill, var(--ic-plate)); }
+:root .ox-menu-track { height: 7px; }
+
+.ox-input-dialog__fields .mantine-Input-input:not(:disabled, [data-disabled]) {
+  border-color: var(--ox-border);
+}
+.ox-input-dialog__fields .mantine-Input-input:not(:disabled, [data-disabled]):is(:hover, :focus-within) {
+  border-color: var(--ic-lcd);
+}
+.ox-input-dialog__fields .mantine-Checkbox-input::before,
+.ox-settings-switch input + span,
+.ox-range .mantine-Slider-thumb {
+  background: var(--ic-plate);
+  box-shadow: var(--ic-bevel);
+}
+.ox-input-dialog__fields .mantine-Checkbox-input:checked::before,
+.ox-settings-switch input:checked + span {
+  background: var(--ic-forge);
+}
+
+:root[data-ox-theme='ironclad'] :is(.ox-input-dialog__actions, .ox-alert-dialog__actions) > .mantine-Button-root {
+  --key-face: var(--ic-face);
+  --key-edge: var(--ic-grip);
+}
+:root[data-ox-theme='ironclad'] :is(.ox-input-dialog__actions, .ox-alert-dialog__actions) > .mantine-Button-root:last-child {
+  --key-face: var(--ic-forge);
+  --key-edge: var(--ic-hot-edge);
+}
+.ox-settings-level > span { color: var(--ic-hot-edge); }
+.ox-settings-section { font-family: var(--ox-heading-font); }
+.ox-settings-switch input { background: var(--ic-recess); }
+
+/* The radial is a switch bank. Light up the notch, not the entire hub. */
+.ox-ironclad-radial__option {
+  box-shadow: 0 3px 5px var(--ic-shadow);
+}
+.ox-ironclad-radial__face {
+  background: var(--ic-plate);
+}
+.ox-ironclad-radial__face::before {
+  --pins: var(--ic-fastener) left 4px top 4px / 9px 9px no-repeat,
+    var(--ic-fastener) right 4px top 4px / 9px 9px no-repeat;
+  background: var(--pins), var(--ic-face);
+  box-shadow: var(--ic-bevel);
+}
+.ox-ironclad-radial__face::after {
+  inset: auto 33% 5% 33%;
+  height: 4%;
+  box-shadow: 0 1px var(--ic-edge-light);
+}
+.ox-ironclad-radial__option[data-active] .ox-ironclad-radial__face {
+  background: var(--ic-hot);
+}
+.ox-ironclad-radial__option[data-active] .ox-ironclad-radial__face::before {
+  background: var(--pins), var(--ic-plate);
+}
+.ox-ironclad-radial__option[data-active] .ox-ironclad-radial__face::after {
+  background: var(--ic-hot);
+  box-shadow: 0 0 0 1px var(--ic-recess);
+}
+.ox-ironclad-radial__readout, .ox-ironclad-radial__page {
+  background: var(--ic-plate);
+  box-shadow: var(--ic-lip);
+}
+.ox-ironclad-radial__utility--hub {
+  background: radial-gradient(circle, var(--ox-surface) 47%, var(--ic-recess) 49% 55%,
+    var(--ic-hot) 57% 60%, var(--ic-recess) 62% 67%, transparent 69%), var(--ic-plate);
+  box-shadow: inset 0 1px var(--ic-steel-edge), inset 0 -2px var(--ic-rim), 0 3px var(--ic-recess);
+}
+
+/* Overlays stay frameless. The banks are individual steel laminations. */
+.ox-progress-linear__track {
+  transform: skewX(-14deg);
+  height: .8em;
+}
+.ox-progress-linear__cell {
+  box-shadow: var(--ic-bevel), 0 0 0 1px var(--ic-recess);
+}
+.ox-progress-linear__cell span {
+  background: var(--ic-forge);
+  box-shadow: var(--ic-bevel);
+}
+.ox-progress-circle__track, .ox-progress-circle__arc {
+  stroke-width: 10;
+}
+.ox-progress-circle__scope { stroke: var(--ic-steel-edge); stroke-width: 4; }
+.ox-progress-circle__sweep { fill: var(--ic-hot-edge); }
+.ox-progress-circle__beam { stroke-width: 4; }
+.ox-skill-check__target {
+  stroke: var(--ic-recess);
+  stroke-width: 1.5;
+  fill-opacity: .9;
+}
+.ox-skill-check__bracket {
+  stroke-width: 5;
+  filter: drop-shadow(0 1px 1px var(--ic-recess));
+}
+.ox-skill-check__dial[data-ready='true'] .ox-skill-check__bracket { stroke: var(--ic-recess); }
+.ox-skill-check__dial[data-ready='true'] .ox-skill-check__bracket,
+.ox-skill-check__dial[data-ready='true'] .ox-skill-check__target {
+  filter: drop-shadow(0 0 1px var(--ic-steel-edge));
+}
+.ox-skill-check__dial[data-ready='true'] .ox-keycap > span {
+  color: var(--ic-recess);
+  background: var(--ic-key);
+  border-color: var(--ic-steel-edge);
+}
+

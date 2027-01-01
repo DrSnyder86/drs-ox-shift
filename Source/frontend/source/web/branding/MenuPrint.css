@@ -1,0 +1,134 @@
+/* Hallmark · app screen · Shift menu artwork. Clip the print, not the
+   popovers, focus rings, controller prompts or captions outside the panel. */
+.ox-context-menu > div { position: relative; }
+.ox-context-menu > div, .ox-list-menu, .ox-input-dialog__panel, .ox-alert-dialog__panel,
+.ox-radial-anchor [aria-label="Radial menu"] {
+  isolation: isolate;
+}
+
+.ox-menu-print {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+  user-select: none;
+}
+
+.ox-menu-print > img {
+  position: absolute;
+  display: block;
+  width: 72%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  right: -12%;
+  bottom: -1%;
+  pointer-events: none;
+}
+
+.ox-menu-print[data-placement="settings"] > img {
+  width: 78%;
+  right: -14%;
+  bottom: 6%;
+}
+
+.ox-menu-print[data-placement="input"] > img { bottom: 5%; }
+.ox-menu-print[data-placement="alert"] > img,
+.ox-menu-print[data-placement="radial"] > img {
+  right: 50%;
+  bottom: 50%;
+  transform: translate(50%, 50%);
+  width: 50%;
+  max-height: 97%;
+}
+
+.ox-menu-print[data-placement="radial"] > img {
+  width: 23%;
+  bottom: 29%;
+}
+
+[data-ox-theme="modern"] .ox-menu-print > img {
+  filter: grayscale(1) brightness(1.1);
+}
+
+[data-ox-theme="heritage"] .ox-menu-print > img {
+  filter: grayscale(1) sepia(1) contrast(1.4) drop-shadow(0 2px 0 white);
+}
+
+[data-ox-theme="heritage"] .ox-menu-print[data-placement="radial"] > img {
+  width: 17%;
+  bottom: 24%;
+}
+
+/* The timing board has opaque individual row plates. Screen the artwork
+   over them: whites remain white, and the dark plates take the red ink. */
+[data-ox-theme="redline"] .ox-menu-print[data-placement="rail"] {
+  z-index: 1;
+  mix-blend-mode: screen;
+  bottom: 40px;
+}
+
+[data-ox-theme="redline"] .ox-menu-print:not([data-custom]) > img {
+  filter: brightness(0) saturate(100%) invert(36%) sepia(81%) saturate(4102%) hue-rotate(333deg) brightness(110%);
+}
+
+[data-ox-theme="redline"] .ox-menu-print[data-placement="radial"] > img { width: 21%; }
+
+/* With opaque header and action strips, size the print to the message row
+   so the whole emblem fits, even with wrapped copy or no key hints. */
+:root:is([data-ox-theme="redline"], [data-ox-theme="workhorse"], [data-ox-theme="ironclad"]) .ox-alert-dialog .ox-alert-dialog__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto auto;
+  position: relative;
+}
+
+:is([data-ox-theme="redline"], [data-ox-theme="workhorse"], [data-ox-theme="ironclad"]) .ox-menu-print[data-placement="alert"] {
+  grid-area: 1 / 1 / 2 / 2;
+}
+:is([data-ox-theme="redline"], [data-ox-theme="workhorse"], [data-ox-theme="ironclad"]) .ox-menu-print[data-placement="alert"] > img {
+  max-height: 94%;
+}
+
+/* The CRT's button grid is opaque. Keep a single phosphor stamp across
+   the tiles, clear of the page, caption and keyboard rows. */
+[data-ox-theme="classic"] .ox-menu-print > img { filter: grayscale(1) brightness(1.15); }
+.ox-classic-radial__tiles { position: relative; isolation: isolate; }
+.ox-classic-radial__tiles .ox-menu-print {
+  z-index: 1;
+  mix-blend-mode: screen;
+}
+.ox-classic-radial__tiles .ox-menu-print > img { width: 38%; bottom: 50%; }
+
+/* The heavy equipment and steel menus use opaque switches. Keep the
+   engraving on the bank, away from the title plate and the controls. */
+:is([data-ox-theme="ironclad"], [data-ox-theme="workhorse"]) .ox-menu-print[data-placement="rail"] {
+  z-index: 1;
+  mix-blend-mode: screen;
+  inset: 60px 6px 42px;
+}
+[data-ox-theme="ironclad"] .ox-menu-print > img { filter: grayscale(1) brightness(1.25); }
+[data-ox-theme="ironclad"] .ox-menu-print[data-placement="radial"] > img { width: 21%; bottom: 31%; }
+
+/* Keep the shield in the navy message area, separate from the blue rail. */
+[data-ox-theme="dispatch"] .ox-menu-print[data-placement="alert"] {
+  left: var(--dp-signal-width);
+  bottom: 40%;
+}
+[data-ox-theme="dispatch"] .ox-menu-print[data-placement="radial"] > img {
+  width: 18%;
+  bottom: 47%;
+}
+
+/* Both side wheels paint an opaque ::after hub below the station buttons. */
+:is(.ox-nexus-radial, .ox-workhorse-radial) .ox-menu-print {
+  z-index: 0;
+  inset: 31%;
+  border-radius: 50%;
+}
+:is(.ox-nexus-radial, .ox-workhorse-radial) .ox-menu-print > img {
+  width: 93%;
+  bottom: 50%;
+}

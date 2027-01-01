@@ -1,0 +1,171 @@
+/* Classic's 500-unit canvas, scaled to 550px before the player's NUI scale. */
+.ox-radial-anchor {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(18px, 3vh, 36px);
+  transform: translateX(-50%);
+  width: min(550px, calc(var(--ox-ui-viewport-width) - 32px), calc((var(--ox-ui-viewport-height) - 180px) * 1.6));
+  container-type: inline-size;
+}
+
+.ox-radial-anchor > div {
+  transform-origin: center bottom;
+}
+
+.ox-classic-radial {
+  position: relative;
+  color: var(--crt-ink);
+  font-family: var(--ox-ui-font);
+  --radial-caption-shadow: 0 1px 2px var(--crt-black), 0 0 3px var(--crt-black), 0 0 5px var(--crt-black);
+  text-shadow: var(--radial-caption-shadow);
+}
+
+.ox-classic-radial__header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding-bottom: 10px;
+  font-size: var(--ox-detail-size);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.ox-classic-radial__header:empty {
+  padding: 0;
+}
+
+.ox-classic-radial__header > .ox-brand-mark {
+  max-width: 72%;
+  filter: var(--ox-hud-shadow);
+}
+
+.ox-classic-radial__readout {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Five 86-unit buttons fit per row. Keep original callback and tab order. */
+.ox-classic-radial__tiles {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap-reverse;
+  gap: 1.6cqw;
+}
+
+.ox-classic-radial__option,
+.ox-classic-radial__utility {
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  padding: 0;
+  border: 1px solid var(--crt-frame);
+  border-radius: 3px;
+  background: var(--crt-screen);
+  box-shadow: var(--crt-shadow);
+  color: inherit;
+  text-shadow: var(--crt-glow);
+  cursor: pointer;
+}
+
+.ox-classic-radial__option {
+  width: 17.2cqw;
+  height: 17.2cqw;
+  font: 700 2cqw/1.2 var(--ox-ui-font);
+}
+
+.ox-classic-radial__icon,
+.ox-classic-radial__label {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 96%;
+  pointer-events: none;
+}
+
+.ox-classic-radial__icon {
+  top: 10%;
+  height: 38%;
+  font-size: 5.2cqw;
+}
+
+.ox-classic-radial__icon img {
+  max-width: 100%;
+  max-height: 6.8cqw;
+  object-fit: contain;
+}
+
+.ox-classic-radial__label {
+  /* Let the font determine line breaks. The floating readout is always unabridged. */
+  top: 72%;
+  transform: translateY(-50%);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.ox-classic-radial__utilities {
+  /* Keep Close/Back on the centerline even when More disappears. */
+  display: grid;
+  grid-template-columns: 1fr 13.6cqw 1fr;
+  margin-top: 2.4cqw;
+  gap: 2.4cqw;
+}
+
+.ox-classic-radial__utility:first-child {
+  grid-column: 2;
+}
+
+.ox-classic-radial__utility {
+  width: 13.6cqw;
+  height: 13.6cqw;
+  font-size: 5.6cqw;
+}
+
+.ox-classic-radial button[data-highlight] {
+  z-index: 1;
+  color: var(--crt-black);
+  background: var(--crt-inverse);
+  border-color: var(--crt-frame);
+  text-shadow: none;
+}
+
+/* The last keyboard target can retain DOM focus when the pointer or pad takes over. */
+.ox-classic-radial:has(button[data-highlight]) button:not([data-highlight]):focus-visible {
+  outline: none;
+}
+
+.ox-classic-radial:not([data-controller]) button[data-highlight]:focus-visible,
+.ox-classic-radial__option[data-selected] {
+  outline: 2px solid var(--crt-focus);
+  outline-offset: 2px;
+}
+
+.ox-classic-radial button:active {
+  background: var(--crt-focus);
+  color: var(--crt-black);
+}
+
+.ox-classic-radial .ox-key-hints,
+.ox-classic-radial .ox-pad-hints[data-for='radial'] {
+  position: static;
+  color: var(--crt-ink);
+  text-shadow: var(--radial-caption-shadow);
+  padding-top: 12px;
+  min-height: 36px;
+  font-size: clamp(11px, 2.2cqw, 12px);
+  gap: 7px 10px;
+}
+
+.ox-classic-radial :is(.ox-key-hints, .ox-pad-hints) > span {
+  flex-wrap: nowrap;
+  gap: 4px;
+}

@@ -1,0 +1,160 @@
+.ox-skill-check {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(clamp(376px, 41vh, 540px), calc(var(--ox-ui-viewport-width) - 32px));
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  color: var(--wh-ivory);
+  text-shadow: var(--ox-hud-text-shadow);
+}
+
+.ox-skill-check__caption {
+  display: grid;
+  grid-template-columns: 1fr minmax(24%, auto) 1fr;
+  align-items: center;
+  gap: 8px;
+  padding-inline: 3.6%;
+  margin-bottom: 5px;
+}
+
+.ox-skill-check__title {
+  color: var(--brake-cue, var(--wh-ivory));
+  font: 800 clamp(22px, 2.2vh, 30px) / 1.2 var(--ox-heading-font);
+}
+
+.ox-skill-check__key {
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  min-width: 49px;
+  text-align: center;
+  text-shadow: none;
+  color: var(--brake-cue, var(--wh-ivory));
+  font: 600 clamp(28px, 3vh, 38px) / 1.1 var(--wh-number-font);
+}
+
+.ox-skill-check__key:not([data-keycap]) {
+  padding: 3px 10px 5px;
+  border-radius: 4px;
+  background: var(--wh-plate);
+  border: 2px solid var(--wh-steel);
+  box-shadow: var(--wh-instrument), var(--wh-bevel);
+}
+
+.ox-skill-check__dial[data-ready='true'] .ox-skill-check__key:not([data-keycap]) {
+  background: var(--wh-yellow);
+  color: var(--wh-ink);
+  border-color: var(--wh-light);
+}
+
+.ox-skill-check__key[data-keycap] {
+  min-height: clamp(43px, calc(3.3vh + 12px), 54px);
+}
+
+.ox-skill-check__key[data-long] {
+  font-size: max(15px, var(--ox-label-size));
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.ox-skill-check__count {
+  justify-self: end;
+  font: 600 max(13px, var(--ox-detail-size)) / 1 var(--wh-number-font);
+  color: var(--drs-secondary);
+}
+
+.ox-skill-check__gauge {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  filter: var(--ox-hud-shadow);
+  text-shadow: none;
+}
+
+.ox-skill-check__slot {
+  fill: var(--wh-well);
+  stroke: var(--wh-rim);
+  stroke-width: 2;
+}
+
+.ox-skill-check__gauge text {
+  font: 600 14px var(--wh-number-font);
+  fill: var(--wh-ivory);
+}
+
+.ox-skill-check__ticks,
+.ox-skill-check__baseline {
+  stroke: var(--wh-steel);
+  stroke-width: 2;
+  stroke-opacity: 0.8;
+}
+
+.ox-skill-check__pressure {
+  stroke: var(--wh-hot);
+  stroke-width: 4;
+}
+
+.ox-skill-check__target {
+  fill: var(--brake-target, var(--wh-yellow));
+  fill-opacity: 0.74;
+}
+
+.ox-skill-check__gate {
+  fill: none;
+  stroke: var(--brake-target, var(--wh-yellow));
+  stroke-width: 3;
+}
+
+.ox-skill-check__needle {
+  fill: var(--ox-text);
+  stroke: var(--drs-base);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.ox-skill-check__dial[data-ready='true'] {
+  --brake-cue: var(--wh-yellow);
+}
+
+.ox-skill-check__dial[data-ready='true'] .ox-skill-check__target {
+  fill-opacity: 0.85;
+}
+
+.ox-skill-check[data-result] {
+  --brake-cue: var(--ox-error);
+}
+
+.ox-skill-check[data-result='locked'] {
+  --brake-cue: var(--ox-success);
+  --brake-target: var(--ox-success);
+}
+
+/* Keep the instrument stationary while changing input devices. */
+.ox-skill-check > .ox-pad-hints {
+  position: absolute;
+  inset: 100% 0 auto;
+}
+
+.ox-skill-check__key[data-pad-action] {
+  padding: 4px;
+}
+
+.ox-skill-check__key .ox-pad-key {
+  width: 1.1em;
+  height: 1.1em;
+}
+
+.ox-skill-check__key .ox-keycap {
+  --key-lit: var(--brake-cue, var(--wh-yellow));
+  font-size: .8em;
+}
+
+.ox-skill-check__key[data-long] .ox-keycap {
+  font-size: 1em;
+}
+
+.ox-skill-check[data-result] .ox-keycap > span {
+  color: var(--key-lit);
+  border-color: currentColor;
+}

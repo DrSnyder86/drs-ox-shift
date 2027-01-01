@@ -1,0 +1,432 @@
+/* Ironclad V2 • shared radio housing and control deck. */
+:root[data-ox-theme='ironclad'] {
+  --ic-lens-shade: rgba(28, 48, 18, 0.26);
+  --ic-key-light: rgba(255, 251, 224, 0.2);
+  --ic-key-shade: rgba(15, 20, 11, 0.34);
+  --ic-key-highlight: #ffc97b;
+  --ic-grip: #434e41;
+}
+
+:is(.ox-input-dialog, .ox-alert-dialog) .mantine-Modal-inner {
+  padding: 20px 16px;
+}
+
+/* These limits are in the logical viewport. All portals share the NUI scale. */
+:root[data-ox-theme='ironclad'] :is(.ox-input-dialog, .ox-alert-dialog) .mantine-Modal-modal {
+  position: relative;
+  isolation: isolate;
+  max-width: calc(var(--ox-ui-viewport-width) - 32px);
+  padding: 12px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--ic-rim);
+  box-shadow: none;
+}
+
+:is(.ox-input-dialog__panel, .ox-alert-dialog__panel)::before {
+  position: absolute;
+  z-index: -1;
+  inset: 2px;
+  background: var(--ox-panel);
+  box-shadow: inset 0 2px var(--ic-grip), inset 0 -3px var(--ic-recess);
+  border-radius: 2px;
+  content: '';
+  pointer-events: none;
+}
+
+.ox-input-dialog .ox-input-dialog__panel,
+.ox-alert-dialog[data-ox-overflow='inside'] .ox-alert-dialog__panel {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(var(--ox-ui-viewport-height) - 40px);
+}
+
+.ox-input-dialog .ox-input-dialog__body,
+.ox-input-dialog__form,
+.ox-alert-dialog[data-ox-overflow='inside'] .ox-alert-dialog__body {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  max-height: none;
+  overflow: visible;
+}
+
+/* Leave the actions within reach; only the fields or long messages scroll. */
+.ox-input-dialog .ox-input-dialog__fields,
+.ox-alert-dialog[data-ox-overflow='inside'] .ox-alert-dialog__content {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding: 16px;
+}
+
+.ox-input-dialog .ox-input-dialog__fields {
+  padding: 16px 9px;
+  gap: 12px;
+}
+
+@media (max-height: 768px) {
+  .ox-input-dialog .ox-input-dialog__fields {
+    padding-block: 12px;
+    gap: 10px;
+  }
+}
+
+:is(.ox-input-dialog__fields, .ox-alert-dialog__content) > * {
+  min-width: 0;
+  flex-shrink: 0;
+  overflow-wrap: anywhere;
+}
+
+:is(.ox-input-dialog__title, .ox-alert-dialog__title, .ox-input-dialog__fields, .ox-alert-dialog__content)::-webkit-scrollbar {
+  width: 5px;
+}
+
+:is(.ox-input-dialog__title, .ox-alert-dialog__title, .ox-input-dialog__fields, .ox-alert-dialog__content)::-webkit-scrollbar-thumb {
+  border-radius: 1px;
+  background: var(--ox-border);
+}
+
+:root[data-ox-theme='ironclad'] :is(.ox-input-dialog, .ox-alert-dialog) .mantine-Modal-header {
+  flex: none;
+  padding: 4px;
+  margin: 0;
+  background: var(--ic-recess);
+  border-radius: 4px;
+  box-shadow: 0 1px var(--ic-rim);
+}
+
+:root[data-ox-theme='ironclad'] :is(.ox-input-dialog, .ox-alert-dialog) .mantine-Modal-title {
+  width: 100%;
+  min-width: 0;
+  max-height: calc(var(--ox-ui-viewport-height) * 0.25);
+  overflow-y: auto;
+  margin: 0;
+  padding: 6px 9px;
+  background: var(--ic-lcd);
+  color: var(--ic-recess);
+  box-shadow: inset 0 2px 3px var(--ic-lens-shade);
+  font: 700 max(19px, var(--ox-title-size)) / 1.25 var(--ox-heading-font);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.ox-input-dialog__title > [role='heading'] {
+  display: grid;
+  min-height: 30px;
+  align-items: center;
+}
+
+.ox-input-dialog .ox-branded-heading--branded,
+.ox-alert-dialog .ox-alert-dialog__title {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) 30px;
+  gap: 8px;
+  align-items: center;
+}
+
+.ox-input-dialog .ox-branded-heading__mark,
+.ox-alert-dialog .ox-alert-dialog__medallion {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  background: var(--ic-recess);
+  color: var(--ic-lcd);
+  place-items: center;
+  clip-path: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px);
+}
+
+:is(.ox-input-dialog__title, .ox-alert-dialog__title) .ox-brand-mark {
+  --ox-brand-mark-size: 24px;
+}
+
+/* Paired softkeys. Long translations wrap rather than clip. */
+.ox-alert-dialog .ox-alert-dialog__actions,
+.ox-input-dialog .ox-input-dialog__actions {
+  flex: none;
+  flex-wrap: wrap;
+  padding: 8px 8px 10px;
+  border-radius: 4px;
+  background: var(--ic-recess);
+  box-shadow: 0 1px var(--ic-rim);
+}
+
+:root[data-ox-theme='ironclad'] :is(.ox-input-dialog__actions, .ox-alert-dialog__actions) > .mantine-Button-root {
+  --key-face: var(--ox-surface);
+  --key-ink: var(--ox-text);
+  --key-edge: var(--ox-border);
+  --key-hover: var(--ic-grip);
+  flex: 1 1 120px;
+  min-width: 0;
+  max-width: 100%;
+  height: auto;
+  min-height: var(--drs-action-height);
+  padding: 8px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--key-edge);
+  background: var(--key-face);
+  color: var(--key-ink);
+  box-shadow: inset 0 1px var(--ic-key-light), inset 0 -3px var(--ic-key-shade), 0 2px var(--ic-grip);
+  font: 700 var(--ox-label-size) / 1.35 var(--ox-ui-font);
+  letter-spacing: 0;
+  transition: transform var(--ox-motion-fast) var(--ox-ease-standard);
+}
+
+:root[data-ox-theme='ironclad'] :is(.ox-input-dialog__actions, .ox-alert-dialog__actions) > .mantine-Button-root:last-child {
+  --key-face: var(--ox-accent);
+  --key-ink: var(--ox-on-accent);
+  --key-edge: var(--ox-accent);
+  --key-hover: var(--ic-key-highlight);
+}
+
+:root[data-ox-theme='ironclad'] :is(.ox-input-dialog__actions, .ox-alert-dialog__actions) > .mantine-Button-root:hover:where(:not([data-controller] *)):not(:disabled) {
+  background: var(--key-hover);
+  color: var(--key-ink);
+  border-color: var(--ox-text);
+  transform: none;
+}
+
+:root[data-ox-theme='ironclad'] :is(.ox-input-dialog__actions, .ox-alert-dialog__actions) > .mantine-Button-root:active:not(:disabled) {
+  transform: var(--ox-active-transform);
+  box-shadow: inset 0 2px var(--ic-key-shade);
+}
+
+:root[data-ox-theme='ironclad'] :is(.ox-input-dialog__actions, .ox-alert-dialog__actions) > .mantine-Button-root:disabled {
+  color: var(--ox-text-disabled);
+  background: var(--ox-surface-disabled);
+  border-color: var(--ic-rim);
+  box-shadow: none;
+}
+
+:is(.ox-input-dialog__actions, .ox-alert-dialog__actions) .mantine-Button-label {
+  min-width: 0;
+  white-space: normal;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  overflow: visible;
+}
+
+:root[data-ox-theme='ironclad'] :is(.ox-input-dialog, .ox-alert-dialog) :focus-visible {
+  outline: 2px solid var(--ox-key-focus);
+  outline-offset: 2px;
+}
+
+.ox-input-dialog__fields :is(input, textarea)::placeholder {
+  color: var(--ox-placeholder);
+}
+
+.ox-input-dialog__fields :is(label, .ox-range__header) {
+  font: 650 var(--ox-label-size) / 1.4 var(--ox-ui-font);
+  letter-spacing: 0;
+  color: var(--ox-text);
+}
+
+.ox-input-dialog__fields :is([class*='-description'], [class*='-error']) {
+  font-size: var(--ox-detail-size);
+  line-height: 1.45;
+}
+
+.ox-input-dialog__fields :is([class*='-error'], [class*='-required']) {
+  color: var(--ox-error);
+}
+
+.ox-input-dialog__fields .mantine-Input-input:not(:disabled, [data-disabled]) {
+  background: var(--ic-recess);
+  border-color: #b0bda4;
+  border-radius: 3px;
+  box-shadow: inset 0 2px var(--ic-key-shade);
+  font-size: var(--ox-label-size);
+  font-weight: 500;
+}
+
+.ox-input-dialog__fields .mantine-Input-input:not(:disabled, [data-disabled]):is(:hover, :focus-within) {
+  border-color: var(--ic-lcd);
+}
+
+.ox-input-dialog__fields .mantine-Input-input:not(:disabled, [data-disabled]):focus-within {
+  box-shadow: inset 3px 0 var(--ox-accent);
+}
+
+.ox-input-dialog .ox-input-dialog__fields [aria-invalid='true']:not(:disabled) {
+  border-color: var(--ox-error);
+  box-shadow: inset 0 0 0 1px var(--ox-error);
+}
+
+/* The native checkbox remains the click and focus target, with a sliding rocker. */
+.ox-input-dialog__fields .mantine-Checkbox-body {
+  min-height: 32px;
+  align-items: center;
+  gap: 10px;
+}
+
+.ox-input-dialog__fields .mantine-Checkbox-labelWrapper {
+  min-width: 0;
+  flex: auto;
+}
+
+.ox-input-dialog__fields .mantine-Checkbox-label {
+  padding: 6px 0;
+  cursor: pointer;
+}
+
+.ox-input-dialog__fields .mantine-Checkbox-inner {
+  flex: none;
+  width: 46px;
+  height: 24px;
+}
+
+.ox-input-dialog__fields .mantine-Checkbox-input {
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--ox-border);
+  background: var(--ic-recess);
+  border-radius: 3px;
+  cursor: pointer;
+  transition: none;
+}
+
+.ox-input-dialog__fields .mantine-Checkbox-input:checked {
+  background: var(--ic-recess);
+  border-color: var(--ox-accent);
+  box-shadow: none;
+}
+
+.ox-input-dialog__fields .mantine-Checkbox-input::before {
+  display: block;
+  content: '';
+  width: 18px;
+  height: 18px;
+  margin: 2px;
+  border-radius: 2px;
+  background: var(--ox-border);
+  box-shadow: inset 0 1px var(--ic-key-light), inset 0 -2px var(--ic-key-shade);
+  transition: transform var(--ox-motion-fast) var(--ox-ease-standard);
+}
+
+.ox-input-dialog__fields .mantine-Checkbox-input:checked::before {
+  transform: translateX(22px);
+  background: var(--ox-accent);
+}
+
+.ox-input-dialog__fields .mantine-Checkbox-icon {
+  left: 22px;
+  transition: none;
+}
+
+.ox-input-dialog__fields .mantine-Checkbox-body:hover .mantine-Checkbox-input:enabled {
+  border-color: var(--ox-text);
+}
+
+.ox-input-dialog__fields .mantine-Checkbox-input:disabled,
+.ox-input-dialog__fields .mantine-Checkbox-label[data-disabled] {
+  cursor: not-allowed;
+  opacity: 0.66;
+}
+
+.ox-range__header,
+.ox-range__bounds {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ox-range__header > :last-child {
+  min-width: 42px;
+  padding: 1px 6px;
+  border-radius: 2px;
+  background: var(--ic-recess);
+  color: var(--ic-lcd);
+  font: 700 max(16px, var(--ox-label-size)) / 1.3 var(--ox-heading-font);
+  text-align: center;
+}
+
+.ox-range .mantine-Slider-root {
+  height: 30px;
+  margin-inline: 8px;
+}
+
+.ox-range .mantine-Slider-track::before {
+  background: var(--ic-rim);
+  box-shadow: 0 0 0 1px var(--ox-border);
+  border-radius: 1px;
+}
+
+.ox-range .mantine-Slider-bar {
+  border-radius: 1px;
+  box-shadow: none;
+}
+
+.ox-range .mantine-Slider-thumb {
+  width: 22px;
+  height: 20px;
+  border: 2px solid var(--ic-recess);
+  border-radius: 3px;
+  background: var(--ox-text);
+  box-shadow: inset 0 -2px var(--ic-key-shade);
+  transition: none;
+}
+
+.ox-range .mantine-Slider-thumb::before {
+  width: 3px;
+  height: 9px;
+  border-inline: 2px solid var(--ic-rim);
+  pointer-events: none;
+  content: '';
+}
+
+.ox-range .mantine-Slider-thumb:is(:hover, :focus-visible) {
+  background: var(--ic-key-highlight);
+}
+
+.ox-range[data-disabled] .mantine-Slider-bar {
+  background: var(--ox-text-muted);
+}
+
+.ox-range__bounds {
+  font-size: var(--ox-detail-size);
+  color: var(--ox-text-muted);
+}
+
+/* Size by footer width, even on short forms without a scrollbar.
+   Keep each key and action together if longer translations need another line. */
+:is(.ox-input-dialog, .ox-alert-dialog) .ox-dialog-hints {
+  container-type: inline-size;
+  min-height: 32px;
+  flex: none;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 6px 0 4px;
+  color: var(--ox-text-muted);
+  text-shadow: none;
+  white-space: nowrap;
+}
+
+:is(.ox-input-dialog, .ox-alert-dialog) .ox-key-hints {
+  column-gap: 5px;
+}
+
+.ox-dialog-hints > span {
+  min-height: 21px;
+  flex-wrap: nowrap;
+  max-width: 100%;
+  gap: 3px;
+  font-size: clamp(11px, 3.6cqw, 12px);
+}
+
+.ox-dialog-hints.ox-pad-hints > span {
+  font-size: clamp(10px, 3.55cqw, 12px);
+}
+
+.ox-dialog-hints > span > span:not(.ox-pad-key) {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* While a popup is open, Escape dismisses it first. Keep the footer stable. */
+.ox-input-dialog__form:has([data-mantine-stop-propagation='true']) .ox-dialog-key-hints__cancel {
+  visibility: hidden;
+}

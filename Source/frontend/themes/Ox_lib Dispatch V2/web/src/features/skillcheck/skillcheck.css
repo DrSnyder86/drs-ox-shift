@@ -1,0 +1,125 @@
+.ox-skill-check {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(clamp(336px, 37vh, 448px), calc(var(--ox-ui-viewport-width) - 32px));
+  transform: translate(-50%, -50%);
+  color: var(--ox-text);
+  pointer-events: none;
+  text-shadow: var(--dp-hud-text-shadow);
+}
+
+.ox-skill-check__caption {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 7px;
+  font: 600 clamp(19px, 2vh, 26px) / 1.1 var(--ox-heading-font);
+}
+
+.ox-skill-check__key {
+  display: grid;
+  place-items: center;
+  min-width: 1em;
+  max-width: 40%;
+  color: var(--dp-cue, var(--ox-accent));
+  font: 600 1.32em/1.25 var(--dp-mono);
+  overflow-wrap: anywhere;
+}
+
+.ox-skill-check__key[data-long] {
+  font-size: 0.85em;
+  min-height: 2em;
+}
+
+.ox-skill-check__count {
+  margin-left: auto;
+  color: var(--ox-text-muted);
+  font: 500 max(13px, var(--ox-detail-size)) / 1 var(--dp-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.ox-skill-check__scope {
+  display: block;
+  width: 100%;
+  filter: var(--dp-hud-shadow);
+  overflow: hidden;
+}
+
+.ox-skill-check__target {
+  fill: var(--dp-amber);
+  fill-opacity: 0.44;
+}
+
+.ox-skill-check__baseline {
+  stroke: var(--ox-text-muted);
+  stroke-opacity: 0.85;
+  stroke-width: 2;
+  stroke-dasharray: 3 5;
+}
+
+.ox-skill-check__trace {
+  fill: none;
+  stroke: var(--ox-text);
+  stroke-linejoin: round;
+  stroke-width: 3;
+}
+
+.ox-skill-check__trace circle {
+  fill: var(--ox-text);
+}
+
+.ox-skill-check__tail {
+  stroke: var(--ox-accent);
+  stroke-width: 2;
+}
+
+.ox-skill-check__dial[data-ready='true'] {
+  --dp-cue: var(--dp-amber);
+}
+
+.ox-skill-check[data-result] {
+  --dp-cue: var(--dp-red);
+}
+
+.ox-skill-check[data-result='locked'] {
+  --dp-cue: var(--ox-accent);
+}
+
+.ox-skill-check__dial[data-ready='true'] .ox-skill-check__target {
+  fill-opacity: 0.68;
+}
+
+.ox-skill-check__title {
+  color: var(--dp-cue, var(--ox-text));
+}
+
+/* Keep the instrument stationary while changing input devices. */
+.ox-skill-check > .ox-pad-hints {
+  position: absolute;
+  inset: 100% 0 auto;
+}
+
+.ox-skill-check__key .ox-pad-key {
+  width: 1.25em;
+  height: 1.25em;
+}
+
+.ox-skill-check__dial[data-ready='true'] .ox-pad-key {
+  outline: 3px solid var(--dp-cue);
+  outline-offset: 1px;
+}
+
+.ox-skill-check__key .ox-keycap {
+  --key-lit: var(--dp-cue, var(--ox-accent));
+  font-size: .72em;
+}
+
+.ox-skill-check__key[data-long] .ox-keycap {
+  font-size: 1em;
+}
+
+.ox-skill-check[data-result] .ox-keycap > span {
+  color: var(--key-lit);
+  border-color: currentColor;
+}

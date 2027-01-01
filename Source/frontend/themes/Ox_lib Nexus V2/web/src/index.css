@@ -1,0 +1,335 @@
+/* Manrope variable 200-800 */
+@font-face {
+  font-family: 'Manrope';
+  src: url('/fonts/Manrope-Variable.ttf') format('truetype');
+  font-display: auto;
+  font-style: normal;
+  font-weight: 200 800;
+  font-stretch: normal;
+}
+
+@font-face {
+  font-family: 'Chakra Petch';
+  src: url('/fonts/ChakraPetch-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('/fonts/IBMPlexMono-Semibold.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+
+html {
+  color-scheme: normal !important;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  overflow-x: clip;
+}
+
+:root[data-ox-theme='nexus'] {
+  --nx-pink: #ff58b2;
+  --nx-aqua: #54f6ef;
+  --nx-peach: #ffaf87;
+  --nx-night: #100e26;
+  --nx-plum: #261534;
+  --nx-mist: #c6bdd9;
+  --nx-white: #fff5fe;
+  --nx-mono: 'IBM Plex Mono', Consolas, monospace;
+  --nx-haze: rgba(255, 72, 177, 0.22);
+  --nx-bloom: rgba(61, 235, 237, 0.25);
+  --nx-flare: 0 0 8px var(--nx-haze), 0 0 20px var(--nx-haze);
+  --nx-shine: 0 0 10px var(--nx-bloom);
+  --nx-tube: linear-gradient(100deg, var(--nx-pink), var(--nx-peach) 48%, var(--nx-aqua));
+  --nx-rim: #9b629b;
+  --nx-velvet: #341b42;
+  --nx-depth: #0a0819;
+  --nx-sky: #241932;
+  --drs-base: var(--nx-depth);
+  --drs-panel: #181329;
+  --drs-raised: #2d2344;
+  --drs-control: #211b36;
+  --drs-hover: #43305c;
+  --drs-quiet: #221d32;
+  --drs-text: var(--nx-white);
+  --drs-secondary: #ebe2ff;
+  --drs-muted: var(--nx-mist);
+  --drs-faint: #aaa2bc;
+  --drs-line: #584567;
+  --drs-divider: #453555;
+  --drs-field-line: #8e7caa;
+  --drs-accent: var(--nx-aqua);
+  --drs-on-accent: var(--nx-night);
+  --drs-accent-hover: #a5fffc;
+  --drs-selected: #273d54;
+  --ox-key-focus: var(--drs-focus);
+  --ox-detail-size: clamp(13px, 1.2vh, 17px);
+  --ox-label-size: clamp(14px, 1.45vh, 20px);
+  --ox-title-size: clamp(17px, 1.75vh, 24px);
+  --ox-ui-font: 'Manrope', 'Inter', Arial, sans-serif;
+  --ox-heading-font: 'Chakra Petch', 'Manrope', Arial, sans-serif;
+  --ox-panel: var(--drs-panel);
+  --ox-panel-muted: var(--nx-night);
+  --ox-hud-text-shadow: 0 0 2px var(--nx-depth), 0 1px 3px var(--nx-depth), 0 2px 5px var(--nx-depth);
+  --ox-hud-shadow: drop-shadow(0 1px 1px var(--nx-depth)) drop-shadow(0 2px 3px var(--nx-depth));
+  --ox-surface: var(--drs-raised);
+  --ox-surface-muted: var(--drs-control);
+  --ox-surface-disabled: var(--drs-quiet);
+  --ox-list-surface: var(--drs-panel);
+  --ox-border: var(--drs-field-line);
+  --ox-frame-border: var(--drs-line);
+  --ox-border-soft: var(--drs-divider);
+  --ox-border-disabled: var(--drs-divider);
+  --ox-accent: var(--nx-aqua);
+  --ox-accent-alt: var(--nx-pink);
+  --ox-on-accent: var(--nx-night);
+  --ox-accent-soft: var(--nx-bloom);
+  --ox-hover: var(--drs-hover);
+  --ox-text: var(--drs-text);
+  --ox-text-muted: var(--drs-muted);
+  --ox-text-disabled: var(--drs-faint);
+  --ox-text-disabled-soft: var(--drs-faint);
+  --ox-placeholder: var(--drs-faint);
+  --ox-faint: rgba(244, 247, 246, 0.075);
+  --ox-track: rgba(221, 230, 226, 0.15);
+  --ox-glow: var(--nx-shine);
+  --ox-shadow: 0 1.1vh 2.8vh rgba(0, 0, 0, 0.34), inset 0 1px rgba(255, 255, 255, 0.035);
+  --ox-focus-ring: 0 0 0 2px var(--ox-key-focus);
+  --ox-radius-panel: 18px;
+  --ox-radius-control: 10px;
+  --ox-radius-small: 7px;
+  --ox-border-width: 1px;
+  --ox-body-letter-spacing: 0;
+  --ox-heading-letter-spacing: 0.012em;
+  --ox-heading-transform: none;
+  --ox-motion-fast: 0.12s;
+  --ox-motion-enter: 0.18s;
+  --ox-motion-exit: 0.12s;
+  --ox-motion-slow: 0.16s;
+  --ox-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ox-ease-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ox-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ox-hover-transform: translateY(-1px);
+  --ox-active-transform: translateY(1px);
+  --ox-surface-enter-transform: translateY(5px);
+  --ox-overlay: rgba(7, 4, 22, 0.56);
+  --ox-indicator: var(--nx-white);
+  --ox-indicator-shadow: drop-shadow(0 0 4px var(--nx-aqua));
+  --ox-success: var(--drs-success);
+  --ox-success-border: var(--drs-success);
+  --ox-warning: #ffbc72;
+  --ox-warning-border: var(--ox-warning);
+  --ox-error: var(--drs-danger);
+  --ox-error-border: var(--drs-danger);
+}
+
+:root {
+  --ox-ui-scale: 1;
+  --ox-ui-viewport-width: 100vw;
+  --ox-ui-viewport-height: 100vh;
+
+  /* Compatibility aliases for earlier square-menu builds. */
+  --ox-blue-panel: var(--ox-panel);
+  --ox-blue-panel-muted: var(--ox-panel-muted);
+  --ox-blue-border: var(--ox-border);
+  --ox-blue-border-soft: var(--ox-border-soft);
+  --ox-blue-accent: var(--ox-accent);
+  --ox-blue-accent-dark: var(--ox-accent-soft);
+  --ox-blue-hover: var(--ox-hover);
+  --ox-blue-text: var(--ox-text);
+  --ox-blue-muted: var(--ox-text-muted);
+  --ox-blue-faint: var(--ox-faint);
+  --ox-blue-glow: var(--ox-glow);
+  --ox-blue-shadow: var(--ox-shadow);
+
+  /* Shared selection aliases; individual themes can override these for a distinct active state. */
+  --ox-selection-bg: var(--ox-accent);
+  --ox-selection-text: var(--ox-on-accent);
+  --ox-selection-icon: var(--ox-accent-alt);
+  --ox-icon-token-bg: var(--ox-faint);
+  --ox-icon-token-border: var(--ox-border-soft);
+  --ox-label-panel: var(--ox-surface);
+}
+
+body {
+  background: none !important;
+  margin: 0;
+  font-family: var(--ox-ui-font);
+  letter-spacing: var(--ox-body-letter-spacing);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  width: 100%;
+  height: 100vh;
+  user-select: none;
+  overflow: hidden !important;
+  overflow-x: clip !important;
+}
+
+html[data-ox-ui-scaled='true'] body {
+  width: var(--ox-ui-viewport-width);
+  height: var(--ox-ui-viewport-height);
+  transform: scale(var(--ox-ui-scale));
+  transform-origin: top left;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+::selection {
+  color: var(--ox-on-accent);
+  background: var(--ox-accent);
+}
+
+p {
+  margin: 0;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+}
+
+code {
+  font-family: var(--nx-mono);
+}
+
+
+::-webkit-scrollbar {
+  background-color: transparent;
+  padding: 0;
+  margin: 0;
+  width: 0;
+  height: 0;
+}
+
+.toast-inform {
+  background-color: var(--ox-accent);
+}
+
+@keyframes ox-surface-enter {
+  from {
+    opacity: 0;
+    transform: var(--ox-surface-enter-transform);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+:root[data-ox-reduced-motion='true'] {
+  --ox-motion-fast: 0.01ms;
+  --ox-motion-enter: 0.01ms;
+  --ox-motion-exit: 0.01ms;
+  --ox-motion-slow: 0.01ms;
+  --ox-hover-transform: none;
+  --ox-active-transform: none;
+  --ox-surface-enter-transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-ox-theme] {
+    --ox-motion-fast: 0.01ms;
+    --ox-motion-enter: 0.01ms;
+    --ox-motion-exit: 0.01ms;
+    --ox-motion-slow: 0.01ms;
+    --ox-hover-transform: none;
+    --ox-active-transform: none;
+    --ox-surface-enter-transform: none;
+  }
+}
+
+.toast-success {
+  background-color: var(--ox-success);
+}
+
+.toast-warning {
+  background-color: var(--ox-warning);
+}
+
+.toast-error {
+  background-color: var(--ox-error);
+}
+
+.ox-blue-panel {
+  color: var(--ox-text);
+  border: var(--ox-border-width) solid var(--ox-border);
+  border-radius: var(--ox-radius-panel);
+  background: var(--ox-panel);
+  box-shadow: var(--ox-shadow);
+}
+
+.ox-blue-pill {
+  color: var(--ox-text);
+  border: var(--ox-border-width) solid var(--ox-border-soft);
+  border-radius: var(--ox-radius-control);
+  background: var(--ox-accent-soft);
+  box-shadow: var(--ox-glow);
+}
+
+.progressRoot,
+.progressRoot2 {
+  height: 0.55vh;
+  border-radius: var(--ox-radius-small);
+  background: var(--ox-track);
+}
+
+.progressRoot {
+  width: 19vh;
+  margin-top: 0.463vh;
+  margin-bottom: 0.463vh;
+}
+
+.progressBar,
+.progressBar2 {
+  height: 0.55vh;
+  border-radius: var(--ox-radius-small);
+  background: var(--ox-accent);
+  box-shadow: var(--ox-glow);
+}
+
+.menuText {
+  color: var(--ox-text-muted);
+  font-size: var(--ox-detail-size);
+  font-weight: 600;
+  min-width: 0;
+  line-height: 1.18;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.menuHeader {
+  color: var(--ox-text);
+  font-family: var(--ox-heading-font);
+  letter-spacing: var(--ox-heading-letter-spacing);
+  text-transform: var(--ox-heading-transform);
+  font-size: var(--ox-label-size);
+  font-weight: 800;
+  min-width: 0;
+  line-height: 1.18;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.description {
+  color: var(--ox-text-muted);
+}
+
+.dropdown {
+  z-index: 9999;
+}
+
+/* Include modal portals and controls that specify their own native cursor. */
+html[data-ox-hide-pointer],
+html[data-ox-hide-pointer] * {
+  cursor: none !important;
+}

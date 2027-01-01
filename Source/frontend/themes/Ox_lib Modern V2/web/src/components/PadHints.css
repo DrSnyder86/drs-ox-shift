@@ -1,0 +1,103 @@
+.ox-pad-hints,
+.ox-pad-hints > span {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.ox-pad-hints {
+  justify-content: center;
+  gap: 8px 12px;
+  padding-top: 10px;
+  color: var(--ox-text);
+  font: 700 max(12px, var(--ox-detail-size))/1.25 var(--ox-ui-font);
+  text-shadow: var(--ox-hud-text-shadow);
+  pointer-events: none;
+}
+
+:root {
+  --pad-shell: #142228;
+  --pad-rim: #7ad7ba;
+  --pad-ink: #8df8d0;
+  --pad-depth: 0 0 0 1px #0d161a, 0 1px 0 1px #0d161a, 0 2px 3px #000a;
+  --pad-a: #8ef680;
+  --pad-b: #ff6676;
+  --pad-cross: #7fc2ff;
+  --pad-circle: #ff788b;
+}
+
+.ox-pad-key {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  box-sizing: border-box;
+  vertical-align: middle;
+  height: 1.75em;
+  width: 1.75em;
+  border-radius: 50%;
+  color: var(--pad-ink);
+  box-shadow: var(--pad-depth);
+  font: 800 1em/1 var(--ox-ui-font);
+  text-shadow: none;
+}
+
+/* The rim and glyph share one box, avoiding separate rounding at fractional NUI scales. */
+.ox-pad-key::before,
+.ox-pad-key > svg {
+  position: absolute;
+  inset: 0;
+}
+
+.ox-pad-key::before {
+  content: '';
+  border: 1px solid var(--pad-rim);
+  border-radius: inherit;
+  background: var(--pad-shell);
+}
+
+.ox-pad-key > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3.25;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.ox-pad-key[data-key='select'] { color: var(--pad-a); }
+.ox-pad-key[data-key='back'] { color: var(--pad-b); }
+.ox-pad-key[data-ps][data-key='select'] { color: var(--pad-cross); }
+.ox-pad-key[data-ps][data-key='back'] { color: var(--pad-circle); }
+
+.ox-pad-key:is([data-key='prev'], [data-key='next']) {
+  border-radius: 40% 40% 22% 22%;
+  width: 2.35em;
+  height: 1.6em;
+}
+
+.ox-pad-key:is([data-key='move'], [data-key='change'], [data-key='up'], [data-key='down'], [data-key='left'], [data-key='right']) {
+  border-radius: 22%;
+}
+
+.ox-pad-hints[data-for='radial'] {
+  position: absolute;
+  top: calc(100% + 30px);
+  left: 0;
+  right: 0;
+}
+
+.ox-pad-hints[data-for='bar'] {
+  justify-content: flex-end;
+}
+
+.ox-progress-circle-stage--middle .ox-pad-hints {
+  justify-content: flex-end;
+  padding-top: 2px;
+}
+
+.ox-alert-dialog__actions .ox-pad-key {
+  margin-right: 7px;
+}

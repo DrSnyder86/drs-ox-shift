@@ -1,0 +1,92 @@
+/* A broadcast rail distinguishes an incoming prompt from an editable form. */
+.ox-alert-dialog .ox-alert-dialog__panel {
+  --dp-signal-width: clamp(58px, 14%, 76px);
+  position: relative;
+  isolation: isolate;
+}
+
+.ox-alert-dialog__panel::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 auto 0 0;
+  width: var(--dp-signal-width);
+  border-radius: 11px 0 0 11px;
+  background: var(--dp-blue);
+  pointer-events: none;
+}
+
+.ox-alert-dialog .ox-alert-dialog__header {
+  padding-top: 18px;
+}
+
+.ox-alert-dialog .ox-alert-dialog__title {
+  display: grid;
+  grid-template-columns: var(--dp-signal-width) minmax(0, 1fr);
+  align-items: center;
+  text-align: left;
+}
+
+.ox-alert-dialog__signal {
+  display: grid;
+  place-items: center;
+  align-self: start;
+  height: 34px;
+  font-size: 22px;
+  color: var(--ox-text);
+}
+
+.ox-alert-dialog__signal .ox-brand-mark {
+  --ox-brand-mark-size: 36px;
+  color: var(--ox-text);
+}
+
+.ox-alert-dialog .ox-alert-dialog__actions > button[data-pad-current] {
+  outline: 2px solid var(--ox-key-focus);
+  outline-offset: 2px;
+}
+
+.ox-alert-dialog__heading {
+  padding-inline: 20px;
+}
+
+.ox-alert-dialog .ox-alert-dialog__body {
+  margin-left: var(--dp-signal-width);
+}
+
+.ox-alert-dialog .ox-alert-dialog__content {
+  gap: 12px;
+  padding: 8px 20px 20px;
+  color: var(--ox-text-muted);
+  font: 500 15px/1.5 var(--ox-ui-font);
+  overflow-wrap: anywhere;
+}
+
+.ox-alert-dialog__content > *,
+.ox-alert-dialog__heading > * {
+  margin-block: 0;
+}
+
+.ox-alert-dialog__content strong {
+  color: var(--ox-text);
+}
+
+.ox-alert-dialog__content img {
+  max-width: 100%;
+  height: auto;
+}
+
+.ox-alert-dialog__content pre,
+.ox-alert-dialog__content table {
+  display: block;
+  max-width: 100%;
+  overflow: auto;
+}
+
+.ox-alert-dialog .ox-alert-dialog__actions {
+  border-bottom-left-radius: 0;
+}
+
+.ox-alert-dialog__actions > .mantine-Button-root {
+  min-width: min(92px, 100%);
+}

@@ -1,0 +1,105 @@
+.ox-input-dialog__form[hidden] { display: none; }
+
+.ox-input-dialog__fields > [data-pad-row] {
+  min-width: 0;
+  border-radius: var(--ox-radius-small);
+  overflow-wrap: anywhere;
+}
+
+:root[data-ox-theme='classic'] .ox-input-dialog [data-pad-current] {
+  outline: 2px solid var(--ox-key-focus);
+  outline-offset: 4px;
+}
+
+/* The row is the controller target. Keep the control focused for keyboard handoff. */
+:root[data-ox-theme] .ox-input-dialog .ox-input-dialog__fields [data-pad-current] :focus-visible {
+  outline: none;
+}
+
+.ox-pad-editor {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  font: 650 var(--ox-label-size)/1.4 var(--ox-ui-font);
+  color: var(--ox-text);
+}
+
+.ox-pad-editor h2 {
+  font: 700 var(--ox-label-size)/1.4 var(--ox-ui-font);
+  margin: 6px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.ox-pad-editor__choices {
+  display: grid;
+  gap: 5px;
+  max-height: min(310px, calc(var(--ox-ui-viewport-height) * .48));
+  overflow-y: auto;
+  padding: 4px;
+  scroll-padding: 4px;
+}
+
+.ox-pad-editor button,
+.ox-pad-part {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+  min-height: 38px;
+  background: var(--ox-surface);
+  color: var(--ox-text);
+  border: 1px solid var(--ox-blue-border-soft);
+  border-radius: var(--ox-radius-small);
+  padding: 6px 12px;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.ox-pad-editor button:enabled:hover,
+.ox-pad-editor button[aria-pressed='true'] {
+  border-color: var(--ox-blue-border);
+}
+
+.ox-pad-editor button:disabled {
+  color: var(--ox-text-muted);
+  cursor: default;
+}
+
+.ox-pad-editor [data-selected] {
+  outline: 2px solid var(--ox-key-focus);
+  outline-offset: 1px;
+  background: var(--ox-blue-hover);
+}
+
+.ox-pad-part { padding-block: 0; cursor: default; }
+.ox-pad-part > span { flex: 1; }
+.ox-pad-part strong { min-width: 4ch; text-align: center; font-variant-numeric: tabular-nums; }
+.ox-pad-part button { border: 0; background: transparent; font-size: 18px; }
+
+.ox-pad-swatch {
+  display: inline-block;
+  vertical-align: middle;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--ox-radius-small);
+  margin-right: 12px;
+}
+
+.ox-pad-editor__actions, .ox-pad-editor__help {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: var(--ox-detail-size);
+}
+.ox-pad-editor__actions button { background: transparent; padding-inline: 6px; }
+
+.ox-input-dialog :is(.ox-pad-editor, .ox-pad-keyboard) .ox-dialog-hints {
+  margin-top: 0;
+}
+

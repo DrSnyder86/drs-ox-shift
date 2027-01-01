@@ -1,0 +1,41 @@
+/* Only mounted prompts and meters take space. The outer rows can grow for notices. */
+.ox-feedback-layer {
+  --ox-hud-inset: clamp(24px, 2.55vh, 38px);
+  --ox-hud-width: calc(var(--ox-ui-viewport-width) - 2 * var(--ox-hud-inset));
+  --ox-meter-width: min(clamp(212px, 22vh, 290px), var(--ox-hud-width));
+  --ox-bottom-ring: clamp(96px, 9.5vh, 124px);
+  --ox-bottom-offset: max(var(--ox-hud-inset), calc(15% - 60px));
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: 1fr auto auto 1fr;
+  grid-template-columns: minmax(0, 1fr);
+  padding: var(--ox-hud-inset);
+  pointer-events: none;
+  overflow: clip;
+}
+
+.ox-feedback-stack {
+  grid-area: 3 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: clamp(14px, 1.7vh, 24px);
+}
+
+.ox-progress-linear-stage,
+.ox-progress-circle-stage {
+  display: contents;
+}
+
+.ox-progress-circle-stage--bottom {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  inset: auto 0 var(--ox-bottom-offset);
+}
+
+/* Keep an explicitly bottom-centered prompt above an active bottom ring. */
+.ox-feedback-stack:has(.ox-progress-circle-stage--bottom > div) .ox-text-ui-stage[data-position='bottom-center'] {
+  bottom: calc(var(--ox-bottom-offset) + var(--ox-bottom-ring) + 6.5em);
+}

@@ -1,0 +1,74 @@
+/* The center key sits on the needle's pivot, above the dial's open foot. */
+.ox-tach {
+  position: relative;
+  width: min(100%, 258px, calc(var(--ox-ui-viewport-height) * 0.56));
+  margin-inline: auto;
+  aspect-ratio: 220 / 190;
+}
+
+.ox-tach__face {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+}
+
+.ox-tach__track {
+  stroke: var(--rl-gate-track);
+  stroke-width: 10;
+}
+
+.ox-tach__travel {
+  stroke: var(--rl-racing);
+  stroke-width: 10;
+}
+
+.ox-tach__major {
+  stroke: var(--ox-text);
+  stroke-width: 3;
+}
+
+.ox-tach__minor {
+  stroke: var(--ox-text-muted);
+  stroke-width: 1.5;
+}
+
+.ox-tach__window {
+  stroke: var(--rl-ice);
+  stroke-width: 18;
+}
+
+.ox-tach[data-ready='true'] .ox-tach__window,
+.ox-tach[data-result='good'] .ox-tach__window,
+.ox-tach[data-result='perfect'] .ox-tach__window {
+  stroke: var(--drs-success);
+}
+
+.ox-tach__perfect {
+  stroke: var(--ox-indicator);
+  stroke-width: 26;
+}
+
+.ox-tach__needle {
+  fill: var(--ox-accent);
+  stroke: var(--rl-pit);
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+.ox-tach .ox-skill-check__key {
+  position: absolute;
+  top: calc(100% * 110 / 190);
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  min-width: 31%;
+  min-height: 29%;
+  font-size: clamp(28px, 4vh, 40px);
+}
+
+.ox-tach .ox-skill-check__key[data-long] {
+  width: max-content;
+  max-width: 42%;
+  font-size: var(--ox-label-size);
+}

@@ -1,0 +1,438 @@
+/* Heritage: a pair of ivory folios sharing a ruled page and wine selection ribbon. */
+:root {
+  --he-folio-width: min(clamp(352px, 37vh, 464px), calc(var(--ox-ui-viewport-width) - 40px));
+  --he-folio-margin: clamp(16px, 2vh, 24px);
+  --he-folio-row: clamp(52px, 5.25vh, 68px);
+  --he-folio-hairline: #d9c7a5;
+  --he-folio-track: #d7c3a1;
+  --he-folio-track-inverse: #4a1524;
+  --he-folio-faded: #796556;
+  --he-folio-mark: #41202a;
+  --he-folio-inset: #f1dfbf;
+}
+
+.ox-context-menu,
+.ox-list-menu {
+  position: absolute;
+  width: var(--he-folio-width);
+}
+
+.ox-context-menu {
+  top: 15%;
+  right: clamp(16px, 6%, 7vw);
+  max-width: calc(94% - 16px);
+}
+
+.ox-list-menu {
+  top: var(--he-folio-margin);
+  left: var(--he-folio-margin);
+  pointer-events: none;
+  animation: ox-surface-enter var(--ox-motion-enter) var(--ox-ease-enter) both;
+}
+
+.ox-list-menu[data-position^='bottom'] {
+  top: auto;
+  bottom: var(--he-folio-margin);
+}
+
+.ox-list-menu[data-position$='right'] {
+  left: auto;
+  right: var(--he-folio-margin);
+}
+
+.ox-list-menu[data-interactive] {
+  pointer-events: auto;
+}
+
+.ox-context-menu > div,
+.ox-list-menu {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(var(--ox-ui-viewport-height) * 0.82 - 16px);
+  padding: 16px;
+  border: 1px solid var(--he-rule);
+  border-radius: 4px;
+  background: var(--he-paper);
+  color: var(--he-ink);
+  box-shadow: inset 0 0 0 5px var(--he-paper), inset 0 0 0 6px var(--he-rule), var(--ox-shadow);
+  font-family: var(--ox-ui-font);
+}
+
+.ox-context-menu__header,
+.ox-list-menu__header {
+  flex: none;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 40px;
+  align-items: center;
+  min-height: 40px;
+}
+
+.ox-list-menu__header {
+  grid-template-columns: 8px minmax(0, 1fr) 8px;
+}
+
+.ox-context-menu__title,
+.ox-list-menu__heading {
+  grid-area: 1 / 2;
+  min-width: 0;
+  max-height: calc(var(--ox-ui-viewport-height) * 0.18);
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  color: var(--he-wine);
+  text-align: center;
+  text-wrap: balance;
+  font: 700 clamp(22px, 2.32vh, 30px) / 1.25 var(--ox-heading-font);
+}
+
+.ox-context-menu__utility {
+  grid-area: 1 / 1;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--he-wine);
+  cursor: pointer;
+}
+
+.ox-context-menu__utility:last-child {
+  grid-column: 3;
+}
+
+.ox-context-menu__utility:disabled {
+  color: var(--he-folio-faded);
+  cursor: default;
+}
+
+.ox-context-menu__utility:enabled:is(:hover, :focus-visible) {
+  background: var(--he-wine);
+  color: var(--he-pale);
+}
+
+.ox-menu-divider {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+  min-height: 20px;
+  margin: 0 12px 8px;
+}
+
+.ox-menu-divider::before,
+.ox-menu-divider::after {
+  content: '';
+  height: 1px;
+  flex: 1;
+  background: var(--he-rule);
+}
+
+.ox-menu-divider__seal {
+  display: grid;
+  place-items: center;
+}
+
+.ox-menu-divider__seal .ox-brand-mark {
+  --ox-brand-mark-size: clamp(27px, 2.8vh, 36px);
+  color: var(--he-wine);
+}
+
+.ox-menu-divider__seal:empty {
+  width: 8px;
+  height: 8px;
+  transform: rotate(45deg);
+  background: var(--he-wine);
+  box-shadow: 0 0 0 2px var(--he-paper), 0 0 0 3px var(--he-rule);
+}
+
+.ox-context-menu__options,
+.ox-list-menu__options {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.ox-list-menu__options {
+  max-height: calc(10 * var(--he-folio-row));
+}
+
+.ox-list-menu__options::-webkit-scrollbar {
+  width: 3px;
+}
+
+.ox-list-menu__options::-webkit-scrollbar-thumb {
+  background: var(--he-ink);
+}
+
+.ox-context-option,
+.ox-list-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: var(--he-folio-row);
+  width: 100%;
+  padding: 8px 12px;
+  text-align: left;
+  color: var(--he-ink);
+  font: 700 var(--ox-label-size) / 1.28 var(--ox-ui-font);
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  overflow-wrap: anywhere;
+}
+
+.ox-context-option + .ox-context-option,
+.ox-list-option + .ox-list-option {
+  box-shadow: inset 0 1px var(--he-folio-hairline);
+}
+
+.ox-context-option:enabled:not([data-read-only]),
+.ox-list-menu[data-interactive] .ox-list-option {
+  cursor: pointer;
+}
+
+.ox-context-option__icon,
+.ox-list-option__icon {
+  flex: 0 0 24px;
+  display: grid;
+  place-items: center;
+  font-size: max(17px, var(--ox-label-size));
+  color: var(--folio-accent, var(--he-wine));
+}
+
+.ox-context-option__arrow {
+  color: var(--folio-accent, var(--he-wine));
+  flex: none;
+  font-size: 12px;
+}
+
+:is(.ox-context-option__icon, .ox-list-option__icon) img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.ox-context-option__body,
+.ox-list-option__content {
+  flex: 1;
+  min-width: 0;
+  white-space: pre-wrap;
+}
+
+.ox-context-option__line,
+.ox-list-option__line {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.ox-context-option__title,
+.ox-list-option__label {
+  min-width: 0;
+}
+
+:is(.ox-context-option__body, .ox-context-menu__title) :is(h1, h2, h3, a, code, blockquote) {
+  color: inherit;
+  font-size: inherit;
+}
+
+.ox-context-option__description,
+.ox-list-option__value {
+  display: block;
+  margin-top: 2px;
+  font: 550 max(12px, var(--ox-detail-size)) / 1.3 var(--ox-ui-font);
+  color: var(--folio-detail, var(--he-muted));
+}
+
+.ox-list-option__check {
+  display: grid;
+  place-items: center;
+  flex: 0 0 20px;
+  height: 20px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  color: var(--folio-accent, var(--he-wine));
+  font-size: 12px;
+}
+
+.ox-list-option__stepper {
+  display: flex;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--ox-detail-size);
+  color: var(--folio-accent, var(--he-wine));
+}
+
+.ox-list-option__stepper button,
+.ox-list-option__stepper > span:not(:nth-child(2)) {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  padding: 0;
+  font-size: 11px;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+
+.ox-list-option__stepper button:hover {
+  background: var(--he-folio-inset);
+  color: var(--he-wine);
+}
+
+.ox-menu-percentage {
+  flex-shrink: 0;
+  margin-left: auto;
+  font: 700 max(13px, var(--ox-detail-size)) / 1.2 var(--ox-ui-font);
+  font-variant-numeric: tabular-nums;
+  color: var(--folio-accent, var(--he-wine));
+}
+
+:root .ox-menu-track {
+  width: 100%;
+  height: 4px;
+  margin: 5px 0 1px;
+  background: var(--folio-track, var(--he-folio-track));
+}
+
+:root .ox-menu-fill {
+  background: var(--folio-accent, var(--he-wine));
+}
+
+.ox-context-option[data-active]:enabled:not([data-read-only]),
+.ox-list-option[data-active] {
+  --folio-accent: var(--ox-accent);
+  --folio-detail: var(--he-paper);
+  --folio-track: var(--he-folio-track-inverse);
+  background: var(--he-wine);
+  color: var(--he-pale);
+  box-shadow: inset 0 3px var(--he-wine), inset 0 -3px var(--he-wine),
+    inset 0 4px var(--he-rule), inset 0 -4px var(--he-rule);
+}
+
+.ox-context-option:disabled {
+  --folio-accent: var(--he-folio-faded);
+  color: var(--he-folio-faded);
+  font-weight: 500;
+  cursor: default;
+}
+
+.ox-context-option:disabled .ox-context-option__icon {
+  color: inherit !important;
+}
+
+:is(.ox-context-option, .ox-list-option, .ox-context-menu__utility, .ox-list-option__stepper button):focus-visible {
+  outline: 2px solid var(--ox-key-focus);
+  outline-offset: -3px;
+}
+
+.ox-context-option:is([data-read-only], :not([data-active])):focus-visible {
+  outline-color: var(--he-wine);
+}
+
+.ox-list-menu__folio {
+  display: flex;
+  align-items: baseline;
+  flex: none;
+  gap: 12px;
+  padding: 12px 8px 4px;
+  border-top: 1px solid var(--he-rule);
+  color: var(--he-muted);
+  font: 600 max(13px, var(--ox-detail-size)) / 1.4 var(--ox-ui-font);
+}
+
+.ox-list-menu__readout {
+  flex: 1;
+  min-width: 0;
+  max-height: calc(var(--ox-ui-viewport-height) * 0.15);
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+}
+
+.ox-list-menu__index {
+  color: var(--he-wine);
+  font: 700 max(14px, var(--ox-detail-size)) / 1.25 var(--ox-heading-font);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+:is(.ox-context-menu, .ox-list-menu) :is(.ox-key-hints, .ox-pad-hints) {
+  flex: none;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 0 0;
+  color: var(--he-muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-shadow: none;
+}
+
+.ox-context-menu .ox-key-hints {
+  container-type: inline-size;
+}
+
+.ox-context-menu .ox-keycap[data-key='Backspace'] svg {
+  width: 1.45em;
+  height: 1.1em;
+}
+
+:is(.ox-context-menu, .ox-list-menu) :is(.ox-key-hints, .ox-pad-hints) > span {
+  /* Match a full-size key even when the scroll legend scales down. */
+  min-height: 21px;
+  flex: none;
+  flex-wrap: nowrap;
+  gap: 4px;
+}
+
+.ox-list-option .ox-keycap { font-size: 12px; }
+.ox-list-option button:hover .ox-keycap > span { border-color: var(--ox-key-focus); }
+
+/* The metadata is portaled outside the folio. Contrast it as a leather slip. */
+:root[data-ox-theme='heritage'] .ox-context-metadata.mantine-Popover-dropdown {
+  --folio-accent: var(--ox-accent);
+  --folio-track: var(--he-muted);
+  max-width: min(288px, calc(var(--ox-ui-viewport-width) - 32px));
+  padding: 16px;
+  width: fit-content;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+  background: var(--he-folio-mark);
+  color: var(--ox-text);
+  border: 1px solid var(--he-rule);
+  box-shadow: inset 0 0 0 4px var(--he-folio-mark), inset 0 0 0 5px var(--he-rule), var(--ox-shadow);
+  border-radius: 4px;
+  font: 600 var(--ox-label-size) / 1.4 var(--ox-ui-font);
+}
+
+.ox-context-metadata > div > * + * {
+  margin-top: 8px;
+}
+
+.ox-context-metadata .mantine-Text-root {
+  color: inherit;
+  font: inherit;
+  min-width: 0;
+}
+
+.ox-context-metadata img {
+  max-height: 22vh;
+  object-fit: contain !important;
+}
+
+:root[data-ox-reduced-motion='true'] .ox-list-menu {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ox-list-menu {
+    animation: none;
+  }
+}
+
+:is(.ox-context-menu, .ox-list-menu) .ox-keycap { color: var(--he-paper); }

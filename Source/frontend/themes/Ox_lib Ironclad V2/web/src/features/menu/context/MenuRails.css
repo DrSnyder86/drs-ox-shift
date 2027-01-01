@@ -1,0 +1,429 @@
+/* Ironclad: a recessed readout and raised keys in a single radio housing. */
+:root {
+  --ic-menu-ink: #17220f;
+  --ic-menu-screen-edge: #8d9c73;
+  --ic-menu-key-edge: #465146;
+  --ic-menu-amber-edge: #ffcf8d;
+  --ic-menu-amber-dark: #965817;
+  --ic-menu-selected-detail: #493013;
+  --ic-menu-spacing: clamp(16px, 2vh, 24px);
+  --ic-menu-width: min(clamp(352px, 36vh, 448px), calc(var(--ox-ui-viewport-width) - 48px));
+}
+
+.ox-context-menu {
+  position: absolute;
+  top: 15%;
+  right: clamp(16px, 6%, 7vw);
+  width: var(--ic-menu-width);
+  max-width: calc(94% - 16px);
+}
+
+.ox-list-menu {
+  position: absolute;
+  top: var(--ic-menu-spacing);
+  left: var(--ic-menu-spacing);
+  width: var(--ic-menu-width);
+  pointer-events: none;
+  animation: ox-surface-enter var(--ox-motion-enter) var(--ox-ease-enter) both;
+}
+
+.ox-list-menu[data-position^='bottom'] {
+  top: auto;
+  bottom: var(--ic-menu-spacing);
+}
+
+.ox-list-menu[data-position$='right'] {
+  left: auto;
+  right: var(--ic-menu-spacing);
+}
+
+.ox-list-menu[data-interactive] {
+  pointer-events: auto;
+}
+
+.ox-context-menu > div,
+.ox-list-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: calc(var(--ox-ui-viewport-height) * 0.81);
+  box-sizing: border-box;
+  padding: 8px;
+  color: var(--ox-text);
+  background: var(--ox-panel);
+  border: 2px solid var(--ic-rim);
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 2px var(--ic-recess);
+}
+
+.ox-context-menu__header {
+  display: flex;
+  flex-shrink: 0;
+  gap: 8px;
+}
+
+.ox-context-menu__title-shell,
+.ox-list-menu__header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 48px;
+  max-height: calc(var(--ox-ui-viewport-height) * 0.2);
+  overflow-y: auto;
+  padding: 8px 12px;
+  color: var(--ic-menu-ink);
+  background: var(--ic-lcd);
+  border: 2px solid var(--ic-recess);
+  border-radius: 3px;
+  box-shadow: inset 0 2px 0 var(--ic-menu-screen-edge);
+}
+
+.ox-context-menu__title-shell {
+  flex: 1 1 auto;
+}
+
+.ox-list-menu__header {
+  flex: 0 0 auto;
+}
+
+:is(.ox-context-menu__title-shell, .ox-list-menu__header) .ox-brand-mark {
+  --ox-brand-mark-size: 26px;
+  flex-shrink: 0;
+}
+
+:is(.ox-context-menu__title, .ox-list-menu__heading) {
+  min-width: 0;
+  margin-block: auto;
+  font: 700 max(19px, var(--ox-title-size)) / 1.2 var(--ox-heading-font);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.ox-list-menu__index {
+  flex-shrink: 0;
+  margin-left: auto;
+  padding-left: 12px;
+  border-left: 1px solid var(--ic-menu-screen-edge);
+  font: 700 var(--ox-label-size) / 1.3 var(--ox-heading-font);
+  font-variant-numeric: tabular-nums;
+}
+
+.ox-list-menu__options,
+.ox-context-menu__options {
+  max-height: 60vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--ic-recess);
+  border: 3px solid var(--ic-recess);
+  border-radius: 4px;
+}
+
+.ox-list-menu {
+  max-height: calc(var(--ox-ui-viewport-height) * .88);
+}
+
+.ox-list-menu__options {
+  /* Count the 4px gap in the pitch; the 3px rim replaces the last gap. */
+  --key-height: max(52px, calc(1.3 * var(--ox-label-size) + 1.35 * var(--ox-detail-size) + 14px));
+  --pitch: calc(var(--key-height) + 4px);
+  --available: min(calc(10 * var(--pitch)), calc(var(--ox-ui-viewport-height) * .64));
+  max-height: calc(var(--available) + 2px);
+  max-height: calc(round(down, var(--available), var(--pitch)) + 2px);
+  scroll-snap-type: y proximity;
+}
+
+.ox-list-menu .ox-list-option {
+  min-height: var(--key-height);
+  padding-block: 4px;
+  scroll-snap-align: start;
+}
+
+:is(.ox-context-menu, .ox-list-menu) ::-webkit-scrollbar {
+  width: 6px;
+}
+
+:is(.ox-context-menu, .ox-list-menu) ::-webkit-scrollbar-thumb {
+  background: var(--ic-rim);
+  border-left: 2px solid var(--ic-recess);
+}
+
+.ox-context-menu__stack,
+.ox-list-menu__stack {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ox-context-menu__utility,
+.ox-context-option,
+.ox-list-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+  min-height: 48px;
+  padding: 8px 12px;
+  text-align: left;
+  font-family: var(--ox-ui-font);
+  color: var(--ox-text);
+  background: var(--ox-surface);
+  border: 1px solid var(--ic-menu-key-edge);
+  border-bottom: 2px solid var(--ox-panel-muted);
+  border-radius: 3px;
+  box-shadow: inset 0 1px 0 var(--ic-rim);
+  cursor: pointer;
+  transition: transform var(--ox-motion-fast) var(--ox-ease-standard);
+}
+
+.ox-context-menu__utility {
+  flex: 0 0 46px;
+  justify-content: center;
+  padding: 0;
+  box-shadow: inset 0 1px 0 var(--ic-rim), 0 0 0 2px var(--ic-recess);
+}
+
+.ox-context-option__icon,
+.ox-list-option__icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 32px;
+  height: 32px;
+  color: var(--ic-lcd);
+  background: var(--ox-panel-muted);
+  font-size: 15px;
+  clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+}
+
+:is(.ox-context-option__icon, .ox-list-option__icon) img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.ox-list-option__content,
+.ox-context-option__body {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.ox-list-option__line,
+.ox-context-option__line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ox-list-option__label,
+.ox-context-option__title {
+  min-width: 0;
+  font: 750 var(--ox-label-size) / 1.3 var(--ox-ui-font);
+}
+
+:is(.ox-context-option__body, .ox-context-menu__title) :is(h1, h2, h3, a, code, blockquote) {
+  color: inherit;
+}
+
+.ox-list-option__value,
+.ox-context-option__description {
+  display: block;
+  color: var(--menu-detail, var(--ox-text-muted));
+  font: 550 max(13px, var(--ox-detail-size)) / 1.35 var(--ox-ui-font);
+  margin-top: 2px;
+}
+
+.ox-context-option__arrow {
+  flex-shrink: 0;
+  font-size: 13px;
+}
+
+.ox-list-option__stepper {
+  display: flex;
+  align-items: center;
+  color: var(--ic-lcd);
+  background: var(--ic-recess);
+  border-radius: 3px;
+  overflow: hidden;
+  font: 700 var(--ox-label-size) / 1 var(--ox-heading-font);
+  font-variant-numeric: tabular-nums;
+}
+
+.ox-list-option__stepper > :not(:nth-child(2)) {
+  display: grid;
+  place-items: center;
+  min-width: 36px;
+  min-height: 40px;
+  padding: 0;
+  font-size: 12px;
+  background: none;
+  border: 0;
+  color: var(--ox-text);
+  cursor: pointer;
+}
+
+.ox-list-option__stepper > button:hover {
+  background: var(--ic-rim);
+}
+
+.ox-list-option__check {
+  flex: 0 0 23px;
+  display: grid;
+  place-items: center;
+  height: 23px;
+  border: 1px solid var(--ox-border);
+  border-radius: 3px;
+  color: var(--ic-lcd);
+  background: var(--ic-recess);
+  font-size: 15px;
+}
+
+.ox-list-menu__readout {
+  flex-shrink: 0;
+  color: var(--ic-lcd);
+  font: 600 max(13px, var(--ox-detail-size)) / 1.4 var(--ox-ui-font);
+  overflow-wrap: anywhere;
+  max-height: calc(var(--ox-ui-viewport-height) * 0.19);
+  overflow-y: auto;
+  padding: 8px 12px;
+  background: var(--ic-recess);
+  border-radius: 3px;
+}
+
+:is(.ox-context-menu, .ox-list-menu) :is(.ox-key-hints, .ox-pad-hints) {
+  flex: none;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 2px 0;
+  color: var(--ox-text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-shadow: none;
+}
+
+.ox-context-menu .ox-key-hints {
+  container-type: inline-size;
+}
+
+.ox-context-menu .ox-keycap[data-key='Backspace'] svg {
+  width: 1.45em;
+  height: 1.1em;
+}
+
+:is(.ox-context-menu, .ox-list-menu) :is(.ox-key-hints, .ox-pad-hints) > span {
+  /* Match a full-size key even when the scroll legend scales down. */
+  min-height: 21px;
+  flex: none;
+  flex-wrap: nowrap;
+  gap: 4px;
+}
+
+.ox-list-option .ox-keycap { font-size: 12px; }
+.ox-list-option button:hover .ox-keycap > span { border-color: var(--ox-key-focus); }
+
+.ox-context-menu__utility:enabled:hover,
+.ox-context-option:enabled[data-active]:not([data-read-only]),
+.ox-list-option[data-active] {
+  --menu-track: var(--ic-menu-amber-edge);
+  --menu-fill: var(--ic-menu-ink);
+  --menu-detail: var(--ic-menu-selected-detail);
+  background: var(--ox-accent);
+  border-color: var(--ic-menu-amber-edge);
+  border-bottom-color: var(--ic-menu-amber-dark);
+  box-shadow: inset 0 1px 0 var(--ic-menu-amber-edge);
+  color: var(--ox-on-accent);
+}
+
+.ox-context-menu__utility:enabled:active,
+.ox-context-option:enabled:active:not([data-read-only]),
+.ox-list-option:active {
+  transform: var(--ox-active-transform);
+}
+
+.ox-context-option[data-read-only] {
+  cursor: default;
+}
+
+.ox-context-option:disabled,
+.ox-context-menu__utility:disabled {
+  color: var(--ox-text-disabled);
+  background: var(--ox-panel);
+  border-color: var(--ox-panel);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.ox-context-option:disabled .ox-context-option__icon {
+  color: var(--ox-text-disabled);
+}
+
+:is(.ox-context-menu__utility, .ox-context-option, .ox-list-option, .ox-list-option__stepper > button):focus-visible {
+  outline: 2px solid var(--ox-key-focus);
+  outline-offset: -3px;
+}
+
+.ox-menu-percentage {
+  flex-shrink: 0;
+  margin-left: auto;
+  font: 700 var(--ox-label-size) / 1.3 var(--ox-heading-font);
+  font-variant-numeric: tabular-nums;
+}
+
+:root .ox-menu-track {
+  width: 100%;
+  height: 6px;
+  margin: 4px 0 0;
+  border-radius: 1px;
+  background: var(--menu-track, var(--ic-recess));
+}
+
+:root .ox-menu-track > div {
+  border-radius: 1px;
+  transition: none;
+}
+
+:root .ox-menu-fill {
+  background: var(--menu-fill, var(--ic-lcd));
+}
+
+:root[data-ox-theme] .ox-context-metadata {
+  max-width: min(288px, calc(var(--ox-ui-viewport-width) - 32px));
+  padding: 12px;
+  border: 2px solid var(--ic-rim);
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 2px var(--ic-recess), var(--ox-shadow);
+  background: var(--ox-panel-muted);
+  font-size: var(--ox-label-size);
+  color: var(--ic-lcd);
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+
+.ox-context-metadata .mantine-Text-root {
+  color: inherit;
+  min-width: 0;
+  font-size: inherit;
+}
+
+.ox-context-metadata > div > * + * {
+  margin-top: 8px;
+}
+
+.ox-context-metadata img {
+  max-height: 22vh;
+  object-fit: contain !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ox-list-menu {
+    animation: none;
+  }
+
+  .ox-context-menu__utility,
+  .ox-context-option,
+  .ox-list-option {
+    transition: none;
+  }
+}

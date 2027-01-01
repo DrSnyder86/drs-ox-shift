@@ -1,0 +1,34 @@
+:root[data-ox-theme='classic'] {
+  --mouse-high: #2d4a3d;
+  --mouse-low: #09130e;
+  --mouse-rim: var(--crt-frame);
+}
+
+.ox-mouse-key {
+  display: block;
+  width: 1.4em;
+  height: 1.75em;
+  flex: none;
+  fill: none;
+  filter: drop-shadow(0 1px 1px var(--key-bed));
+}
+
+.ox-mouse-key__wheel {
+  fill: var(--mouse-rim);
+}
+
+.ox-mouse-key[data-button='left'] .ox-mouse-key__left,
+.ox-mouse-key[data-button='right'] .ox-mouse-key__right,
+.ox-mouse-key[data-button='wheel'] .ox-mouse-key__wheel {
+  fill: var(--key-lit);
+}
+
+/* The wheel is self-describing on compact rows; keep all action labels legible. */
+@container (max-width: 390px) {
+  .ox-key-hints > .ox-scroll-hint > span { display: none; }
+
+  .ox-key-hints:has(> .ox-scroll-hint) > span {
+    gap: 3px;
+    font-size: clamp(10.5px, 3.4cqw, 12px);
+  }
+}

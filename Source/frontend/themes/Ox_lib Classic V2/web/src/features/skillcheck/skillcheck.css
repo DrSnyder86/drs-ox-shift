@@ -1,0 +1,135 @@
+.ox-skill-check {
+  --tuner-mark: var(--ox-text);
+  --tuner-target: var(--ox-key-focus);
+  --tuner-needle: var(--ox-text);
+  --tuner-ink: var(--ox-on-accent);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(clamp(330px, 33vh, 430px), calc(var(--ox-ui-viewport-width) - 36px));
+  color: var(--ox-text);
+  font: 700 var(--ox-label-size) / 1.35 var(--ox-ui-font);
+  text-shadow: var(--ox-hud-text-shadow);
+  pointer-events: none;
+  text-align: center;
+}
+
+.ox-skill-check__dial {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  container-type: inline-size;
+}
+
+.ox-skill-check__scale {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: var(--ox-hud-shadow);
+}
+
+.ox-skill-check__rail {
+  fill: var(--classic-meter-track, var(--ox-text-disabled-soft));
+}
+
+.ox-skill-check__fill {
+  fill: var(--ox-accent);
+}
+
+.ox-skill-check__marks {
+  stroke: var(--tuner-mark);
+  stroke-width: 1.6;
+}
+
+.ox-skill-check__marks text {
+  text-anchor: middle;
+  fill: var(--tuner-mark);
+  stroke: none;
+  font: 700 14px/1 var(--ox-ui-font);
+}
+
+.ox-skill-check__target {
+  fill: var(--tuner-target);
+}
+
+.ox-skill-check__target path {
+  fill: none;
+  stroke: var(--tuner-target);
+  stroke-width: 2;
+}
+
+.ox-skill-check__target rect {
+  opacity: 0.52;
+}
+
+.ox-skill-check__needle {
+  stroke: var(--tuner-needle);
+  stroke-width: 3;
+  filter: drop-shadow(0 0 1px var(--tuner-ink));
+}
+
+.ox-skill-check__pointer {
+  fill: var(--tuner-needle);
+}
+
+.ox-skill-check__dial[data-ready='true'] {
+  --tuner-needle: var(--ox-key-focus);
+  color: var(--ox-key-focus);
+}
+
+.ox-skill-check__dial[data-ready='true'] .ox-skill-check__target rect {
+  opacity: 1;
+}
+
+.ox-skill-check__dial[data-ready='true'] .ox-skill-check__needle {
+  stroke: var(--tuner-ink);
+  filter: none;
+}
+
+.ox-skill-check__key {
+  display: grid;
+  place-items: center;
+  min-height: 2em;
+  font-size: clamp(17px, 5.5cqw, 22px);
+}
+
+.ox-skill-check__key[data-long] {
+  font-size: var(--ox-label-size);
+}
+
+.ox-skill-check__dial[data-ready='true'] .ox-pad-key {
+  outline: 2px solid var(--ox-key-focus);
+  outline-offset: 2px;
+}
+
+.ox-skill-check__stages {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  margin-top: 10px;
+  filter: var(--ox-hud-shadow);
+  font-size: var(--ox-detail-size);
+}
+
+.ox-skill-check__stages span {
+  width: 15px;
+  height: 4px;
+  background: var(--ox-text-muted);
+  opacity: 0.5;
+}
+
+.ox-skill-check__stages [data-stage='current'] {
+  opacity: 1;
+  background: var(--ox-key-focus);
+}
+
+.ox-skill-check__stages [data-stage='done'] {
+  opacity: 1;
+  background: var(--ox-text);
+}
+
+.ox-skill-check > .ox-pad-hints {
+  position: absolute;
+  inset: 100% 0 auto;
+}

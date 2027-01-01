@@ -1,0 +1,313 @@
+/* Match radialCursorX in the client. Percentage anchors use the scaled canvas,
+   and the width cap leaves room for the outer glow at either edge. */
+.ox-radial-anchor {
+  position: absolute;
+  left: 79%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(clamp(368px, 41vh, 500px), calc(42% - 40px), calc(var(--ox-ui-viewport-height) - 40px));
+}
+
+.ox-radial-anchor[data-position='left'] {
+  left: 21%;
+}
+
+.ox-radial-anchor[data-position='center'] {
+  left: 50%;
+}
+
+/* Keep the buttons usable in narrow, portrait browser previews. */
+@media (max-aspect-ratio: 1/1) {
+  :root[data-ox-preview] .ox-radial-anchor[data-position] {
+    left: 50%;
+    width: min(clamp(368px, 41vh, 500px), calc(100% - 36px));
+  }
+}
+
+.ox-workhorse-radial {
+  --socket: #090a09;
+  --steel-top: #393b39;
+  --steel-base: #282b27;
+  --steel-edge: #51534f;
+  --steel-rim: #686a66;
+  --lit-edge: #ffe790;
+  --lit-lip: #94600d;
+  --shade: rgba(0, 0, 0, 0.48);
+  position: relative;
+  aspect-ratio: 1;
+  color: var(--wh-ivory);
+  font-family: var(--ox-ui-font);
+  isolation: isolate;
+  container-type: inline-size;
+  filter: drop-shadow(0 9px 12px var(--shade));
+}
+
+.ox-workhorse-radial::before,
+.ox-workhorse-radial::after {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  content: '';
+  pointer-events: none;
+}
+
+/* A single backing beneath the whole switch bank. */
+.ox-workhorse-radial::before {
+  inset: 0;
+  background: var(--socket);
+  box-shadow: inset 0 1px var(--steel-rim), inset 0 -3px var(--wh-ink);
+}
+
+.ox-workhorse-radial[data-count='1']::before {
+  bottom: 50%;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+
+.ox-workhorse-radial[data-count='0']::before {
+  display: none;
+}
+
+.ox-workhorse-radial::after {
+  inset: 29.7%;
+  box-sizing: border-box;
+  background: var(--wh-ink);
+  border: 4px solid var(--socket);
+  box-shadow: inset 0 1px 0 var(--steel-edge), inset 0 -1px 0 var(--steel-top), 0 0 0 1px var(--steel-top);
+}
+
+.ox-workhorse-radial__stations {
+  position: absolute;
+  inset: 0;
+}
+
+/* The SVG uses local coordinates around each icon. Its hit path extends
+   beyond the 120 × 96 label box to cover the full wedge. */
+.ox-workhorse-radial__option {
+  position: absolute;
+  width: calc(100% * 120 / 520);
+  height: calc(100% * 96 / 520);
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2cqw;
+  color: inherit;
+  background: transparent;
+  padding: 0;
+  border: 0;
+  pointer-events: none;
+}
+
+.ox-workhorse-radial__option svg.ox-workhorse-radial__segment {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.ox-workhorse-radial__hit {
+  pointer-events: fill;
+  cursor: pointer;
+  fill: transparent;
+}
+
+.ox-workhorse-radial__lip {
+  fill: var(--wh-ink);
+  stroke: var(--wh-ink);
+  stroke-width: 2;
+  transform: translateY(2px);
+}
+
+.ox-workhorse-radial__face {
+  transform: translateY(-1px);
+  fill: var(--steel-base);
+  stroke: var(--steel-edge);
+  stroke-width: 1.25;
+}
+
+.ox-workhorse-radial__option[data-active] {
+  color: var(--wh-ink);
+}
+
+.ox-workhorse-radial__option[data-active] .ox-workhorse-radial__lip {
+  fill: var(--lit-lip);
+  stroke: var(--lit-lip);
+}
+
+.ox-workhorse-radial__option[data-active] .ox-workhorse-radial__face {
+  fill: var(--wh-yellow);
+  stroke: var(--lit-edge);
+}
+
+.ox-workhorse-radial:not([data-controller]) .ox-workhorse-radial__option[data-highlight]:focus-visible {
+  outline: none;
+}
+
+.ox-workhorse-radial:not([data-controller]) .ox-workhorse-radial__option[data-highlight]:focus-visible .ox-workhorse-radial__face {
+  stroke: var(--ox-key-focus);
+  stroke-width: 4px;
+}
+
+.ox-workhorse-radial:not([data-controller]) .ox-workhorse-radial__option[data-highlight]:focus-visible .ox-workhorse-radial__label {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.ox-workhorse-radial__icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(26px, 6.5cqw, 42px);
+  aspect-ratio: 1;
+  font-size: clamp(20px, 5.5cqw, 35px);
+}
+
+.ox-workhorse-radial__icon img {
+  object-fit: contain;
+  max-width: 100%;
+}
+
+.ox-workhorse-radial__label,
+.ox-workhorse-radial__readout {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  text-align: center;
+  font-weight: 750;
+  line-height: 1.22;
+}
+
+.ox-workhorse-radial__label {
+  position: relative;
+  -webkit-line-clamp: 2;
+  max-width: 96%;
+  font-size: clamp(12px, 3.3cqw, 17px);
+}
+
+.ox-workhorse-radial__readout,
+.ox-workhorse-radial__brand {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.ox-workhorse-radial__brand {
+  --ox-brand-mark-size: clamp(24px, 7.2cqw, 42px);
+}
+
+.ox-workhorse-radial__readout {
+  width: 30%;
+  -webkit-line-clamp: 3;
+  font-size: clamp(11px, 3.75cqw, 18px);
+  line-height: 1.12;
+  color: var(--wh-yellow);
+}
+
+.ox-workhorse-radial__readout[data-long] {
+  font-size: min(15px, 3.05cqw);
+}
+
+.ox-workhorse-radial__utilities {
+  position: absolute;
+  left: 50%;
+  top: 55%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  grid-template-columns: repeat(3, 10cqw);
+  align-items: center;
+  justify-items: center;
+}
+
+.ox-workhorse-radial__utility,
+.ox-workhorse-radial__page {
+  grid-row: 1;
+  color: var(--wh-ivory);
+}
+
+.ox-workhorse-radial__utility {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  border-radius: 50%;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-size: clamp(17px, 4cqw, 24px);
+}
+
+.ox-workhorse-radial__utility--hub {
+  grid-column: 2;
+  background: var(--steel-edge);
+  border: 2px solid var(--socket);
+  box-shadow: inset 0 1px var(--steel-rim), 0 2px var(--socket), 0 4px 6px var(--shade);
+}
+
+.ox-workhorse-radial__utility--next {
+  grid-column: 3;
+}
+
+.ox-workhorse-radial:not([data-controller]) .ox-workhorse-radial__utility[data-highlight] {
+  color: var(--wh-ink);
+  background: var(--wh-yellow);
+}
+
+.ox-workhorse-radial:not([data-controller]) .ox-workhorse-radial__utility[data-highlight]:focus-visible {
+  outline: 2px solid var(--ox-key-focus);
+  outline-offset: 1px;
+}
+
+.ox-workhorse-radial__page {
+  grid-column: 1;
+  color: var(--wh-yellow);
+  font: 600 clamp(12px, 2.7cqw, 16px) / 1 var(--wh-number-font);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-ox-reduced-motion='true'])
+    :is(.ox-workhorse-radial__face, .ox-workhorse-radial__icon, .ox-workhorse-radial__label, .ox-workhorse-radial__utility) {
+    transition: transform var(--ox-motion-fast) var(--ox-ease-standard);
+  }
+
+  :root:not([data-ox-reduced-motion='true']) .ox-workhorse-radial__option:active
+    :is(.ox-workhorse-radial__face, .ox-workhorse-radial__icon, .ox-workhorse-radial__label),
+  :root:not([data-ox-reduced-motion='true']) .ox-workhorse-radial__utility:active {
+    transform: translateY(1px);
+  }
+}
+
+@container (max-width: 299px) {
+  .ox-workhorse-radial__label {
+    display: none;
+  }
+
+  .ox-workhorse-radial__page {
+    font-size: 2.9cqw;
+  }
+}
+
+.ox-workhorse-radial > :is(.ox-key-hints, .ox-pad-hints) {
+  position: absolute;
+  top: 100%;
+  left: -14px;
+  right: -14px;
+  padding-top: 10px;
+  gap: 7px;
+  font-size: clamp(11px, 2.8cqw, 12px);
+}
+
+.ox-workhorse-radial :is(.ox-key-hints, .ox-pad-hints) > span {
+  flex-wrap: nowrap;
+  gap: 3px;
+}
+
+.ox-workhorse-radial button:not([data-highlight]):focus-visible { outline: none; }

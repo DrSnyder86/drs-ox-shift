@@ -1,0 +1,11 @@
+/* Shared dimensions for the Classic menu and its linked vehicle details. */
+:root[data-ox-theme='classic'] :is(.ox-context-menu, .ox-context-metadata, .ox-list-menu) {
+  --menu-title: var(--ox-title-size);
+  --menu-label: var(--ox-label-size);
+  --menu-detail: var(--ox-detail-size);
+  --menu-icon: clamp(16px, 1.62vh, 24px);
+  --menu-gap: 8px;
+  --menu-inset: 12px;
+  font-family: var(--ox-ui-font);
+  color: var(--ox-text);
+}

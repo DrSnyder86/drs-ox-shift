@@ -4,7 +4,7 @@
 
 Players can choose their own theme for `ox_lib` and `ox_target` on the same server. Switch between Dispatch on patrol and Redline in the garage, or pick a favorite in `/ox_lib` and keep it across sessions.
 
-**[Download and install](#install)** · [Compare the controls](#player-controls) · [Browse the themes](#eight-themes)
+**[Download Community Edition](https://github.com/DrSnyder86/drs-ox-shift/releases)** · [Install](#install) · [Compare the controls](#player-controls) · [Browse the themes](#eight-themes)
 
 [![Keyboard, Xbox and PlayStation prompts side by side. The matching controls light up as the menu selection changes.](docs/controls.gif)](#player-controls)
 
@@ -47,7 +47,7 @@ These are the defaults. The target submenu also shows **Backspace** for going ba
 
 ## Install
 
-Get **`DRS-Ox-Shift-Community-Edition.zip`** from **Releases**. It includes the matching resource folders, configuration, installation guide and web source. The accompanying `.sha256` file lets you verify the download.
+Get **`DRS-Ox-Shift-Community-Edition.zip`** from [Releases](https://github.com/DrSnyder86/drs-ox-shift/releases). It includes the matching resource folders, configuration, installation guide and web source. The accompanying `.sha256` file lets you verify the download.
 
 You need a FiveM server with OneSync and server artifact 7290 or newer. Both resources are built. No web build or database import is needed.
 
