@@ -4,9 +4,9 @@
 
 Players can choose their own theme for `ox_lib` and `ox_target` on the same server. Switch between Dispatch on patrol and Redline in the garage, or pick a favorite in `/ox_lib` and keep it across sessions.
 
-**[Download Community Edition](https://github.com/DrSnyder86/drs-ox-shift/releases)** · [Install](#install) · [Compare the controls](#player-controls) · [Browse the themes](#eight-themes)
+**[Download Community Edition](https://github.com/DrSnyder86/drs-ox-shift/releases)** · **[Watch the trailer on YouTube](https://youtu.be/q5bhtbmd4-c)** · [Install](#install) · [Compare the controls](#player-controls) · [Browse the themes](#eight-themes)
 
-[![Keyboard, Xbox and PlayStation prompts side by side. The matching controls light up as the menu selection changes.](docs/controls.gif)](#player-controls)
+[![Watch the DRS Ox Shift Community Edition trailer on YouTube. Compare all eight themes and see keyboard and controller navigation.](docs/trailer.webp)](https://youtu.be/q5bhtbmd4-c)
 
 [Server settings](#server-settings) · [Upgrade](#upgrade) · [Troubleshooting](#troubleshooting)
 
@@ -30,6 +30,8 @@ Select a screenshot to watch the full menu tour, including progress indicators a
 [All library screenshots](docs/ox_lib/README.md) · [All target screenshots](docs/ox_target/README.md)
 
 These clips use the Community Edition preview with simulated controller input. The sample scenes illustrate menu interactions. Each theme has its own faint emblem behind menus and dialogs. Community Edition does not add server logos.
+
+[![Keyboard, Xbox and PlayStation prompts side by side. The matching controls light up as the menu selection changes.](docs/controls.gif)](#player-controls)
 
 ## Player controls
 
