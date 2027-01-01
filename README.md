@@ -4,7 +4,9 @@
 
 Players can choose their own theme for `ox_lib` and `ox_target` on the same server. Switch between Dispatch on patrol and Redline in the garage, or pick a favorite in `/ox_lib` and keep it across sessions.
 
-**[Download Community Edition](https://github.com/DrSnyder86/drs-ox-shift/releases)** · **[Watch the trailer on YouTube](https://youtu.be/q5bhtbmd4-c)** · [Install](#install) · [Compare the controls](#player-controls) · [Browse the themes](#eight-themes)
+**[Try all eight themes in your browser](https://drsdev.dev/scripts/drs-ox-shift#preview)** · **[Download Community Edition](https://github.com/DrSnyder86/drs-ox-shift/releases)** · [Watch the trailer on YouTube](https://youtu.be/q5bhtbmd4-c)
+
+[Install](#install) · [Compare the controls](#player-controls) · [Browse the themes](#eight-themes)
 
 [![Watch the DRS Ox Shift Community Edition trailer on YouTube. Compare all eight themes and see keyboard and controller navigation.](docs/trailer.webp)](https://youtu.be/q5bhtbmd4-c)
 
